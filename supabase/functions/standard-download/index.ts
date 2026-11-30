@@ -20,25 +20,13 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const BUCKET = "standard-releases";
 const RELEASE = "1.0";
+// Only the PDF editions are released through the download form (Tanya, 30 Nov 2026). The data files
+// (XLSX, CSV, JSON), the overlays workbook and SHA256SUMS.txt stay in the bucket but are not offered.
 const FILES: { key: string; doc: string; format: string; path: string; licence: string }[] = [
   { key: "cdsw1-pdf", doc: "CDSW 1 Standard, version 1.0", format: "PDF", path: "v1.0/1_CDSW_1_Standard/CDSW_1_CDSW_Standard_v1_0.pdf", licence: "CC BY-ND 4.0" },
   { key: "cdsw3-pdf", doc: "CDSW 3 Control set, version 1.0", format: "PDF", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_Control_Set_v1_0.pdf", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-xlsx", doc: "CDSW 3 Control set, version 1.0", format: "XLSX", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_Control_Set_v1_0.xlsx", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-controls-csv", doc: "CDSW 3 controls", format: "CSV", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_controls.csv", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-controls-json", doc: "CDSW 3 controls", format: "JSON", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_controls.json", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-applicability-csv", doc: "CDSW 3 applicability matrix", format: "CSV", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_applicability.csv", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-applicability-json", doc: "CDSW 3 applicability matrix", format: "JSON", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_applicability.json", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-parameters-csv", doc: "CDSW 3 parameters", format: "CSV", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_parameters.csv", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-parameters-json", doc: "CDSW 3 parameters", format: "JSON", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_parameters.json", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-licence", doc: "CDSW 3 licence", format: "TXT", path: "v1.0/2_CDSW_3_Control_Set/LICENCE.txt", licence: "" },
   { key: "cdsw5-pdf", doc: "CDSW 5 Risk catalogue, version 1.0", format: "PDF", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_Risk_Catalogue_v1_0.pdf", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-xlsx", doc: "CDSW 5 Risk catalogue, version 1.0", format: "XLSX", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_Risk_Catalogue_v1_0.xlsx", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-risks-csv", doc: "CDSW 5 risks", format: "CSV", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_v1_0_risks.csv", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-risks-json", doc: "CDSW 5 risks", format: "JSON", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_v1_0_risks.json", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-licence", doc: "CDSW 5 licence", format: "TXT", path: "v1.0/3_CDSW_5_Risk_Catalogue/LICENCE.txt", licence: "" },
   { key: "access-note", doc: "CDSW 2 access note, version 1.0", format: "PDF", path: "v1.0/4_CDSW_2_Access_Note/CDSW_2_Access_Note_v1_0.pdf", licence: "CC BY-ND 4.0" },
-  { key: "overlays-xlsx", doc: "CDSW Regulatory Overlays, EU and UK, version 1.0 (informative)", format: "XLSX", path: "v1.0/5_Regulatory_Overlays_EU_UK_informative/CDSW_Regulatory_Overlays_v1_0.xlsx", licence: "CC BY 4.0" },
-  { key: "sha256sums", doc: "Checksums for every file", format: "TXT", path: "v1.0/SHA256SUMS.txt", licence: "" },
 ];
 const LINK_SECONDS = 600;          // signed download links
 const CODE_MINUTES = 15;           // code validity
