@@ -3,7 +3,7 @@
 // The files sit in a private Storage bucket and are never at a public URL, so crawlers and
 // shared links cannot reach them. A reader gives name, location and email (organisation
 // optional) and accepts the licence; this function records that in governance_applications
-// (body 'CDSW download') and returns signed links to every file in the release, each valid
+// (body 'CDSW download'), with separate, optional consent to invitations, and returns signed links to every file in the release, each valid
 // for 10 minutes. CDSW 2 is not in the manifest: it is released on request (/cdsw/request).
 //
 // Deploy:  supabase functions deploy standard-download --project-ref trvbspdqonajtsiivxwl --no-verify-jwt
@@ -28,6 +28,10 @@ const FILES: { key: string; doc: string; format: string; path: string; licence: 
   { key: "sha256sums", doc: "Checksums for every file", format: "TXT", path: "v1.0/SHA256SUMS.txt", licence: "" },
 ];
 const LINK_SECONDS = 600;
+// The exact wording shown next to the optional box, kept with each record as proof of consent (GDPR Art. 7(1)).
+// Change CONSENT_VERSION whenever the wording on /cdsw/ changes.
+const CONSENT_VERSION = "cdsw-invites-2026-11-30";
+const CONSENT_TEXT = "Yes, Foreningen Custorian may email me invitations to take part in CDSW review rounds, public consultations, pilots and related events. I can withdraw this at any time, through the link in every invitation or at custorian.org/cdsw/unsubscribe. Leaving this unticked does not affect the download.";
 const ORIGINS = ["https://custorian.org", "https://www.custorian.org", "http://localhost:8080"];
 
 const cors = (origin: string | null) => ({
@@ -52,13 +56,25 @@ Deno.serve(async (req) => {
   try { b = await req.json(); } catch { return out(400, { error: "Invalid request" }); }
   if (clean(b.website_hp, 200)) return out(200, { ok: true, files: [] }); // honeypot: quietly ignore bots
 
-  const name = clean(b.name, 120), location = clean(b.location, 120), email = clean(b.email, 200).toLowerCase(), org = clean(b.organisation, 160);
+  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+
+  // Withdrawal of consent to invitations (Art. 7(3)): as easy as giving it. Always answers the same
+  // way, so the endpoint never reveals whether an address is on file.
+  if (b.action === "withdraw") {
+    const email = clean(b.email, 200).toLowerCase();
+    if (!EMAIL.test(email)) return out(400, { error: "Please enter a valid email address." });
+    await sb.from("governance_applications").insert({ body: "CDSW invitations withdrawn", name: null, email, source: "org_website", details: { consent_version: CONSENT_VERSION, withdrawn_at: new Date().toISOString() } });
+    return out(200, { ok: true });
+  }
+
+  const name = clean(b.name, 120), location = clean(b.location, 80), email = clean(b.email, 200).toLowerCase(), org = clean(b.organisation, 160);
   if (name.length < 2) return out(400, { error: "Please enter your name." });
-  if (location.length < 2) return out(400, { error: "Please enter your location." });
+  if (location.length < 2) return out(400, { error: "Please enter your country." });
   if (!EMAIL.test(email)) return out(400, { error: "Please enter a valid email address." });
   if (b.accept !== true) return out(400, { error: "Please accept the licence terms." });
 
-  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const invites = b.invites === true;
+  const now = new Date().toISOString();
 
   // Only files actually uploaded are offered. None uploaded yet: say so, and record nothing.
   const { data: list } = await sb.storage.from(BUCKET).list(`v${RELEASE}`, { limit: 100 });
@@ -68,7 +84,12 @@ Deno.serve(async (req) => {
 
   const { error: insErr } = await sb.from("governance_applications").insert({
     body: "CDSW download", name, email, expertise: org || null, source: "org_website",
-    details: { location, organisation: org || null, release: RELEASE, files: available.map((f) => f.key), licence_accepted: true, submitted_at: new Date().toISOString() },
+    details: {
+      country: location, organisation: org || null, release: RELEASE, files: available.map((f) => f.key),
+      licence_accepted: true, lawful_basis: "Art. 6(1)(f) legitimate interest: record of holders, correction notices, enforcing the download terms",
+      invites_consent: invites, ...(invites ? { consent_version: CONSENT_VERSION, consent_text: CONSENT_TEXT, consent_at: now, consent_source: "custorian.org/cdsw/ download form" } : {}),
+      retention: "3 years after the release received is replaced", submitted_at: now,
+    },
   });
   if (insErr) return out(500, { error: "We could not record your request. Please try again or email info@custorian.org." });
 
