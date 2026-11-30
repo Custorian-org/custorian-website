@@ -37,7 +37,7 @@ const FILES: { key: string; doc: string; format: string; path: string; licence: 
   { key: "cdsw5-risks-csv", doc: "CDSW 5 risks", format: "CSV", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_v1_0_risks.csv", licence: "CC BY-ND 4.0" },
   { key: "cdsw5-risks-json", doc: "CDSW 5 risks", format: "JSON", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_v1_0_risks.json", licence: "CC BY-ND 4.0" },
   { key: "cdsw5-licence", doc: "CDSW 5 licence", format: "TXT", path: "v1.0/3_CDSW_5_Risk_Catalogue/LICENCE.txt", licence: "" },
-  { key: "access-note", doc: "CDSW 2 access note, version 1.0", format: "PDF", path: "v1.0/4_CDSW_2_Access_Note/CDSW_2_Access_Note_v1_0.pdf", licence: "" },
+  { key: "access-note", doc: "CDSW 2 access note, version 1.0", format: "PDF", path: "v1.0/4_CDSW_2_Access_Note/CDSW_2_Access_Note_v1_0.pdf", licence: "CC BY-ND 4.0" },
   { key: "overlays-xlsx", doc: "CDSW Regulatory Overlays, EU and UK, version 1.0 (informative)", format: "XLSX", path: "v1.0/5_Regulatory_Overlays_EU_UK_informative/CDSW_Regulatory_Overlays_v1_0.xlsx", licence: "CC BY 4.0" },
   { key: "sha256sums", doc: "Checksums for every file", format: "TXT", path: "v1.0/SHA256SUMS.txt", licence: "" },
 ];
