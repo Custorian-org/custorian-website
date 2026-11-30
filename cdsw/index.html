@@ -74,7 +74,7 @@ footer a{font-weight:500}
   <div class="nav-r">
     <a href="/cdsw/">CDSW</a>
     <a href="../how-it-works.html">How it works</a>
-    <a href="mailto:cdsw@custorian.org">Contact</a>
+    <a href="mailto:info@custorian.org">Contact</a>
   </div>
 </header>
 
@@ -89,7 +89,7 @@ footer a{font-weight:500}
     <thead><tr><th>Document</th><th>What it is</th><th>Access</th></tr></thead>
     <tbody>
       <tr><td>CDSW 1 Standard, version 1.0</td><td>The requirements an organisation is certified against</td><td>PDF (CC BY-ND 4.0), download below</td></tr>
-      <tr><td>CDSW 2 Scheme rules, version 1.0</td><td>How certification bodies are licensed and how audits and decisions are run</td><td>Released in full to anyone who asks: <a href="request.html">request it</a></td></tr>
+      <tr><td>CDSW 2 Scheme rules, version 1.0</td><td>How certification bodies are licensed and how audits and decisions are run</td><td>Released in full to anyone who asks: request it at <a href="mailto:info@custorian.org?subject=CDSW%202%20request">info@custorian.org</a> (request form available on publication)</td></tr>
       <tr><td>CDSW 3 Control set, version 1.0</td><td>270 controls in 10 domains, with the applicability matrix and the parameters</td><td>PDF, XLSX, CSV and JSON (CC BY-ND 4.0), download below</td></tr>
       <tr><td>CDSW 5 Risk catalogue, version 1.0</td><td>98 risks, mapped to the controls</td><td>PDF, XLSX, CSV and JSON (CC BY-ND 4.0), download below</td></tr>
       <tr><td>CDSW Regulatory Overlays, EU and UK, version 1.0</td><td>Informative: how the controls relate to EU and UK law</td><td>XLSX (CC BY 4.0), download below</td></tr>
@@ -127,18 +127,18 @@ footer a{font-weight:500}
   </div>
 
   <h2>How to cite</h2>
-  <p>Waheedullah Pardess and Tanya Becheva (2026). CDSW 1: CDSW Standard. Version 1.0, [edition date]. Foreningen Custorian. Each document carries its own cite line.</p>
+  <p>Waheedullah Pardess and Tanya Becheva (2026). CDSW 1: CDSW Standard. Version 1.0. Foreningen Custorian. Each document carries its own cite line.</p>
 
   <h2>Names and marks</h2>
   <p>The licences do not cover the names CDSW and Custorian, or any logo or certification mark. No certification mark has been registered, and none may be used until one is.</p>
 
   <h2>Comments</h2>
-  <p>Comments on any part of the series are welcome at any time: <a href="comments.html">send a comment</a>. They are considered at the revisions made under CDSW 2 clause 17, the first in May 2027.</p>
-  <p>Also on this site: <a href="certification.html">certification and certification bodies</a>; <a href="register.html">the public register</a>; <a href="complaints.html">complaints and appeals</a>; <a href="../governance.html">governance</a>; <a href="acknowledgements.html">acknowledgements</a>.</p>
+  <p>Comments on any part of the series are welcome at any time: write to <a href="mailto:info@custorian.org?subject=CDSW%20comment">info@custorian.org</a> (comment form available on publication). They are considered at the revisions made under CDSW 2 clause 17, the first in May 2027.</p>
+  <p>Also on this site: <a href="../governance.html">governance</a>. Pages on certification and certification bodies, the public register, complaints and appeals, and acknowledgements are added on publication.</p>
 </main>
 
 <footer>
-  <a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:cdsw@custorian.org">cdsw@custorian.org</a><br>
+  <a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:info@custorian.org">info@custorian.org</a><br>
   &copy; 2026 Foreningen Custorian · CVR 46399455 · Copenhagen, Denmark
 </footer>
 
@@ -155,7 +155,7 @@ footer a{font-weight:500}
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
     }
     function fail(f, label, msg) { var e = f.querySelector('[data-err]'); e.textContent = msg; e.hidden = false; var b = f.querySelector('button'); b.disabled = false; b.textContent = label; }
-    var NET = 'Network error. Please try again or email cdsw@custorian.org.';
+    var NET = 'Network error. Please try again or email info@custorian.org.';
 
     form.addEventListener('submit', function (e) {
       e.preventDefault(); form.querySelector('[data-err]').hidden = true;
