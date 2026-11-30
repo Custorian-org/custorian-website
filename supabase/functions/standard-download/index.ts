@@ -11,10 +11,13 @@
 // The files sit in a private Storage bucket and are never at a public URL. CDSW 2 is not in the
 // manifest: it is released on request (/cdsw/request). Unverified requests are deleted after 24 hours.
 //
-// Secrets (set by Custorian, never in code): RESEND_API_KEY, CODE_PEPPER (any long random string).
+// Email goes out through Custorian's own Google Workspace (smtp.gmail.com, port 465; Supabase blocks 25 and 587).
+// Secrets (set by Custorian, never in code): SMTP_USER (e.g. info@custorian.org), SMTP_PASS (a Google app
+// password for that account, which needs 2-Step Verification), CODE_PEPPER (any long random string).
 // Deploy:  supabase functions deploy standard-download --project-ref trvbspdqonajtsiivxwl --no-verify-jwt
 // Publish: upload the final build files to bucket `standard-releases` at the paths below.
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 const BUCKET = "standard-releases";
 const RELEASE = "1.0";
@@ -37,8 +40,7 @@ const CODE_MINUTES = 15;           // code validity
 const MAX_TRIES = 5;               // wrong codes before the request is void
 const MAX_CODES_PER_HOUR = 3;      // per email address
 const PENDING_TTL_HOURS = 24;      // unverified requests are deleted after this
-const FROM = "Foreningen Custorian <noreply@custorian.org>";
-const REPLY_TO = "info@custorian.org";
+const FROM_NAME = "Foreningen Custorian";
 const ORIGINS = ["https://custorian.org", "https://www.custorian.org", "http://localhost:8080"];
 
 // The exact wording shown next to the optional box, kept with each record as proof of consent (GDPR Art. 7(1)).
@@ -72,8 +74,6 @@ function safeEqual(a: string, b: string) {
 }
 
 async function sendCode(to: string, name: string, code: string) {
-  const key = Deno.env.get("RESEND_API_KEY");
-  if (!key) return false;
   const text = `Hello ${name},
 
 Your code to download the CDSW documents is:
@@ -89,12 +89,17 @@ Privacy: https://custorian.org/privacy-policy.html#cdsw`;
 <p style="font-size:30px;font-weight:700;letter-spacing:6px;font-family:monospace">${code}</p>
 <p>Enter it on custorian.org/cdsw within ${CODE_MINUTES} minutes. If you did not ask for this, ignore this email: nothing is released and your details are deleted within ${PENDING_TTL_HOURS} hours.</p>
 <p style="color:#6b7280;font-size:12px">Foreningen Custorian, CVR 46399455, Copenhagen · <a href="https://custorian.org/privacy-policy.html#cdsw">Privacy</a></p></div>`;
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [to], reply_to: REPLY_TO, subject: `Your CDSW download code: ${code}`, text, html }),
-  }).catch(() => null);
-  return !!r?.ok;
+  const user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
+  if (!user || !pass) return false;
+  const client = new SMTPClient({ connection: { hostname: "smtp.gmail.com", port: 465, tls: true, auth: { username: user, password: pass } } });
+  try {
+    await client.send({ from: `${FROM_NAME} <${user}>`, to, replyTo: user, subject: `Your CDSW download code: ${code}`, content: text, html });
+    return true;
+  } catch {
+    return false;
+  } finally {
+    await client.close().catch(() => {});
+  }
 }
 
 Deno.serve(async (req) => {
