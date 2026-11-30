@@ -99,7 +99,7 @@ footer a{font-weight:500}
   <p>Checksums for every file (SHA256SUMS.txt) are included with the download.</p>
 
   <h2 id="download">Download the documents</h2>
-  <p>Tell us who you are and the links to every file appear here. Each link works for 10 minutes; come back and fill in the form again if you need the files later. The files are not at any public address, and automated crawlers, including AI crawlers, cannot reach them.</p>
+  <p>Tell us who you are and we will email you a 6-digit code. Enter it here and the links to every file appear. Each link works for 10 minutes; come back and fill in the form again if you need the files later. The files are not at any public address, and automated crawlers, including AI crawlers, cannot reach them.</p>
   <form class="form" id="dlForm" novalidate>
     <div class="grid">
       <div class="field"><label for="d-name">Name</label><input id="d-name" name="name" autocomplete="name" required minlength="2" maxlength="120"></div>
@@ -110,8 +110,15 @@ footer a{font-weight:500}
     <div class="hp" aria-hidden="true"><label for="d-hp">Leave empty</label><input id="d-hp" name="website_hp" tabindex="-1" autocomplete="off"></div>
     <label class="check"><input type="checkbox" name="accept" id="d-accept" required><span><strong>Required.</strong> I accept the licence on each document (CC BY-ND 4.0; the Regulatory Overlays CC BY 4.0) and the <a href="../terms.html#cdsw">CDSW download terms</a>, including that the files may not be used for text and data mining or to train AI systems.</span></label>
     <label class="check"><input type="checkbox" name="invites" id="d-invites"><span><strong>Optional.</strong> Yes, Foreningen Custorian may email me invitations to take part in CDSW review rounds, public consultations, pilots and related events. I can withdraw this at any time, through the link in every invitation or at <a href="unsubscribe.html">custorian.org/cdsw/unsubscribe</a>. Leaving this unticked does not affect the download.</span></label>
-    <button class="btn" type="submit">Get the download links</button>
+    <button class="btn" type="submit">Email me a code</button>
     <p class="note"><strong>Your data.</strong> Foreningen Custorian (CVR 46399455) is the controller. Name, email and country are needed to release the files: we keep a record of who holds which edition, tell you about corrections and new editions of those files, and enforce the download terms (legitimate interest, GDPR Art.&nbsp;6(1)(f)). Invitations are sent only if you tick the optional box (consent, Art.&nbsp;6(1)(a)). We keep the record for three years after the edition you received is replaced, and stop invitations as soon as you withdraw. Data is stored in the EU and never sold or shared for others' marketing. You can access, correct or delete it, object, or complain to Datatilsynet. Full details: <a href="../privacy-policy.html#cdsw">privacy notice</a>.</p>
+    <p class="err" data-err role="alert" hidden></p>
+  </form>
+  <form class="form" id="codeForm" novalidate hidden>
+    <p data-sent aria-live="polite"><strong>Check your email.</strong> We sent a 6-digit code. It works for 15 minutes.</p>
+    <div class="field" style="max-width:240px"><label for="d-code">Code</label><input id="d-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></div>
+    <button class="btn" type="submit">Verify and show the links</button>
+    <p class="note">No email? Check your spam folder, or <a href="#download" data-again>use a different address</a>.</p>
     <p class="err" data-err role="alert" hidden></p>
   </form>
   <div class="done" data-done hidden aria-live="polite">
@@ -136,38 +143,56 @@ footer a{font-weight:500}
 </footer>
 
 <script>
-  /* Gated download: the Supabase function records the request and returns signed links. */
+  /* Gated download, two steps: the Supabase function emails a code, then returns signed links once it is verified. */
   (function () {
     var FN = 'https://trvbspdqonajtsiivxwl.supabase.co/functions/v1/standard-download';
-    var form = document.getElementById('dlForm');
-    var err = form.querySelector('[data-err]');
-    var done = document.querySelector('[data-done]');
-    var list = done.querySelector('[data-list]');
-    var btn = form.querySelector('button[type=submit]');
-    function v(n) { return String(form.elements[n].value || '').trim(); }
-    function fail(msg) { err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = 'Get the download links'; }
+    var form = document.getElementById('dlForm'), codeForm = document.getElementById('codeForm');
+    var done = document.querySelector('[data-done]'), list = done.querySelector('[data-list]');
+    var requestId = null;
+    function v(f, n) { return String(f.elements[n].value || '').trim(); }
+    function call(body) {
+      return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    }
+    function fail(f, label, msg) { var e = f.querySelector('[data-err]'); e.textContent = msg; e.hidden = false; var b = f.querySelector('button'); b.disabled = false; b.textContent = label; }
+    var NET = 'Network error. Please try again or email cdsw@custorian.org.';
+
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      err.hidden = true;
+      e.preventDefault(); form.querySelector('[data-err]').hidden = true;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      btn.disabled = true; btn.textContent = 'Preparing your links…';
-      fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        name: v('name'), email: v('email'), location: v('location'), organisation: v('organisation'),
-        website_hp: v('website_hp'), accept: form.elements.accept.checked, invites: form.elements.invites.checked }) })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending your code…';
+      call({ action: 'request', name: v(form, 'name'), email: v(form, 'email'), location: v(form, 'location'), organisation: v(form, 'organisation'),
+             website_hp: v(form, 'website_hp'), accept: form.elements.accept.checked, invites: form.elements.invites.checked })
         .then(function (x) {
-          if (!x.ok || !x.j.files) return fail((x.j && x.j.error) || 'Something went wrong. Please try again or email cdsw@custorian.org.');
+          if (!x.ok || !x.j.requestId) return fail(form, 'Email me a code', (x.j && x.j.error) || NET);
+          requestId = x.j.requestId;
+          form.hidden = true; codeForm.hidden = false; codeForm.elements.code.focus();
+          btn.disabled = false; btn.textContent = 'Email me a code';
+        })
+        .catch(function () { fail(form, 'Email me a code', NET); });
+    });
+
+    codeForm.querySelector('[data-again]').addEventListener('click', function (e) {
+      e.preventDefault(); codeForm.hidden = true; form.hidden = false; form.elements.email.focus();
+    });
+
+    codeForm.addEventListener('submit', function (e) {
+      e.preventDefault(); codeForm.querySelector('[data-err]').hidden = true;
+      if (!codeForm.checkValidity()) { codeForm.reportValidity(); return; }
+      var btn = codeForm.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
+      call({ action: 'verify', requestId: requestId, code: v(codeForm, 'code') })
+        .then(function (x) {
+          if (!x.ok || !x.j.files) return fail(codeForm, 'Verify and show the links', (x.j && x.j.error) || NET);
           list.innerHTML = '';
           x.j.files.forEach(function (f) {
-            var li = document.createElement('li');
-            var a = document.createElement('a'); a.href = f.url; a.textContent = f.doc + ' (' + f.format + ')'; a.rel = 'nofollow noopener';
-            li.appendChild(a);
+            var li = document.createElement('li'), a = document.createElement('a');
+            a.href = f.url; a.textContent = f.doc + ' (' + f.format + ')'; a.rel = 'nofollow noopener'; li.appendChild(a);
             if (f.licence) { var s = document.createElement('span'); s.textContent = f.licence; li.appendChild(s); }
             list.appendChild(li);
           });
-          form.hidden = true; done.hidden = false; done.querySelector('a') && done.querySelector('a').focus();
+          codeForm.hidden = true; done.hidden = false; var first = done.querySelector('a'); if (first) first.focus();
         })
-        .catch(function () { fail('Network error. Please try again or email cdsw@custorian.org.'); });
+        .catch(function () { fail(codeForm, 'Verify and show the links', NET); });
     });
   })();
 </script>

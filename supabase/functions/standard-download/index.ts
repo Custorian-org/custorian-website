@@ -1,14 +1,19 @@
-// Gated downloads of the CDSW v1.0 series (custorian.org/cdsw/).
+// Gated downloads of the CDSW v1.0 series (custorian.org/cdsw/), with email verification.
 //
-// The files sit in a private Storage bucket and are never at a public URL, so crawlers and
-// shared links cannot reach them. A reader gives name, location and email (organisation
-// optional) and accepts the licence; this function records that in governance_applications
-// (body 'CDSW download'), with separate, optional consent to invitations, and returns signed links to every file in the release, each valid
-// for 10 minutes. CDSW 2 is not in the manifest: it is released on request (/cdsw/request).
+// Step 1 (action "request"): the reader gives name, email and country (organisation optional),
+//   accepts the licence and download terms, and may separately opt in to invitations. We store a
+//   pending request with a hashed 6-digit code and email the code. Nothing is released yet.
+// Step 2 (action "verify"): the reader enters the code. On a match within 15 minutes and 5 tries,
+//   the request becomes the download record and we return signed links to every file in the
+//   release, each valid for 10 minutes. The verified email also confirms the invitation opt-in.
+// Withdraw (action "withdraw"): stops invitations for an address (GDPR Art. 7(3)).
 //
+// The files sit in a private Storage bucket and are never at a public URL. CDSW 2 is not in the
+// manifest: it is released on request (/cdsw/request). Unverified requests are deleted after 24 hours.
+//
+// Secrets (set by Custorian, never in code): RESEND_API_KEY, CODE_PEPPER (any long random string).
 // Deploy:  supabase functions deploy standard-download --project-ref trvbspdqonajtsiivxwl --no-verify-jwt
 // Publish: upload the final build files to bucket `standard-releases` at the paths below.
-//          Until the first file is there, the function answers "not published yet" and records nothing.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const BUCKET = "standard-releases";
@@ -27,12 +32,21 @@ const FILES: { key: string; doc: string; format: string; path: string; licence: 
   { key: "access-note", doc: "CDSW 2 access note", format: "PDF", path: "v1.0/CDSW-2-access-note-v1.0.pdf", licence: "" },
   { key: "sha256sums", doc: "Checksums for every file", format: "TXT", path: "v1.0/SHA256SUMS.txt", licence: "" },
 ];
-const LINK_SECONDS = 600;
+const LINK_SECONDS = 600;          // signed download links
+const CODE_MINUTES = 15;           // code validity
+const MAX_TRIES = 5;               // wrong codes before the request is void
+const MAX_CODES_PER_HOUR = 3;      // per email address
+const PENDING_TTL_HOURS = 24;      // unverified requests are deleted after this
+const FROM = "Foreningen Custorian <noreply@custorian.org>";
+const REPLY_TO = "info@custorian.org";
+const ORIGINS = ["https://custorian.org", "https://www.custorian.org", "http://localhost:8080"];
+
 // The exact wording shown next to the optional box, kept with each record as proof of consent (GDPR Art. 7(1)).
 // Change CONSENT_VERSION whenever the wording on /cdsw/ changes.
 const CONSENT_VERSION = "cdsw-invites-2026-11-30";
 const CONSENT_TEXT = "Yes, Foreningen Custorian may email me invitations to take part in CDSW review rounds, public consultations, pilots and related events. I can withdraw this at any time, through the link in every invitation or at custorian.org/cdsw/unsubscribe. Leaving this unticked does not affect the download.";
-const ORIGINS = ["https://custorian.org", "https://www.custorian.org", "http://localhost:8080"];
+
+const PENDING = "CDSW download pending", DONE = "CDSW download", WITHDRAWN = "CDSW invitations withdrawn";
 
 const cors = (origin: string | null) => ({
   "Access-Control-Allow-Origin": origin && ORIGINS.includes(origin) ? origin : ORIGINS[0],
@@ -40,9 +54,48 @@ const cors = (origin: string | null) => ({
   "Access-Control-Allow-Headers": "content-type",
   "Vary": "Origin",
 });
-
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max) : "");
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const hex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf)).map((x) => x.toString(16).padStart(2, "0")).join("");
+async function hashCode(code: string, requestId: string) {
+  const pepper = Deno.env.get("CODE_PEPPER") ?? "";
+  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${pepper}:${requestId}:${code}`)));
+}
+function sixDigits() {
+  const a = new Uint32Array(1); crypto.getRandomValues(a);
+  return String(a[0] % 1_000_000).padStart(6, "0");
+}
+function safeEqual(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+async function sendCode(to: string, name: string, code: string) {
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) return false;
+  const text = `Hello ${name},
+
+Your code to download the CDSW documents is:
+
+${code}
+
+Enter it on custorian.org/cdsw within ${CODE_MINUTES} minutes. If you did not ask for this, ignore this email: nothing is released and your details are deleted within ${PENDING_TTL_HOURS} hours.
+
+Foreningen Custorian, CVR 46399455, Copenhagen
+Privacy: https://custorian.org/privacy-policy.html#cdsw`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1a2e;max-width:520px">
+<p>Hello ${name.replace(/[<>&"]/g, "")},</p><p>Your code to download the CDSW documents is:</p>
+<p style="font-size:30px;font-weight:700;letter-spacing:6px;font-family:monospace">${code}</p>
+<p>Enter it on custorian.org/cdsw within ${CODE_MINUTES} minutes. If you did not ask for this, ignore this email: nothing is released and your details are deleted within ${PENDING_TTL_HOURS} hours.</p>
+<p style="color:#6b7280;font-size:12px">Foreningen Custorian, CVR 46399455, Copenhagen · <a href="https://custorian.org/privacy-policy.html#cdsw">Privacy</a></p></div>`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: FROM, to: [to], reply_to: REPLY_TO, subject: `Your CDSW download code: ${code}`, text, html }),
+  }).catch(() => null);
+  return !!r?.ok;
+}
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
@@ -54,50 +107,94 @@ Deno.serve(async (req) => {
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return out(400, { error: "Invalid request" }); }
-  if (clean(b.website_hp, 200)) return out(200, { ok: true, files: [] }); // honeypot: quietly ignore bots
+  if (clean(b.website_hp, 200)) return out(200, { ok: true, requestId: crypto.randomUUID() }); // honeypot
 
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const now = new Date();
 
-  // Withdrawal of consent to invitations (Art. 7(3)): as easy as giving it. Always answers the same
-  // way, so the endpoint never reveals whether an address is on file.
-  if (b.action === "withdraw") {
+  // Housekeeping: unverified requests older than 24 hours are deleted (storage limitation, Art. 5(1)(e)).
+  await sb.from("governance_applications").delete().eq("body", PENDING).lt("created_at", new Date(now.getTime() - PENDING_TTL_HOURS * 3600_000).toISOString());
+
+  const action = b.action ?? "request";
+
+  if (action === "withdraw") {
     const email = clean(b.email, 200).toLowerCase();
     if (!EMAIL.test(email)) return out(400, { error: "Please enter a valid email address." });
-    await sb.from("governance_applications").insert({ body: "CDSW invitations withdrawn", name: null, email, source: "org_website", details: { consent_version: CONSENT_VERSION, withdrawn_at: new Date().toISOString() } });
-    return out(200, { ok: true });
+    await sb.from("governance_applications").insert({ body: WITHDRAWN, name: "(invitation withdrawal)", email, source: "org_website", details: { consent_version: CONSENT_VERSION, withdrawn_at: now.toISOString() } });
+    return out(200, { ok: true }); // same answer whether or not the address is on file
   }
 
-  const name = clean(b.name, 120), location = clean(b.location, 80), email = clean(b.email, 200).toLowerCase(), org = clean(b.organisation, 160);
-  if (name.length < 2) return out(400, { error: "Please enter your name." });
-  if (location.length < 2) return out(400, { error: "Please enter your country." });
-  if (!EMAIL.test(email)) return out(400, { error: "Please enter a valid email address." });
-  if (b.accept !== true) return out(400, { error: "Please accept the licence terms." });
-
-  const invites = b.invites === true;
-  const now = new Date().toISOString();
-
-  // Only files actually uploaded are offered. None uploaded yet: say so, and record nothing.
+  // Only files actually uploaded are offered. None yet: say so, and record nothing.
   const { data: list } = await sb.storage.from(BUCKET).list(`v${RELEASE}`, { limit: 100 });
   const present = new Set((list ?? []).map((f) => `v${RELEASE}/${f.name}`));
   const available = FILES.filter((f) => present.has(f.path));
   if (!available.length) return out(503, { error: "CDSW version 1.0 is not published yet. Please check back soon." });
 
-  const { error: insErr } = await sb.from("governance_applications").insert({
-    body: "CDSW download", name, email, expertise: org || null, source: "org_website",
-    details: {
-      country: location, organisation: org || null, release: RELEASE, files: available.map((f) => f.key),
-      licence_accepted: true, lawful_basis: "Art. 6(1)(f) legitimate interest: record of holders, correction notices, enforcing the download terms",
-      invites_consent: invites, ...(invites ? { consent_version: CONSENT_VERSION, consent_text: CONSENT_TEXT, consent_at: now, consent_source: "custorian.org/cdsw/ download form" } : {}),
-      retention: "3 years after the release received is replaced", submitted_at: now,
-    },
-  });
-  if (insErr) return out(500, { error: "We could not record your request. Please try again or email info@custorian.org." });
+  if (action === "request") {
+    const name = clean(b.name, 120), country = clean(b.location, 80), email = clean(b.email, 200).toLowerCase(), org = clean(b.organisation, 160);
+    if (name.length < 2) return out(400, { error: "Please enter your name." });
+    if (country.length < 2) return out(400, { error: "Please enter your country." });
+    if (!EMAIL.test(email)) return out(400, { error: "Please enter a valid email address." });
+    if (b.accept !== true) return out(400, { error: "Please accept the licence and download terms." });
 
-  const files = [];
-  for (const f of available) {
-    const { data } = await sb.storage.from(BUCKET).createSignedUrl(f.path, LINK_SECONDS, { download: f.path.split("/").pop() });
-    if (data?.signedUrl) files.push({ key: f.key, doc: f.doc, format: f.format, licence: f.licence, url: data.signedUrl });
+    const hourAgo = new Date(now.getTime() - 3600_000).toISOString();
+    const { count } = await sb.from("governance_applications").select("id", { count: "exact", head: true }).eq("body", PENDING).eq("email", email).gt("created_at", hourAgo);
+    if ((count ?? 0) >= MAX_CODES_PER_HOUR) return out(429, { error: "Too many codes requested for this address. Please wait an hour, or email info@custorian.org." });
+
+    const invites = b.invites === true;
+    const { data: row, error } = await sb.from("governance_applications").insert({
+      body: PENDING, name, email, expertise: org || null, source: "org_website",
+      details: {
+        country, organisation: org || null, release: RELEASE, licence_accepted: true, terms_accepted_at: now.toISOString(),
+        invites_consent: invites, ...(invites ? { consent_version: CONSENT_VERSION, consent_text: CONSENT_TEXT, consent_at: now.toISOString(), consent_source: "custorian.org/cdsw/ download form" } : {}),
+        tries: 0, code_expires_at: new Date(now.getTime() + CODE_MINUTES * 60_000).toISOString(),
+      },
+    }).select("id").single();
+    if (error || !row) return out(500, { error: "We could not record your request. Please try again or email info@custorian.org." });
+
+    const requestId = String(row.id), code = sixDigits();
+    const code_hash = await hashCode(code, requestId);
+    const { data: cur } = await sb.from("governance_applications").select("details").eq("id", row.id).single();
+    await sb.from("governance_applications").update({ details: { ...(cur?.details ?? {}), code_hash } }).eq("id", row.id);
+    if (!(await sendCode(email, name, code))) {
+      await sb.from("governance_applications").delete().eq("id", row.id);
+      return out(502, { error: "We could not send the code to that address. Please check it, or email info@custorian.org." });
+    }
+    return out(200, { ok: true, requestId, minutes: CODE_MINUTES });
   }
-  if (!files.length) return out(500, { error: "The download links could not be created. Please try again." });
-  return out(200, { ok: true, release: RELEASE, expiresIn: LINK_SECONDS, files });
+
+  if (action === "verify") {
+    const requestId = clean(b.requestId, 64), code = clean(b.code, 12).replace(/\s/g, "");
+    if (!requestId || !/^\d{6}$/.test(code)) return out(400, { error: "Please enter the 6-digit code from the email." });
+    const { data: row } = await sb.from("governance_applications").select("id, email, details, body").eq("id", requestId).eq("body", PENDING).maybeSingle();
+    if (!row) return out(400, { error: "This code has expired. Please fill in the form again to get a new one." });
+    const d = (row.details ?? {}) as Record<string, unknown>;
+    const tries = Number(d.tries ?? 0) + 1;
+    if (tries > MAX_TRIES || String(d.code_expires_at ?? "") < now.toISOString()) {
+      await sb.from("governance_applications").delete().eq("id", row.id);
+      return out(400, { error: "This code has expired. Please fill in the form again to get a new one." });
+    }
+    const ok = typeof d.code_hash === "string" && safeEqual(await hashCode(code, String(row.id)), d.code_hash);
+    if (!ok) {
+      await sb.from("governance_applications").update({ details: { ...d, tries } }).eq("id", row.id);
+      return out(400, { error: `That code is not right. ${MAX_TRIES - tries} tries left.` });
+    }
+    // Verified: the pending request becomes the download record. Code material is removed.
+    const { code_hash: _h, tries: _t, code_expires_at: _e, ...keep } = d;
+    const files = [];
+    for (const f of available) {
+      const { data } = await sb.storage.from(BUCKET).createSignedUrl(f.path, LINK_SECONDS, { download: f.path.split("/").pop() });
+      if (data?.signedUrl) files.push({ key: f.key, doc: f.doc, format: f.format, licence: f.licence, url: data.signedUrl });
+    }
+    if (!files.length) return out(500, { error: "The download links could not be created. Please try again." });
+    await sb.from("governance_applications").update({
+      body: DONE,
+      details: { ...keep, email_verified_at: now.toISOString(), files: files.map((f) => f.key),
+        lawful_basis: "Art. 6(1)(f) legitimate interest: record of holders, correction notices, enforcing the download terms",
+        retention: "3 years after the release received is replaced" },
+    }).eq("id", row.id);
+    return out(200, { ok: true, release: RELEASE, expiresIn: LINK_SECONDS, files });
+  }
+
+  return out(400, { error: "Invalid request" });
 });
