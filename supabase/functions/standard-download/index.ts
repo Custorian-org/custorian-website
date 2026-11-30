@@ -128,21 +128,22 @@ async function smtpSend(user: string, pass: string, to: string, subject: string,
       buf += dec.decode(chunk.subarray(0, n));
     }
   };
-  const cmd = async (line: string, expect: string) => {
+  // `step` names the stage for the log; the line sent is never logged (it may be a credential).
+  const cmd = async (line: string, expect: string, step: string) => {
     if (line) await conn.write(enc.encode(line + "\r\n"));
     const reply = await read();
-    if (!reply.startsWith(expect)) throw new Error(`SMTP ${line.split(" ")[0] || "greeting"}: ${reply.slice(0, 120)}`);
+    if (!reply.startsWith(expect)) throw new Error(`SMTP ${step}: ${reply.slice(0, 120)}`);
     return reply;
   };
   try {
-    await cmd("", "220");
-    await cmd("EHLO custorian.org", "250");
-    await cmd("AUTH LOGIN", "334");
-    await cmd(b64(user), "334");
-    await cmd(b64(pass), "235");
-    await cmd(`MAIL FROM:<${user}>`, "250");
-    await cmd(`RCPT TO:<${to}>`, "250");
-    await cmd("DATA", "354");
+    await cmd("", "220", "greeting");
+    await cmd("EHLO custorian.org", "250", "EHLO");
+    await cmd("AUTH LOGIN", "334", "AUTH");
+    await cmd(b64(user), "334", "AUTH username");
+    await cmd(b64(pass), "235", "AUTH password");
+    await cmd(`MAIL FROM:<${user}>`, "250", "MAIL FROM");
+    await cmd(`RCPT TO:<${to}>`, "250", "RCPT TO");
+    await cmd("DATA", "354", "DATA");
     const boundary = "b" + crypto.randomUUID().replace(/-/g, "");
     const msg = [
       `From: =?UTF-8?B?${b64(FROM_NAME)}?= <${user}>`, `To: <${to}>`, `Reply-To: <${user}>`,
