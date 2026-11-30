@@ -17,7 +17,6 @@
 // Deploy:  supabase functions deploy standard-download --project-ref trvbspdqonajtsiivxwl --no-verify-jwt
 // Publish: upload the final build files to bucket `standard-releases` at the paths below.
 import { createClient } from "jsr:@supabase/supabase-js@2";
-import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 const BUCKET = "standard-releases";
 const RELEASE = "1.0";
@@ -96,19 +95,81 @@ Privacy: https://custorian.org/privacy-policy.html#cdsw`;
 <p>Enter it on custorian.org/cdsw within ${CODE_MINUTES} minutes. If you did not ask for this, ignore this email: nothing is released and your details are deleted within ${PENDING_TTL_HOURS} hours.</p>
 <p style="color:#6b7280;font-size:12px">Foreningen Custorian, CVR 46399455, Copenhagen · <a href="https://custorian.org/privacy-policy.html#cdsw">Privacy</a></p></div>`;
   const user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
-  if (!user || !pass) return false;
-  const client = new SMTPClient({ connection: { hostname: "smtp.gmail.com", port: 465, tls: true, auth: { username: user, password: pass } } });
+  if (!user || !pass) { console.error("SMTP_USER or SMTP_PASS not set"); return false; }
   try {
-    await client.send({ from: `${FROM_NAME} <${user}>`, to, replyTo: user, subject: `Your CDSW download code: ${code}`, content: text, html });
+    await smtpSend(user, pass, to, `Your CDSW download code: ${code}`, text, html);
     return true;
-  } catch {
+  } catch (e) {
+    console.error("SMTP send failed:", e instanceof Error ? e.message : String(e));
     return false;
+  }
+}
+
+// Minimal SMTP over implicit TLS (smtp.gmail.com:465). No third-party library: the common Deno
+// mail libraries break on the current Supabase edge runtime.
+const b64 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const wrap76 = (s: string) => s.replace(/.{1,76}/g, (m) => m + "\r\n");
+async function smtpSend(user: string, pass: string, to: string, subject: string, text: string, html: string) {
+  const conn = await Deno.connectTls({ hostname: "smtp.gmail.com", port: 465 });
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  let buf = "";
+  const read = async (): Promise<string> => {
+    // Read until a complete final reply line ("250 ..." rather than "250-...").
+    const chunk = new Uint8Array(4096);
+    const deadline = Date.now() + 15000;
+    while (true) {
+      const lines = buf.split("\r\n");
+      for (let k = 0; k < lines.length - 1; k++) {
+        if (/^\d{3} /.test(lines[k])) { const reply = lines.slice(0, k + 1).join("\n"); buf = lines.slice(k + 1).join("\r\n"); return reply; }
+      }
+      if (Date.now() > deadline) throw new Error("SMTP timeout");
+      const n = await conn.read(chunk);
+      if (n === null) throw new Error("SMTP connection closed");
+      buf += dec.decode(chunk.subarray(0, n));
+    }
+  };
+  const cmd = async (line: string, expect: string) => {
+    if (line) await conn.write(enc.encode(line + "\r\n"));
+    const reply = await read();
+    if (!reply.startsWith(expect)) throw new Error(`SMTP ${line.split(" ")[0] || "greeting"}: ${reply.slice(0, 120)}`);
+    return reply;
+  };
+  try {
+    await cmd("", "220");
+    await cmd("EHLO custorian.org", "250");
+    await cmd("AUTH LOGIN", "334");
+    await cmd(b64(user), "334");
+    await cmd(b64(pass), "235");
+    await cmd(`MAIL FROM:<${user}>`, "250");
+    await cmd(`RCPT TO:<${to}>`, "250");
+    await cmd("DATA", "354");
+    const boundary = "b" + crypto.randomUUID().replace(/-/g, "");
+    const msg = [
+      `From: =?UTF-8?B?${b64(FROM_NAME)}?= <${user}>`, `To: <${to}>`, `Reply-To: <${user}>`,
+      `Subject: =?UTF-8?B?${b64(subject)}?=`, `Date: ${new Date().toUTCString()}`,
+      `Message-ID: <${crypto.randomUUID()}@custorian.org>`, "MIME-Version: 1.0",
+      `Content-Type: multipart/alternative; boundary="${boundary}"`, "",
+      `--${boundary}`, "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: base64", "", wrap76(b64(text)),
+      `--${boundary}`, "Content-Type: text/html; charset=UTF-8", "Content-Transfer-Encoding: base64", "", wrap76(b64(html)),
+      `--${boundary}--`, "",
+    ].join("\r\n");
+    await conn.write(enc.encode(msg + "\r\n.\r\n"));
+    const r = await read();
+    if (!r.startsWith("250")) throw new Error(`SMTP DATA end: ${r.slice(0, 120)}`);
+    await conn.write(enc.encode("QUIT\r\n")).catch(() => {});
   } finally {
-    await client.close().catch(() => {});
+    try { conn.close(); } catch { /* already closed */ }
   }
 }
 
 Deno.serve(async (req) => {
+  try { return await handle(req); } catch (e) {
+    console.error("standard-download failed:", e instanceof Error ? e.stack ?? e.message : String(e));
+    return new Response(JSON.stringify({ error: "Something went wrong on our side. Please try again or email cdsw@custorian.org." }), { status: 500, headers: { ...cors(req.headers.get("origin")), "Content-Type": "application/json" } });
+  }
+});
+
+async function handle(req: Request): Promise<Response> {
   const origin = req.headers.get("origin");
   const h = { ...cors(origin), "Content-Type": "application/json", "X-Robots-Tag": "noindex, nofollow, noai, noimageai" };
   const out = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: h });
@@ -213,4 +274,4 @@ Deno.serve(async (req) => {
   }
 
   return out(400, { error: "Invalid request" });
-});
+}
