@@ -56,6 +56,13 @@ td:first-child{font-weight:600}
 @media(max-width:700px){header{padding:16px 20px}.nav-r{gap:14px}.grid{grid-template-columns:1fr}table{font-size:.8rem}}
 footer{border-top:1px solid var(--border);margin-top:60px;padding:32px 48px;font-size:.75rem;color:var(--mute);text-align:center;line-height:2}
 footer a{font-weight:500}
+.dl-group{list-style:none;border:1px solid var(--line,#e5e2da);border-radius:6px;padding:12px 16px;margin:0 0 12px;background:#fff}
+.dl-group h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.dl-lic{font:500 11px/1 ui-monospace,monospace;color:#6b6b75;letter-spacing:.06em}
+.dl-group ul{list-style:none;margin:0;padding:0}.dl-group ul li{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-top:1px solid #f0eee8}
+.dl-group ul li:first-child{border-top:0}
+.dl-fmt{flex:none;min-width:44px;text-align:center;font:600 10.5px/1.6 ui-monospace,monospace;color:#5B4FE0;background:#f5f3ff;border-radius:3px;padding:0 6px}
+[data-list]{padding:0;margin:0}
 </style>
 </head>
 <body>
@@ -90,15 +97,15 @@ footer a{font-weight:500}
     <tbody>
       <tr><td>CDSW 1 Standard, version 1.0</td><td>The requirements an organisation is certified against</td><td>PDF (CC BY-ND 4.0), download below</td></tr>
       <tr><td>CDSW 2 Scheme rules, version 1.0</td><td>How certification bodies are licensed and how audits and decisions are run</td><td>Released in full to anyone who asks: <a href="request.html">request it</a></td></tr>
-      <tr><td>CDSW 3 Control set, version 1.0</td><td>270 controls in 10 domains, with the applicability matrix for 11 platform profiles and 31 parameters</td><td>PDF (CC BY-ND 4.0), download below</td></tr>
-      <tr><td>CDSW 5 Risk catalogue, version 1.0</td><td>98 risks in 8 categories, mapped to the controls</td><td>PDF (CC BY-ND 4.0), download below</td></tr>
-      <tr><td>CDSW Regulatory Overlays, EU and UK, version 1.0</td><td>Informative: how the controls relate to EU and UK law</td><td>Available on request: <a href="mailto:cdsw@custorian.org">cdsw@custorian.org</a> (CC BY 4.0)</td></tr>
+      <tr><td>CDSW 3 Control set, version 1.0</td><td>270 controls in 10 domains, with the applicability matrix for 11 platform profiles and 31 parameters</td><td>PDF, plus XLSX, CSV and JSON data (CC BY-ND 4.0), download below</td></tr>
+      <tr><td>CDSW 5 Risk catalogue, version 1.0</td><td>98 risks in 8 categories, mapped to the controls</td><td>PDF, plus XLSX, CSV and JSON data (CC BY-ND 4.0), download below</td></tr>
+      <tr><td>CDSW Regulatory Overlays, EU and UK, version 1.0</td><td>Informative: how the controls relate to EU and UK law</td><td>XLSX (CC BY 4.0), download below</td></tr>
       <tr><td>CDSW 2 access note</td><td>How to obtain CDSW 2, and what anyone can read without asking</td><td>PDF (CC BY-ND 4.0), download below</td></tr>
     </tbody>
   </table>
 
   <h2 id="download">Download the documents</h2>
-  <p>Tell us who you are and we will email you a 6-digit code. Enter it here and the links to the PDFs appear. Each link works for 10 minutes; come back and fill in the form again if you need the files later. The files are not at any public address, and automated crawlers, including AI crawlers, cannot reach them.</p>
+  <p>Tell us who you are and we will email you a 6-digit code. Enter it here and the links to the files appear, grouped by document. The PDF is the normative edition of each document; the XLSX, CSV and JSON files carry the same values for people who filter or import the data. Each link works for 10 minutes; come back and fill in the form again if you need the files later. The files are not at any public address, and automated crawlers, including AI crawlers, cannot reach them.</p>
   <p data-hold style="background:#f5f3ff;border-left:3px solid var(--accent2);padding:14px 16px"><strong>The CDSW files can be downloaded from 1 December 2026.</strong> Please try again on 1 December.</p>
   <form class="form" id="dlForm" novalidate hidden>
     <div class="grid">
@@ -197,11 +204,22 @@ footer a{font-weight:500}
         .then(function (x) {
           if (!x.ok || !x.j.files) return fail(codeForm, 'Verify and show the links', (x.j && x.j.error) || NET);
           list.innerHTML = '';
-          x.j.files.forEach(function (f) {
-            var li = document.createElement('li'), a = document.createElement('a');
-            a.href = f.url; a.textContent = f.doc + ' (' + f.format + ')'; a.rel = 'nofollow noopener'; li.appendChild(a);
-            if (f.licence) { var s = document.createElement('span'); s.textContent = f.licence; li.appendChild(s); }
-            list.appendChild(li);
+          var groups = {}, order = [];
+          x.j.files.forEach(function (f) { var g = f.group || 'Files'; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(f); });
+          order.forEach(function (g) {
+            var box = document.createElement('li'); box.className = 'dl-group';
+            var h = document.createElement('h3'); h.textContent = g;
+            var lic = groups[g].filter(function (f) { return f.licence; })[0];
+            if (lic) { var l = document.createElement('span'); l.className = 'dl-lic'; l.textContent = lic.licence; h.appendChild(l); }
+            box.appendChild(h);
+            var ul = document.createElement('ul');
+            groups[g].forEach(function (f) {
+              var li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span');
+              t.className = 'dl-fmt'; t.textContent = f.format; li.appendChild(t);
+              a.href = f.url; a.textContent = f.doc; a.rel = 'nofollow noopener'; li.appendChild(a);
+              ul.appendChild(li);
+            });
+            box.appendChild(ul); list.appendChild(box);
           });
           codeForm.hidden = true; done.hidden = false; var first = done.querySelector('a'); if (first) first.focus();
         })
