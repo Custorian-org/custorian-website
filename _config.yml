@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) skips dot-folders by default; serve the TDM reservation file.
+include:
+  - .well-known
+exclude:
+  - supabase

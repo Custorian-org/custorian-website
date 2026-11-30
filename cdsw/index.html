@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- No AI crawling, indexing for AI training, or text and data mining of the CDSW pages and files. -->
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://custorian.org/terms.html#cdsw">
+<title>CDSW: Child Digital Safety and Wellbeing</title>
+<meta name="description" content="CDSW is a certification standard for the child-safety and wellbeing performance of digital products, services and AI systems, written and maintained by Foreningen Custorian. Version 1.0 adopted 27 November 2026, issued for pilot use.">
+<link rel="stylesheet" href="../sidetabs.css?v=2fdf89dd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fafafa;--bg2:#ffffff;--text:#1a1a2e;--dim:#4b5563;--mute:#6b7280;--border:#e5e7eb;--accent:#a78bfa;--accent2:#7c3aed;--bad:#b91c1c}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent),#10b981,var(--accent));z-index:9999}
+a{color:var(--accent2)}
+header{position:sticky;top:0;z-index:100;padding:16px 48px;background:rgba(250,250,250,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+header a{text-decoration:none;color:inherit}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+.nav-r{display:flex;gap:28px;align-items:center}
+.nav-r a{font-size:.78rem;font-weight:500;color:var(--dim)}
+.main{max-width:860px;margin:0 auto;padding:72px 24px 80px}
+.label{font-size:.65rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--accent2);margin-bottom:14px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-1px;line-height:1.15;margin-bottom:18px}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;margin:40px 0 12px}
+p{font-size:.95rem;line-height:1.75;color:var(--dim);margin-bottom:14px}
+p strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0 12px;background:var(--bg2);border:1px solid var(--border)}
+th{text-align:left;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--text)}
+td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
+td:first-child{font-weight:600}
+.form{background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--accent2);padding:24px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.8rem;font-weight:600}
+.field small{font-weight:400;color:var(--mute)}
+.field input{font:inherit;font-size:.92rem;padding:10px 12px;border:1px solid #9ca3af;border-radius:2px;background:#fff}
+.field input:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:18px 0 6px;font-size:.88rem;line-height:1.55;color:var(--dim)}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px}
+.btn{display:inline-block;margin-top:14px;padding:12px 26px;background:var(--accent2);color:#fff;font:700 .85rem 'Inter',sans-serif;border:0;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.note{font-size:.8rem;color:var(--mute);margin-top:12px}
+.err{color:var(--bad);font-size:.88rem;margin-top:12px}
+.done{margin-top:12px}
+.done ul{list-style:none;margin-top:10px}
+.done li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.done li span{color:var(--mute);font-size:.8rem;margin-left:6px}
+@media(max-width:700px){header{padding:16px 20px}.nav-r{gap:14px}.grid{grid-template-columns:1fr}table{font-size:.8rem}}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:32px 48px;font-size:.75rem;color:var(--mute);text-align:center;line-height:2}
+footer a{font-weight:500}
+</style>
+</head>
+<body>
+
+<nav class="sidetabs" aria-label="Sections">
+  <a class="sidetab solid" href="../index.html#take-action">Take action</a>
+  <a class="sidetab" href="../index.html#about">About</a>
+  <a class="sidetab" href="../how-it-works.html">How it works</a>
+  <a class="sidetab" href="../registry.html">Register</a>
+  <a class="sidetab" href="../membership.html">Membership</a>
+  <a class="sidetab" href="../governance.html">Governance</a>
+</nav>
+
+<header>
+  <a href="/" class="logo">custorian<span>.</span></a>
+  <div class="nav-r">
+    <a href="/cdsw/">CDSW</a>
+    <a href="../how-it-works.html">How it works</a>
+    <a href="mailto:cdsw@custorian.org">Contact</a>
+  </div>
+</header>
+
+<main class="main">
+  <div class="label">Version 1.0 · issued for pilot use</div>
+  <h1>CDSW: Child Digital Safety and Wellbeing</h1>
+  <p>CDSW is a certification standard for the child-safety and wellbeing performance of digital products, services and AI systems. It is written and maintained by Foreningen Custorian, a Danish non-profit association. Version 1.0 was adopted on 27 November 2026 and is issued for pilot use.</p>
+  <p><strong>What certification covers.</strong> A certificate names one product or service, its version or release scope, its platform profile or profiles and the markets in which it is offered. It is never issued for an organisation as a whole. Conformity with CDSW, including certification against it, does not by itself establish compliance with any law.</p>
+
+  <h2>The documents</h2>
+  <table>
+    <thead><tr><th>Document</th><th>What it is</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td>CDSW 1 Standard, version 1.0</td><td>The requirements an organisation is certified against</td><td>PDF (CC BY-ND 4.0), download below</td></tr>
+      <tr><td>CDSW 2 Scheme rules, version 1.0</td><td>How certification bodies are licensed and how audits and decisions are run</td><td>Released in full to anyone who asks: <a href="request.html">request it</a></td></tr>
+      <tr><td>CDSW 3 Control set, version 1.0</td><td>270 controls in 10 domains, with the applicability matrix and the parameters</td><td>PDF, XLSX, CSV and JSON (CC BY-ND 4.0), download below</td></tr>
+      <tr><td>CDSW 5 Risk catalogue, version 1.0</td><td>98 risks, mapped to the controls</td><td>PDF, XLSX, CSV and JSON (CC BY-ND 4.0), download below</td></tr>
+      <tr><td>CDSW Regulatory Overlays, EU and UK, version 1.0</td><td>Informative: how the controls relate to EU and UK law</td><td>XLSX (CC BY 4.0), download below</td></tr>
+      <tr><td>CDSW 2 access note</td><td>How to obtain CDSW 2, and what anyone can read without asking</td><td>PDF, download below</td></tr>
+    </tbody>
+  </table>
+  <p>Checksums for every file (SHA256SUMS.txt) are included with the download.</p>
+
+  <h2 id="download">Download the documents</h2>
+  <p>Tell us who you are and the links to every file appear here. Each link works for 10 minutes; come back and fill in the form again if you need the files later. The files are not at any public address, and automated crawlers, including AI crawlers, cannot reach them.</p>
+  <form class="form" id="dlForm" novalidate>
+    <div class="grid">
+      <div class="field"><label for="d-name">Name</label><input id="d-name" name="name" autocomplete="name" required minlength="2" maxlength="120"></div>
+      <div class="field"><label for="d-email">Email address</label><input id="d-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+      <div class="field"><label for="d-loc">Location <small>(city and country)</small></label><input id="d-loc" name="location" autocomplete="address-level2" required minlength="2" maxlength="120"></div>
+      <div class="field"><label for="d-org">Organisation <small>(optional)</small></label><input id="d-org" name="organisation" autocomplete="organization" maxlength="160"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="d-hp">Leave empty</label><input id="d-hp" name="website_hp" tabindex="-1" autocomplete="off"></div>
+    <label class="check"><input type="checkbox" name="accept" id="d-accept" required><span>I accept the licence on each document (CC BY-ND 4.0; the Regulatory Overlays CC BY 4.0) and the <a href="../terms.html#cdsw">CDSW download terms</a>, including that the files may not be used for text and data mining or to train AI systems.</span></label>
+    <button class="btn" type="submit">Get the download links</button>
+    <p class="note">We record your details and the date of each download so we can tell you about corrections and new editions of the files you hold. How we use your data: <a href="../privacy-policy.html#cdsw">privacy notice</a>.</p>
+    <p class="err" data-err role="alert" hidden></p>
+  </form>
+  <div class="done" data-done hidden aria-live="polite">
+    <p><strong>Your download links.</strong> They work for 10 minutes.</p>
+    <ul data-list></ul>
+  </div>
+
+  <h2>How to cite</h2>
+  <p>Waheedullah Pardess and Tanya Becheva (2026). CDSW 1: CDSW Standard. Version 1.0, [edition date]. Foreningen Custorian. Each document carries its own cite line.</p>
+
+  <h2>Names and marks</h2>
+  <p>The licences do not cover the names CDSW and Custorian, or any logo or certification mark. No certification mark has been registered, and none may be used until one is.</p>
+
+  <h2>Comments</h2>
+  <p>Comments on any part of the series are welcome at any time: <a href="comments.html">send a comment</a>. They are considered at the revisions made under CDSW 2 clause 17, the first in May 2027.</p>
+  <p>Also on this site: <a href="certification.html">certification and certification bodies</a>; <a href="register.html">the public register</a>; <a href="complaints.html">complaints and appeals</a>; <a href="../governance.html">governance</a>; <a href="acknowledgements.html">acknowledgements</a>.</p>
+</main>
+
+<footer>
+  <a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:cdsw@custorian.org">cdsw@custorian.org</a><br>
+  &copy; 2026 Foreningen Custorian · CVR 46399455 · Copenhagen, Denmark
+</footer>
+
+<script>
+  /* Gated download: the Supabase function records the request and returns signed links. */
+  (function () {
+    var FN = 'https://trvbspdqonajtsiivxwl.supabase.co/functions/v1/standard-download';
+    var form = document.getElementById('dlForm');
+    var err = form.querySelector('[data-err]');
+    var done = document.querySelector('[data-done]');
+    var list = done.querySelector('[data-list]');
+    var btn = form.querySelector('button[type=submit]');
+    function v(n) { return String(form.elements[n].value || '').trim(); }
+    function fail(msg) { err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = 'Get the download links'; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      btn.disabled = true; btn.textContent = 'Preparing your links…';
+      fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        name: v('name'), email: v('email'), location: v('location'), organisation: v('organisation'),
+        website_hp: v('website_hp'), accept: form.elements.accept.checked }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (!x.ok || !x.j.files) return fail((x.j && x.j.error) || 'Something went wrong. Please try again or email cdsw@custorian.org.');
+          list.innerHTML = '';
+          x.j.files.forEach(function (f) {
+            var li = document.createElement('li');
+            var a = document.createElement('a'); a.href = f.url; a.textContent = f.doc + ' (' + f.format + ')'; a.rel = 'nofollow noopener';
+            li.appendChild(a);
+            if (f.licence) { var s = document.createElement('span'); s.textContent = f.licence; li.appendChild(s); }
+            list.appendChild(li);
+          });
+          form.hidden = true; done.hidden = false; done.querySelector('a') && done.querySelector('a').focus();
+        })
+        .catch(function () { fail('Network error. Please try again or email cdsw@custorian.org.'); });
+    });
+  })();
+</script>
+<script src="../track.js?v=568d5b29"></script>
+<script src="../sidetabs.js?v=c24a0729"></script>
+</body>
+</html>

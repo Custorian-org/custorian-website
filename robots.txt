@@ -11,7 +11,9 @@ Disallow: /intermediary-index/
 Disallow: /review-portal/
 
 # AI crawlers and assistants: the review portal holds an unpublished committee
-# draft. Its content is encrypted, and these agents are asked not to fetch it at all.
+# draft, and the CDSW pages are not to be used for AI training or text and data
+# mining (rights reserved under Article 4(3) of Directive (EU) 2019/790; see
+# /.well-known/tdmrep.json). The CDSW files themselves are never at a public URL.
 User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: OAI-SearchBot
@@ -31,4 +33,19 @@ User-agent: Diffbot
 User-agent: YouBot
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+User-agent: GoogleOther
+User-agent: Google-CloudVertexBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: PanguBot
+User-agent: Kangaroo Bot
+User-agent: omgili
+User-agent: Webzio-Extended
 Disallow: /review-portal/
+Disallow: /cdsw/
+Disallow: /standard.html

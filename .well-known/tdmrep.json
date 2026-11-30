@@ -1,0 +1,5 @@
+[
+  { "location": "/cdsw/*", "tdm-reservation": 1, "tdm-policy": "https://custorian.org/terms.html#cdsw" },
+  { "location": "/review-portal/*", "tdm-reservation": 1 },
+  { "location": "/standard.html", "tdm-reservation": 1, "tdm-policy": "https://custorian.org/terms.html#cdsw" }
+]
