@@ -22,17 +22,23 @@ import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 const BUCKET = "standard-releases";
 const RELEASE = "1.0";
 const FILES: { key: string; doc: string; format: string; path: string; licence: string }[] = [
-  { key: "cdsw1-pdf", doc: "CDSW 1 Standard, version 1.0", format: "PDF", path: "v1.0/CDSW-1-Standard-v1.0.pdf", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-pdf", doc: "CDSW 3 Control set, version 1.0", format: "PDF", path: "v1.0/CDSW-3-Control-set-v1.0.pdf", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-xlsx", doc: "CDSW 3 Control set, version 1.0", format: "XLSX", path: "v1.0/CDSW-3-Control-set-v1.0.xlsx", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-csv", doc: "CDSW 3 Control set, version 1.0", format: "CSV", path: "v1.0/CDSW-3-Control-set-v1.0.csv", licence: "CC BY-ND 4.0" },
-  { key: "cdsw3-json", doc: "CDSW 3 Control set, version 1.0", format: "JSON", path: "v1.0/CDSW-3-Control-set-v1.0.json", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-pdf", doc: "CDSW 5 Risk catalogue, version 1.0", format: "PDF", path: "v1.0/CDSW-5-Risk-catalogue-v1.0.pdf", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-xlsx", doc: "CDSW 5 Risk catalogue, version 1.0", format: "XLSX", path: "v1.0/CDSW-5-Risk-catalogue-v1.0.xlsx", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-csv", doc: "CDSW 5 Risk catalogue, version 1.0", format: "CSV", path: "v1.0/CDSW-5-Risk-catalogue-v1.0.csv", licence: "CC BY-ND 4.0" },
-  { key: "cdsw5-json", doc: "CDSW 5 Risk catalogue, version 1.0", format: "JSON", path: "v1.0/CDSW-5-Risk-catalogue-v1.0.json", licence: "CC BY-ND 4.0" },
-  { key: "overlays-xlsx", doc: "CDSW Regulatory Overlays, EU and UK, version 1.0", format: "XLSX", path: "v1.0/CDSW-Regulatory-Overlays-EU-UK-v1.0.xlsx", licence: "CC BY 4.0" },
-  { key: "access-note", doc: "CDSW 2 access note", format: "PDF", path: "v1.0/CDSW-2-access-note-v1.0.pdf", licence: "" },
+  { key: "cdsw1-pdf", doc: "CDSW 1 Standard, version 1.0", format: "PDF", path: "v1.0/1_CDSW_1_Standard/CDSW_1_CDSW_Standard_v1_0.pdf", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-pdf", doc: "CDSW 3 Control set, version 1.0", format: "PDF", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_Control_Set_v1_0.pdf", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-xlsx", doc: "CDSW 3 Control set, version 1.0", format: "XLSX", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_Control_Set_v1_0.xlsx", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-controls-csv", doc: "CDSW 3 controls", format: "CSV", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_controls.csv", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-controls-json", doc: "CDSW 3 controls", format: "JSON", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_controls.json", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-applicability-csv", doc: "CDSW 3 applicability matrix", format: "CSV", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_applicability.csv", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-applicability-json", doc: "CDSW 3 applicability matrix", format: "JSON", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_applicability.json", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-parameters-csv", doc: "CDSW 3 parameters", format: "CSV", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_parameters.csv", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-parameters-json", doc: "CDSW 3 parameters", format: "JSON", path: "v1.0/2_CDSW_3_Control_Set/CDSW_3_v1_0_parameters.json", licence: "CC BY-ND 4.0" },
+  { key: "cdsw3-licence", doc: "CDSW 3 licence", format: "TXT", path: "v1.0/2_CDSW_3_Control_Set/LICENCE.txt", licence: "" },
+  { key: "cdsw5-pdf", doc: "CDSW 5 Risk catalogue, version 1.0", format: "PDF", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_Risk_Catalogue_v1_0.pdf", licence: "CC BY-ND 4.0" },
+  { key: "cdsw5-xlsx", doc: "CDSW 5 Risk catalogue, version 1.0", format: "XLSX", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_Risk_Catalogue_v1_0.xlsx", licence: "CC BY-ND 4.0" },
+  { key: "cdsw5-risks-csv", doc: "CDSW 5 risks", format: "CSV", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_v1_0_risks.csv", licence: "CC BY-ND 4.0" },
+  { key: "cdsw5-risks-json", doc: "CDSW 5 risks", format: "JSON", path: "v1.0/3_CDSW_5_Risk_Catalogue/CDSW_5_v1_0_risks.json", licence: "CC BY-ND 4.0" },
+  { key: "cdsw5-licence", doc: "CDSW 5 licence", format: "TXT", path: "v1.0/3_CDSW_5_Risk_Catalogue/LICENCE.txt", licence: "" },
+  { key: "access-note", doc: "CDSW 2 access note, version 1.0", format: "PDF", path: "v1.0/4_CDSW_2_Access_Note/CDSW_2_Access_Note_v1_0.pdf", licence: "" },
+  { key: "overlays-xlsx", doc: "CDSW Regulatory Overlays, EU and UK, version 1.0 (informative)", format: "XLSX", path: "v1.0/5_Regulatory_Overlays_EU_UK_informative/CDSW_Regulatory_Overlays_v1_0.xlsx", licence: "CC BY 4.0" },
   { key: "sha256sums", doc: "Checksums for every file", format: "TXT", path: "v1.0/SHA256SUMS.txt", licence: "" },
 ];
 const LINK_SECONDS = 600;          // signed download links
@@ -130,8 +136,13 @@ Deno.serve(async (req) => {
   }
 
   // Only files actually uploaded are offered. None yet: say so, and record nothing.
-  const { data: list } = await sb.storage.from(BUCKET).list(`v${RELEASE}`, { limit: 100 });
-  const present = new Set((list ?? []).map((f) => `v${RELEASE}/${f.name}`));
+  // Files sit in sub-folders, as in the release build, so SHA256SUMS.txt checks unchanged.
+  const dirs = [...new Set(FILES.map((f) => f.path.split("/").slice(0, -1).join("/")))];
+  const present = new Set<string>();
+  for (const dir of dirs) {
+    const { data: list } = await sb.storage.from(BUCKET).list(dir, { limit: 100 });
+    for (const f of list ?? []) present.add(`${dir}/${f.name}`);
+  }
   const available = FILES.filter((f) => present.has(f.path));
   if (!available.length) return out(503, { error: "CDSW version 1.0 is not published yet. Please check back soon." });
 

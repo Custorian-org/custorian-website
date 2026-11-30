@@ -9,4 +9,4 @@ enabled = true
 [storage.buckets.standard-releases]
 public = false
 file_size_limit = "50MiB"
-allowed_mime_types = ["application/pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "text/csv", "application/json", "text/plain"]
+allowed_mime_types = ["application/pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "text/csv", "application/json", "text/plain", "application/zip"]
