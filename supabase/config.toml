@@ -1,0 +1,12 @@
+# Supabase CLI config for custorian.org. Only used to declare the private bucket that holds the
+# CDSW release files (see functions/standard-download). Create or update it with:
+#   supabase link --project-ref trvbspdqonajtsiivxwl && supabase seed buckets --linked
+project_id = "custorian-website"
+
+[storage]
+enabled = true
+
+[storage.buckets.standard-releases]
+public = false
+file_size_limit = "50MiB"
+allowed_mime_types = ["application/pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "text/csv", "application/json", "text/plain"]
