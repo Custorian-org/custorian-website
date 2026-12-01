@@ -40,7 +40,8 @@ button:disabled{opacity:.6;cursor:wait}
 <script>
 (() => {
 const P = __PAYLOAD__;
-const KEY = 'cdsw-portal-pw';
+// One remembered password per page (per edition), so switching editions and going back does not ask again.
+const KEY = 'cdsw-portal-pw:' + location.pathname;
 const u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 async function unlock(pw) {
   // Automated browsers (Selenium, Playwright, Puppeteer and the agents built on them) are refused.
