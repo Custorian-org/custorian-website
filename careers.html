@@ -1,11 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custorian: Careers</title>
+<!--k:head title="Careers · Custorian" desc="Open roles and seats at Custorian: volunteer roles intended to become paid, Board of Directors and Advisory Board seats, and how to partner with us."-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Careers · Custorian</title>
 <meta name="description" content="Open roles at Custorian: Founding Engineer, Secure Infrastructure, Head of Communications and Advocacy, Data Protection Officer, and an Advisory Board seat in ethics.">
-<link rel="canonical" href="https://custorian.org/careers.html">
+<link rel="icon" href="/custorian-logomark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/custorian-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/k.css">
+<script src="assets/k.js" defer></script>
+<script src="assets/stage.js" defer></script>
+<!--/k:head-->
+<style>
+.p-team{position:absolute;z-index:3;right:46px;top:118px;width:min(46%,640px);color:#F6F4EF}
+.p-team-hd{display:flex;justify-content:space-between;color:rgba(246,244,239,.5);padding-bottom:14px;border-bottom:1px solid rgba(246,244,239,.14);margin-bottom:6px}
+.p-team-hd b{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px dashed rgba(246,244,239,.6);margin:0 7px 0 14px;vertical-align:0}
+.p-team-hd b.on{background:var(--violet);border:0}
+.p-team-row{padding:12px 0;border-bottom:1px solid rgba(246,244,239,.08)}
+.p-team-row>span{display:block;color:var(--vl);margin-bottom:10px}.p-team-row:last-child{border-bottom:0}
+.p-team ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px 10px}
+.p-team li{width:62px;text-align:center}
+.p-team li i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 7px;border-radius:50%;border:1px dashed rgba(246,244,239,.38);font:500 18px/1 var(--mono);font-style:normal;color:rgba(246,244,239,.55);transition:all .3s;animation:pt 3.2s ease-in-out infinite}
+.p-team li:nth-child(3n) i{animation-delay:1s}.p-team li:nth-child(3n+1) i{animation-delay:2s}
+.p-team li.on i{background:var(--violet);border:0;color:#fff;font:600 14px/1 var(--sans);font-style:normal;animation:none}
+.p-team li a{display:block;color:inherit;text-decoration:none}.p-team li a:hover i,.p-team li a:focus-visible i{animation:none;border:1px solid var(--vl);background:rgba(155,124,255,.18);color:#fff}.p-team li a:hover span{color:var(--vl)}.p-team li span{display:block;font:500 9.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(246,244,239,.5)}
+.p-team li.on span{color:rgba(246,244,239,.8)}
+[id^="seat-"],[id^="role-"]{scroll-margin-top:110px}
+@keyframes pt{0%,100%{border-color:rgba(246,244,239,.3)}50%{border-color:var(--vl);color:var(--vl);box-shadow:0 0 0 5px rgba(155,124,255,.12)}}
+@media (prefers-reduced-motion:reduce){.p-team li i{animation:none}}
+@media (max-width:1100px){.p-team{display:none}}
+</style>
 <meta property="og:title" content="Careers at Custorian">
 <meta property="og:description" content="Help build a European standard for children's safety online. Open roles and how to apply.">
 <meta property="og:image" content="https://custorian.org/og-image.png">
@@ -13,597 +41,273 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Custorian">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/custorian-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="foundation.css?v=9be3b889">
-<link rel="stylesheet" href="sidetabs.css?v=2fdf89dd">
-<style>
-
-  /* --- BRAND FONT MODE: Brand Kit v1.0 (Inter only). Preview toggle, remove before ship. --- */
-  body { font-size:16.5px; line-height:1.62; }
-  .cover h1 { font-weight:700; letter-spacing:-.045em; line-height:1.0; }
-  .cover .lede { font-weight:400; letter-spacing:-.011em; }
-  h2 { font-weight:650; letter-spacing:-.032em; }
-  .intro { font-weight:400; letter-spacing:-.01em; }
-  .tier-price { font-weight:650; letter-spacing:-.04em; }
-  .person .r,
-  .entries .x,
-  .tier-who,
-  .tier-includes,
-  ul.plain li,
-  .callout { letter-spacing:-.006em; }
-  body {
-    background: var(--paper);
-    color: var(--body);
-    font-family: var(--serif);
-    font-size: 17.5px;
-    line-height: 1.68;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ---------- top bar ---------- */
-  .topbar {
-    border-bottom: 1px solid var(--hair);
-    background: var(--paper);
-    position: sticky; top:0; z-index:60;
-  }
-  .topbar a.back {
-    font-family:var(--sans); font-size:12.5px; color:var(--muted);
-    text-decoration:none; letter-spacing:.02em;
-  }
-
-  /* ---------- shell ---------- */
-  .shell { max-width:1180px; margin:0 auto; padding:0 32px 84px; }
-
-  /* ---------- cover ---------- */
-  .cover { padding:96px 0 72px; border-bottom:1px solid var(--line); }
-  .cover h1 {
-    font-family:var(--serif); font-weight:300;
-    font-size:clamp(44px,6.4vw,80px); line-height:1.02;
-    letter-spacing:-.025em; color:var(--ink); margin-bottom:32px;
-  }
-  .cover .lede {
-    font-size:clamp(19px,2.1vw,23px); line-height:1.58;
-    max-width:62ch; color:var(--body); font-weight:300;
-  }
-  .cover .stamp {
-    margin-top:44px; display:flex; flex-wrap:wrap; gap:10px 28px;
-    font-family:var(--sans); font-size:12.5px; color:var(--muted);
-  }
-
-  /* ---------- layout with rail ---------- */
-  .layout { display:grid; grid-template-columns:200px 1fr; gap:64px; padding-top:40px; }
-  .rail { position:sticky; top:104px; align-self:start; }
-  .rail ol { list-style:none; counter-reset:sec; }
-  .rail li { counter-increment:sec; margin-bottom:2px; }
-  .rail a {
-    font-family:var(--sans); font-size:13px; color:var(--muted);
-    text-decoration:none; display:flex; gap:10px; padding:6px 0; line-height:1.4;
-  }
-  .rail a::before {
-    content:counter(sec,decimal-leading-zero);
-    font-family:var(--mono); font-size:10.5px; color:var(--violet-l);
-    padding-top:2px; flex:none;
-  }
-  .rail a:hover { color:var(--ink); }
-
-  .main { min-width:0; max-width:74ch; }
-
-  /* ---------- sections ---------- */
-  section { padding-bottom:48px; }
-  section + section { border-top:1px solid var(--hair); padding-top:40px; }
-  h2 {
-    font-family:var(--serif); font-weight:400;
-    font-size:clamp(29px,3.4vw,38px); line-height:1.16; letter-spacing:-.02em;
-    color:var(--ink); margin-bottom:10px;
-  }
-  h3 {
-    font-family:var(--sans); font-weight:600; font-size:16.5px;
-    letter-spacing:-.01em; color:var(--ink); margin:44px 0 12px;
-  }
-  p { margin-bottom:20px; }
-  p:last-child { margin-bottom:0; }
-  a.inline { color:var(--violet); text-decoration:none; border-bottom:1px solid rgba(91,65,194,.3); }
-  a.inline:hover { border-bottom-color:var(--violet); }
-  .intro { font-size:19.5px; line-height:1.6; color:var(--body); font-weight:300; margin-bottom:28px; }
-
-  /* ---------- key facts ---------- */
-  .facts { margin:32px 0 8px; border-top:1px solid var(--line); }
-  .facts > div {
-    display:grid; grid-template-columns:200px 1fr; gap:24px;
-    padding:15px 0; border-bottom:1px solid var(--hair);
-  }
-  .facts .k {
-    font-family:var(--sans); font-size:12.5px; color:var(--muted);
-    letter-spacing:.02em; padding-top:2px;
-  }
-  .facts .v { font-family:var(--mono); font-size:14px; color:var(--ink); line-height:1.5; }
-
-  /* ---------- people ---------- */
-  .people { margin:26px 0 12px; }
-  .person { padding:22px 0; border-top:1px solid var(--hair); }
-  .person:last-child { border-bottom:1px solid var(--hair); }
-  .person .n { font-family:var(--sans); font-weight:600; font-size:16px; color:var(--ink); margin-bottom:5px; }
-  .person .r { font-size:16px; color:var(--body); line-height:1.6; }
-  .person.has-ph { display:grid; grid-template-columns:76px 1fr; gap:0 20px; align-items:start; }
-  .person .ph { grid-row:1 / span 3; width:76px; height:76px; border-radius:50%; overflow:hidden; background:var(--violet, #5B41C2); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-weight:600; font-size:22px; letter-spacing:.02em; }
-  .person .ph img { width:100%; height:100%; object-fit:cover; display:block; }
-  .person.has-ph .tag { justify-self:start; }
-  @media (max-width:560px) { .person.has-ph { grid-template-columns:56px 1fr; gap:0 14px; } .person .ph { width:56px; height:56px; font-size:17px; } }
-  .tag {
-    display:inline-block; font-family:var(--sans); font-size:10.5px; font-weight:600;
-    letter-spacing:.1em; text-transform:uppercase; color:var(--violet);
-    border:1px solid rgba(91,65,194,.28); border-radius:100px; padding:2px 10px; margin-bottom:9px;
-  }
-
-  /* ---------- firewalls ---------- */
-  .firewalls { list-style:none; counter-reset:fw; margin:30px 0 0; }
-  .firewalls li {
-    counter-increment:fw; position:relative;
-    padding:20px 0 20px 52px; border-top:1px solid var(--hair);
-  }
-  .firewalls li:last-child { border-bottom:1px solid var(--hair); }
-  .firewalls li::before {
-    content:counter(fw,decimal-leading-zero);
-    position:absolute; left:0; top:22px;
-    font-family:var(--mono); font-size:11px; color:var(--violet-l);
-  }
-  .firewalls strong { display:block; font-family:var(--sans); font-size:15px; margin-bottom:4px; }
-
-  /* ---------- networks ---------- */
-
-  /* ---------- note / callout ---------- */
-  .callout {
-    background:var(--card); border:1px solid var(--line); border-left:2px solid var(--violet);
-    padding:24px 28px; margin:32px 0; font-size:16.5px; line-height:1.6;
-  }
-  .note { font-size:15px; color:var(--muted); line-height:1.6; }
-
-  /* ---------- tiers ---------- */
-  .tiers { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); margin:32px 0 22px; border:1px solid var(--line); }
-  .tier { background:var(--card); padding:26px 24px; display:flex; flex-direction:column; }
-  .tier-name { font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
-  .tier-price { font-family:var(--serif); font-size:38px; font-weight:300; color:var(--ink); letter-spacing:-.03em; line-height:1; margin-bottom:14px; }
-  .tier-price span { font-family:var(--sans); font-size:13px; font-weight:400; color:var(--muted); letter-spacing:0; }
-  .tier-who { font-size:15.5px; color:var(--ink); margin-bottom:10px; }
-  .tier-includes { font-size:15px; color:var(--body); line-height:1.55; flex:1; }
-  .tier a {
-    font-family:var(--sans); font-size:13px; font-weight:600; color:var(--violet);
-    text-decoration:none; margin-top:18px; display:inline-block;
-  }
-  .tier a:hover { color:var(--ink); }
-
-  .btn {
-    display:inline-block; font-family:var(--sans); font-size:14px; font-weight:600;
-    background:var(--violet); color:#fff; text-decoration:none;
-    padding:12px 24px; border-radius:2px;
-  }
-
-  /* ---------- lists ---------- */
-  ul.plain { list-style:none; margin:24px 0 0; column-count:2; column-gap:40px; }
-  ul.plain li {
-    font-size:16px; padding:9px 0 9px 18px; position:relative;
-    break-inside:avoid; color:var(--ink);
-  }
-  ul.plain li::before { content:''; position:absolute; left:0; top:18px; width:6px; height:1px; background:var(--violet-l); }
-
-  .entries { list-style:none; margin:26px 0 0; }
-  .entries li { padding:20px 0; border-top:1px solid var(--hair); }
-  .entries li:last-child { border-bottom:1px solid var(--hair); }
-  .entries .d { font-family:var(--mono); font-size:11.5px; color:var(--violet-l); letter-spacing:.04em; margin-bottom:6px; }
-  .entries .t { font-family:var(--sans); font-weight:600; font-size:16px; color:var(--ink); margin-bottom:5px; }
-  .entries .t a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
-  .entries .t a:hover { color:var(--violet); }
-  .entries .x { font-size:16px; color:var(--body); line-height:1.58; }
-
-  /* ---------- footer ---------- */
-  footer {
-    border-top:1px solid var(--line); margin-top:40px; padding:44px 0 0;
-    font-family:var(--sans); font-size:13.5px; color:var(--muted);
-  }
-
-  .flag {
-    background:#fff8e6; border:1px solid #e8d9a8; border-radius:3px;
-    padding:14px 18px; margin:0 0 0; font-family:var(--sans); font-size:13px;
-    color:#6b5618; line-height:1.55;
-  }
-
-  @media (max-width:900px) {
-    body { font-size:17px; }
-    .shell { padding:0 20px 60px; }
-    .topbar .inner { padding:12px 20px; }
-    .layout { grid-template-columns:1fr; gap:0; padding-top:28px; }
-    .rail { display:none; }
-    .cover { padding:60px 0 48px; }
-    .tiers { grid-template-columns:1fr; }
-    .facts div { grid-template-columns:1fr; gap:4px; }
-    ul.plain { column-count:1; }
-  }
-  /* ---------- careers ---------- */
-  .roles { margin:28px 0 0; border-top:1px solid var(--line); }
-  .role { padding:30px 0; border-bottom:1px solid var(--line); scroll-margin-top:90px; }
-  .role h3 { margin:2px 0 10px; font-size:21px; }
-  .rfacts { margin:16px 0 18px; border-top:1px solid var(--hair); }
-  .rfacts > div { display:grid; grid-template-columns:120px 1fr; gap:16px; padding:9px 0; border-bottom:1px solid var(--hair); font-size:15px; color:var(--ink); }
-  .rfacts span { font-family:var(--sans); font-size:12px; color:var(--muted); letter-spacing:.02em; padding-top:2px; }
-  .rfacts.wide { margin-top:24px; }
-  .ractions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
-  .ractions .pdf { font-family:var(--sans); font-size:13.5px; font-weight:600; color:var(--violet); text-decoration:none; }
-  .ractions .pdf:hover { color:var(--ink); }
-  ul.ticks { list-style:none; margin:8px 0 24px; }
-  ul.ticks li { position:relative; padding:8px 0 8px 18px; font-size:16.5px; }
-  ul.ticks li::before { content:''; position:absolute; left:0; top:20px; width:6px; height:1px; background:var(--violet-l); }
-
-  /* ---------- application form ---------- */
-  .cform { margin-top:26px; background:var(--card); border:1px solid var(--line); padding:28px; font-family:var(--sans); }
-  .cform .row { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
-  .cform .field { margin-bottom:18px; }
-  .cform .field.full { grid-column:1 / -1; }
-  .cform label { display:block; font-size:13.5px; font-weight:600; color:var(--ink); margin-bottom:6px; line-height:1.45; }
-  .cform input[type=text], .cform input:not([type]), .cform input[type=email], .cform input[type=url], .cform select {
-    width:100%; font:inherit; font-size:15px; padding:10px 12px; border:1px solid var(--line); border-radius:2px; background:#fff; color:var(--ink);
-  }
-  .cform input[type=file] { font:inherit; font-size:14px; width:100%; padding:10px; border:1px dashed var(--line); background:#fff; border-radius:2px; }
-  .cform input:focus, .cform select:focus { outline:2px solid var(--violet-l); outline-offset:1px; border-color:var(--violet); }
-  .cform textarea { width:100%; font:inherit; font-size:15px; padding:11px 12px; border:1px solid var(--line); background:#fff; border-radius:2px; resize:vertical; }
-  .cform textarea:focus { outline:2px solid var(--violet-l); outline-offset:1px; border-color:var(--violet); }
-  .cform .kinds { border:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; }
-  .cform .kinds legend { font-size:13.5px; font-weight:600; color:var(--ink); margin-bottom:8px; }
-  .cform .kinds label { display:flex; gap:8px; align-items:center; font-weight:400; font-size:14.5px; margin:0; }
-  @media (max-width:640px) { .cform .kinds { grid-template-columns:1fr; } }
-  .cform .hint { font-size:12.5px; color:var(--muted); margin:6px 0 0; }
-  .cform .check { display:flex; gap:10px; align-items:flex-start; }
-  .cform .check input { margin-top:4px; flex:none; }
-  .cform .check label { font-weight:400; font-size:14px; color:var(--body); }
-  .cform details.alt { margin:-4px 0 20px; font-size:14px; }
-  .cform details.alt summary { cursor:pointer; color:var(--violet); font-weight:600; font-size:13.5px; }
-  .cform details.alt .row { margin-top:12px; }
-  .cform .btn { border:0; cursor:pointer; }
-  .cform .btn[disabled] { opacity:.6; cursor:default; }
-  .cform .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .cerr { background:#fdf0ee; border:1px solid #ecc9c2; color:#8a2d1d; padding:12px 14px; font-size:14px; margin:0 0 16px; }
-  .progress { font-size:13.5px; color:var(--muted); margin:12px 0 0; }
-  .cdone { margin-top:26px; background:var(--card); border:1px solid var(--line); border-left:2px solid var(--green); padding:24px 28px; }
-  .cdone strong { font-family:var(--sans); color:var(--ink); display:block; margin-bottom:8px; }
-  @media (max-width:900px) {
-    .cform { padding:20px 16px; }
-    .cform .row { grid-template-columns:1fr; }
-    .rfacts > div { grid-template-columns:1fr; gap:2px; }
-  }
-
-  /* ---------- open advisory seats ---------- */
-  .seats { margin:22px 0 18px; border-top:1px solid var(--line); }
-  .seat { padding:18px 0; border-bottom:1px solid var(--hair); display:grid; grid-template-columns:200px 1fr; gap:4px 24px; scroll-margin-top:90px; }
-  .seat b { font-family:var(--sans); font-size:15.5px; font-weight:600; color:var(--ink); grid-row:span 2; }
-  .seat span { font-size:15.5px; line-height:1.55; color:var(--body); }
-  .seat-apply { justify-self:start; margin-top:10px; }
-  @media (max-width:900px) { .seat { grid-template-columns:1fr; } .seat b { grid-row:auto; } }
-</style>
+<link rel="canonical" href="https://custorian.org/careers.html">
+<script src="track.js"></script>
 </head>
+<body>
+<!--k:header-->
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-hd">
+  <a class="k-brand" href="index.html" aria-label="Custorian home"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="15" y="15" width="10" height="10"/><rect x="47" y="15" width="10" height="10"/><rect x="79" y="15" width="10" height="10"/><rect x="111" y="15" width="10" height="10"/><rect x="143" y="15" width="10" height="10"/><rect x="175" y="15" width="10" height="10"/><rect x="15" y="47" width="10" height="10"/><rect x="175" y="47" width="10" height="10"/><rect x="15" y="79" width="10" height="10"/><rect x="175" y="79" width="10" height="10"/><rect x="15" y="111" width="10" height="10"/><rect x="175" y="111" width="10" height="10"/><rect x="15" y="143" width="10" height="10"/><rect x="175" y="143" width="10" height="10"/><rect x="15" y="175" width="10" height="10"/><rect x="47" y="175" width="10" height="10"/><rect x="79" y="175" width="10" height="10"/><rect x="111" y="175" width="10" height="10"/><rect x="143" y="175" width="10" height="10"/><rect x="175" y="175" width="10" height="10"/><rect class="in" x="71" y="71" width="26" height="26"/><rect class="in" x="103" y="71" width="26" height="26"/><rect class="in" x="71" y="103" width="26" height="26"/><rect class="in" x="103" y="103" width="26" height="26"/></svg> CUSTORIAN</a>
+  <nav class="k-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="cdsw/index.html">CDSW</a>
+    <a href="registry.html">Register</a>
+    <a href="membership.html">Membership</a>
+    <a href="governance.html">Governance</a>
+    <a href="careers.html">Careers</a>
+    <a class="k-nav-cta" href="cdsw/index.html">Read CDSW</a>
+  </nav>
+</header>
+<!--/k:header-->
 
-<nav class="sidetabs" aria-label="Sections">
-  <a class="sidetab solid" href="index.html#take-action">Take action</a>
-  <a class="sidetab" href="index.html#about">About</a>
-  <a class="sidetab" href="how-it-works.html">How it works</a>
-  <a class="sidetab" href="registry.html">Register</a>
-  <a class="sidetab" href="membership.html">Membership</a>
-  <a class="sidetab" href="governance.html">Governance</a>
-  <a class="sidetab" href="governance.html#advisory">Advisory</a>
-</nav>
+<main id="main">
+<style>
+.p-careers-hero h1{font-size:clamp(46px,6.4vw,118px);max-width:none!important}
+.p-careers-meta{display:flex;gap:10px 28px;flex-wrap:wrap;color:rgba(246,244,239,.6);margin-top:3vh}
+.p-careers-meta span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--vl);margin-right:10px;vertical-align:1px}
+.p-careers-role{border-top:1px solid var(--ink);padding:34px 0 40px}
+.p-careers-role + .p-careers-role{margin-top:8px}
+.p-careers-role .tagline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.p-careers-role .tagline span{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--violet);color:var(--violet)}
+.p-careers-role .tagline span.fill{background:var(--violet);color:#fff}
+.p-careers-role h3{font-weight:800;font-size:clamp(26px,2.8vw,40px);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px;max-width:18ch}
+.p-careers-role > p{max-width:44em}
+.p-careers-role .k-dl{margin-top:22px}
+.p-careers-role .acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:24px}
+.p-careers-seats .k-card{min-height:250px}
+.p-careers-seats .k-card .ind{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+a.k-card:hover .ind{color:rgba(255,255,255,.7)}
+.p-careers-form input[type=file]{border:1px dashed var(--ink);padding:14px 12px;background:#fff;font-size:14px;cursor:pointer}
+.p-careers-form input[type=file]::file-selector-button{font:600 12px/1 var(--sans);border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 12px;margin-right:12px;cursor:pointer}
+.p-careers-form details{grid-column:1/-1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.p-careers-form details summary{cursor:pointer;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.p-careers-form details .inner{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin-top:16px}
+.p-careers-form details .inner p{grid-column:1/-1;font-size:14px;color:var(--body)}
+.p-careers-form fieldset{grid-column:1/-1;border:0;padding:0;margin:0}
+.p-careers-form fieldset legend{font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.p-careers-form fieldset legend b{color:var(--violet);font-weight:500}
+.p-careers-form .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.p-careers-form .opts .k-check{grid-column:auto}
+.p-careers-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-careers-done{display:grid;margin-top:10px}
+.p-careers-done[hidden],.p-careers-form[hidden],.p-careers-form [hidden]{display:none!important}
+.p-careers-form .k-err{grid-column:1/-1;margin:0;padding:12px 14px;border-left:3px solid #B3261E;background:#FCEEEE;color:#7A1A14;font-size:14.5px;line-height:1.5}
+.p-careers-form .k-prog{flex-basis:100%;margin:0;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+.p-careers-form .k-btn[disabled]{opacity:.6;cursor:wait}
+@media (max-width:600px){.p-careers-form details .inner,.p-careers-form .opts{grid-template-columns:1fr}}
+</style>
 
-<div class="topbar">
-  <div class="inner">
-    <span class="navleft">
-      <button type="button" class="navbtn" id="backBtn" title="Back to the previous page" aria-label="Back to the previous page">&larr;</button>
-      <a class="navbtn" href="index.html" title="Home">Home</a>
-      <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Custorian"> <rect class="outer" style="--idx:0" x="15" y="15" width="10" height="10"/> <rect class="outer" style="--idx:1" x="47" y="15" width="10" height="10"/> <rect class="outer" style="--idx:2" x="79" y="15" width="10" height="10"/> <rect class="outer" style="--idx:3" x="111" y="15" width="10" height="10"/> <rect class="outer" style="--idx:4" x="143" y="15" width="10" height="10"/> <rect class="outer" style="--idx:5" x="175" y="15" width="10" height="10"/> <rect class="outer" style="--idx:19" x="15" y="47" width="10" height="10"/> <rect class="outer" style="--idx:20" x="47" y="47" width="10" height="10"/> <rect class="outer" style="--idx:21" x="79" y="47" width="10" height="10"/> <rect class="outer" style="--idx:22" x="111" y="47" width="10" height="10"/> <rect class="outer" style="--idx:23" x="143" y="47" width="10" height="10"/> <rect class="outer" style="--idx:6" x="175" y="47" width="10" height="10"/> <rect class="outer" style="--idx:18" x="15" y="79" width="10" height="10"/> <rect class="outer" style="--idx:31" x="47" y="79" width="10" height="10"/> <rect class="outer" style="--idx:24" x="143" y="79" width="10" height="10"/> <rect class="outer" style="--idx:7" x="175" y="79" width="10" height="10"/> <rect class="outer" style="--idx:17" x="15" y="111" width="10" height="10"/> <rect class="outer" style="--idx:30" x="47" y="111" width="10" height="10"/> <rect class="outer" style="--idx:25" x="143" y="111" width="10" height="10"/> <rect class="outer" style="--idx:8" x="175" y="111" width="10" height="10"/> <rect class="outer" style="--idx:16" x="15" y="143" width="10" height="10"/> <rect class="outer" style="--idx:29" x="47" y="143" width="10" height="10"/> <rect class="outer" style="--idx:28" x="79" y="143" width="10" height="10"/> <rect class="outer" style="--idx:27" x="111" y="143" width="10" height="10"/> <rect class="outer" style="--idx:26" x="143" y="143" width="10" height="10"/> <rect class="outer" style="--idx:9" x="175" y="143" width="10" height="10"/> <rect class="outer" style="--idx:15" x="15" y="175" width="10" height="10"/> <rect class="outer" style="--idx:14" x="47" y="175" width="10" height="10"/> <rect class="outer" style="--idx:13" x="79" y="175" width="10" height="10"/> <rect class="outer" style="--idx:12" x="111" y="175" width="10" height="10"/> <rect class="outer" style="--idx:11" x="143" y="175" width="10" height="10"/> <rect class="outer" style="--idx:10" x="175" y="175" width="10" height="10"/> <rect class="inner i1" x="71" y="71" width="26" height="26"/> <rect class="inner i2" x="103" y="71" width="26" height="26"/> <rect class="inner i3" x="71" y="103" width="26" height="26"/> <rect class="inner i4" x="103" y="103" width="26" height="26"/> </svg> Custorian</a>
-    </span>
+<section class="k-phero has-stage p-careers-hero" data-dk aria-label="Careers at Custorian">
+  <div class="k-phero-stage"></div><div class="p-team" role="navigation" aria-label="Seats and roles"><div class="p-team-hd k-mono"><span>The people behind the standard</span><span><b class="on"></b>In post <b></b>Open</span></div><div class="p-team-row"><span class="k-mono">Board</span><ul><li class="on"><i>TB</i><span>Founder, interim chair</span></li><li class="on"><i>WP</i><span>Co-Founder</span></li><li><a href="#seat-b-chair" aria-label="Open: Independent Chair"><i>+</i><span>Indep. chair</span></a></li><li><a href="#seat-b-vice-chair" aria-label="Open: Vice Chair"><i>+</i><span>Vice Chair</span></a></li><li><a href="#seat-b-treasurer" aria-label="Open: Treasurer"><i>+</i><span>Treasurer</span></a></li><li><a href="#seat-b-secretary" aria-label="Open: Secretary"><i>+</i><span>Secretary</span></a></li><li><a href="#seat-b-legal" aria-label="Open: Legal"><i>+</i><span>Legal</span></a></li><li><a href="#seat-b-child-safety" aria-label="Open: Child safety"><i>+</i><span>Child safety</span></a></li></ul></div><div class="p-team-row"><span class="k-mono">Advisory Board</span><ul><li class="on"><i>BL</i><span>Standards</span></li><li class="on"><i>AM</i><span>Standards</span></li><li class="on"><i>AK</i><span>Policy</span></li><li class="on"><i>SM</i><span>Policy</span></li><li><a href="#seat-a-legal" aria-label="Open: Legal"><i>+</i><span>Legal</span></a></li><li><a href="#seat-a-technology" aria-label="Open: Technology"><i>+</i><span>Technology</span></a></li><li><a href="#seat-a-law-enf" aria-label="Open: Law enf."><i>+</i><span>Law enf.</span></a></li><li><a href="#seat-a-youth" aria-label="Open: Youth"><i>+</i><span>Youth</span></a></li><li><a href="#seat-a-ethics" aria-label="Open: Ethics"><i>+</i><span>Ethics</span></a></li></ul></div><div class="p-team-row"><span class="k-mono">Team</span><ul><li><a href="#role-engineer" aria-label="Open: Engineer"><i>+</i><span>Engineer</span></a></li><li><a href="#role-comms" aria-label="Open: Comms"><i>+</i><span>Comms</span></a></li><li><a href="#role-dpo" aria-label="Open: DPO"><i>+</i><span>DPO</span></a></li></ul></div></div>
+  <div>
+    <div class="k-kicker k-mono">Join us &middot; Foreningen Custorian</div>
+    <h1>Careers at<br><em>Custorian.</em></h1>
+    <div class="p-careers-meta k-mono"><span>Remote, Europe</span><span>Applications reviewed on a rolling basis</span></div>
   </div>
-</div>
-
-<div class="shell">
-
-  <div class="cover">
-    <div class="eyebrow">Join us</div>
-    <h1>Careers at Custorian.</h1>
-    <p class="lede">We are a small team building a European standard for children&rsquo;s safety online, the research behind it, and the infrastructure that helps take child sexual abuse material down faster. These are the roles and seats we are looking to fill now. Organisations that want to work with us can <a class="inline" href="#partner">get in touch as a partner</a>.</p>
-    <div class="stamp">
-      <span>Foreningen Custorian</span>
-      <span>Remote, Europe</span>
-      <span>Applications reviewed on a rolling basis</span>
+  <div class="k-phero-foot">
+    <p class="k-lede">We are a small team building a European standard for children&rsquo;s safety online, the research behind it, and the infrastructure that helps take child sexual abuse material down faster. These are the roles and seats we are looking to fill now. Organisations that want to work with us can <a class="k-link" href="#partner">get in touch as a partner</a>.</p>
+    <div class="k-phero-facts">
+      <div><b data-count="3">3</b><span class="k-mono">Open roles</span></div>
+      <div><b data-count="6">6</b><span class="k-mono">Board seats</span></div>
+      <div><b data-count="5">5</b><span class="k-mono">Advisory seats</span></div>
     </div>
   </div>
+</section>
 
-  <div class="layout">
+<div class="k-doc">
+  <aside class="k-toc" aria-label="On this page">
+    <span class="k-mono">On this page</span>
+    <ol>
+      <li><a href="#roles">Open roles</a></li>
+      <li><a href="#board">Board of Directors</a></li>
+      <li><a href="#advisory">Advisory Board</a></li>
+      <li><a href="#how">How we work</a></li>
+      <li><a href="#apply">Apply</a></li>
+      <li><a href="#partner">Partner with us</a></li>
+    </ol>
+  </aside>
 
-    <aside class="rail">
-      <ol>
-        <li><a href="#roles">Open roles</a></li>
-        <li><a href="#board">Board of Directors</a></li>
-        <li><a href="#advisory">Advisory Board</a></li>
-        <li><a href="#how">How we work</a></li>
-        <li><a href="#apply">Apply</a></li>
-        <li><a href="#partner">Partner with us</a></li>
+  <div class="k-prose">
+
+    <section class="k-sec" id="roles">
+      <span class="k-num k-mono">01 &middot; Open roles</span>
+      <h2>Volunteer now. <em>Considered first</em> when it is paid.</h2>
+      <p class="k-intro">All open roles are volunteer positions, and each one shows the time we expect per week. Every role is intended to become paid once dedicated funding is secured. We cannot promise a date or salary, but the person in the role is considered first.</p>
+
+      <article class="p-careers-role" id="role-engineer">
+        <div class="tagline"><span class="fill">Volunteer position</span><span>Engineering</span><span>1 to 2 days a week</span></div>
+        <h3>Founding Engineer, Secure Infrastructure</h3>
+        <p>Take two early-stage infrastructure tools from our research and development arm, the Notice Exchange and the Commons, from working prototypes to secure, production-ready systems: threat modelling, encryption, access control and audit logging, integrations with partner organisations, and technical onboarding of pilot partners. The systems never handle abuse material itself, only hashes and metadata.</p>
+        <p>Suits an experienced engineer who can give us 1 to 2 days a week for at least the next 6 to 12 months, for example a freelance security or platform engineer, someone on a career break, or someone with a public-sector, CERT or trust and safety background. You cannot currently work for an online service covered by the standard, or for a company selling child-safety products.</p>
+        <dl class="k-dl">
+          <dt>Engagement</dt><dd>Volunteer position; intended to become paid once funded</dd>
+          <dt>Time per week</dt><dd>Around 1 to 2 days a week to start</dd>
+          <dt>Location</dt><dd>Netherlands-based, remote, occasional travel</dd>
+          <dt>Vetting</dt><dd>Background checks, including a Dutch certificate of conduct (VOG)</dd>
+        </dl>
+        <div class="acts"><a class="k-btn solid" href="#apply" data-role="Founding Engineer, Secure Infrastructure">Apply for this role <i>&rarr;</i></a><a class="k-link" href="careers/custorian-role-founding-engineer-secure-infrastructure.pdf">Full role profile (PDF)</a></div>
+      </article>
+
+      <article class="p-careers-role" id="role-comms">
+        <div class="tagline"><span class="fill">Volunteer position</span><span>Communications</span><span>8 to 10 hours a week</span></div>
+        <h3>Head of Communications and Advocacy</h3>
+        <p>Lead how we talk about the standard, the certification scheme and our research: the version 1.0 launch and later public consultations, position papers and policy briefs, media relations, our channels and plain-language guidance for parents and professionals, and representing Custorian at meetings and events in Brussels. Above all, hold the line between what we can say and what we can show.</p>
+        <p>Suits an experienced communications or public affairs professional who can give us 8 to 10 hours a week for at least the next 6 to 12 months, for example someone freelance in Brussels, from an NGO or child rights organisation, or a former journalist or policy adviser. You cannot hold a paid or advisory role with an online service the standard covers, or with a company selling related products or services.</p>
+        <dl class="k-dl">
+          <dt>Engagement</dt><dd>Volunteer position; intended to become paid once funded</dd>
+          <dt>Time per week</dt><dd>8 to 10 hours a week</dd>
+          <dt>Location</dt><dd>Remote, within EU time zones; Brussels-based preferred</dd>
+          <dt>Vetting</dt><dd>B&oslash;rneattest or equivalent only if the role includes direct contact with children</dd>
+        </dl>
+        <div class="acts"><a class="k-btn solid" href="#apply" data-role="Head of Communications and Advocacy">Apply for this role <i>&rarr;</i></a><a class="k-link" href="careers/custorian-role-head-of-communications-and-advocacy.pdf">Full role profile (PDF)</a></div>
+      </article>
+
+      <article class="p-careers-role" id="role-dpo">
+        <div class="tagline"><span class="fill">Volunteer position</span><span>Data protection</span><span>4 to 6 hours a week</span></div>
+        <h3>Data Protection Officer</h3>
+        <p>Be our first Data Protection Officer, with the tasks and independence set out in Articles 37 to 39 of the GDPR: advise the Board and team, review impact assessments, keep our records of processing current, handle data subject requests and act as our contact with Datatilsynet. You report directly to the Board.</p>
+        <dl class="k-dl">
+          <dt>Engagement</dt><dd>Volunteer position; intended to become paid once funded</dd>
+          <dt>Time per week</dt><dd>Around 4 to 6 hours a week to start</dd>
+          <dt>Location</dt><dd>Remote, within EU time zones; Denmark-based preferred</dd>
+          <dt>Vetting</dt><dd>Criminal record certificate, or equivalent; b&oslash;rneattest only if the role includes direct contact with children</dd>
+        </dl>
+        <div class="acts"><a class="k-btn solid" href="#apply" data-role="Data Protection Officer">Apply for this role <i>&rarr;</i></a><a class="k-link" href="careers/custorian-role-data-protection-officer.pdf">Full role profile (PDF)</a></div>
+      </article>
+    </section>
+
+    <section class="k-sec" id="board">
+      <span class="k-num k-mono">02 &middot; Board of Directors</span>
+      <h2>Six seats <em>open.</em></h2>
+      <p class="k-intro">The <a href="governance.html#board">Board</a> governs Custorian. Board seats are unpaid, run for two-year terms and take four to six virtual meetings a year, with papers read in advance.</p>
+      <p>New directors are appointed by the sitting Board and ratified by the general assembly, and you do not need to be a member to apply (&sect;&nbsp;3.4 and &sect;&nbsp;5.1). The articles require at least two independent directors: in the previous three years, no job, fees, ownership or management role with Custorian, a certification body under the scheme, or a platform certified or seeking certification under it (&sect;&nbsp;5.5).</p>
+      <div class="k-cards p-careers-seats" style="--cols:2">
+        <a id="seat-b-chair" class="k-card" href="index.html?seat=Chair#governance"><span class="k-mono">Seat 01</span><h3>Independent Chair</h3><p>Lead the Board and hold continuity as Custorian moves from building the standard to running it, and act as the association&rsquo;s legal signatory. The founder chairs the Board only until an independent chair is elected, which the articles require us to seek by 31 December 2028 (&sect;&nbsp;5.4).</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-b-vice-chair" class="k-card" href="index.html?seat=Vice%20Chair#governance"><span class="k-mono">Seat 02 &middot; Independent</span><h3>Vice Chair</h3><p>Deputise for the Chair, and lead every decision about the founder&rsquo;s role, pay or conflicts of interest, on which the founder does not vote. You also hold board-level oversight of safeguarding.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-b-treasurer" class="k-card" href="index.html?seat=Treasurer#governance"><span class="k-mono">Seat 03 &middot; Independent</span><h3>Treasurer</h3><p>Oversee our finances, budget, grant compliance and financial controls, co-sign larger payments, watch our reserves and how much we rely on any one funder, and present the budget and annual accounts.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-b-secretary" class="k-card" href="index.html?seat=Secretary#governance"><span class="k-mono">Seat 04 &middot; Independent</span><h3>Secretary</h3><p>Keep the Board&rsquo;s record: minutes, the register, the resolutions log and the Advisory Board roster. You record declared conflicts of interest and keep our published decisions log current.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-b-legal" class="k-card" href="index.html?seat=Legal%20Adviser#governance"><span class="k-mono">Seat 05</span><h3>Legal Adviser</h3><p>Counsel-level oversight of our contracts, licences and regulatory exposure, including the licensing terms of the standard. The seat currently attends Board meetings without a vote.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-b-child-safety" class="k-card" href="index.html?seat=Child%20Digital%20Safety%20%26%20Wellbeing#governance"><span class="k-mono">Seat 06 &middot; Independent</span><h3>Child Digital Safety and Wellbeing</h3><p>The Board&rsquo;s subject-matter anchor, so that decisions are not driven by financial and legal considerations alone. We are looking for someone with a track record of building and scaling child-safety organisations, in the non-profit or for-profit sector. Safeguarding and survivor-informed practice are required.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+      </div>
+      <div class="k-note"><span class="k-mono">How applying works</span><p>Applying opens our governance expression of interest form with the seat selected. Every director files the declarations our Conflict of Interest Policy requires, and independent directors confirm their independence in writing each year.</p></div>
+    </section>
+
+    <section class="k-sec" id="advisory">
+      <span class="k-num k-mono">03 &middot; Advisory Board</span>
+      <h2>Five seats for <em>independent advice.</em></h2>
+      <p class="k-intro">Our <a href="governance.html#advisory">Advisory Board</a> gives independent, non-binding advice to the Board and the standard&rsquo;s committees. Seats are unpaid and non-voting, formalised by a memorandum of understanding, and take a few meetings a year plus written advice when a question comes up.</p>
+      <p>These five are open now; read more in our <a href="governance.html#advisory-open">governance section</a>.</p>
+      <div class="k-cards p-careers-seats" style="--cols:2">
+        <a id="seat-a-legal" class="k-card" href="index.html?seat=Legal#advisory-interest"><span class="k-mono">Advisory 01</span><h3>Legal and regulatory</h3><p>Knowledge of the Digital Services Act, the GDPR, the Audiovisual Media Services Directive, national online safety law or children&rsquo;s rights law. You would advise on the legal references in the standard and on how it lines up with regulation.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-a-technology" class="k-card" href="index.html?seat=Technology%20and%20security#advisory-interest"><span class="k-mono">Advisory 02</span><h3>Technology and security</h3><p>Experience in security engineering, trust and safety, privacy-enhancing technology or age assurance. You would help peer review the standard&rsquo;s technical controls and the tools we build.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-a-law-enf" class="k-card" href="index.html?seat=Law%20enforcement#advisory-interest"><span class="k-mono">Advisory 03</span><h3>Law enforcement</h3><p>Current or former experience of child exploitation investigations, victim identification or reporting of illegal content. You would advise on how reports and evidence flow between hotlines, providers and police.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-a-youth" class="k-card" href="index.html?seat=Youth#advisory-interest"><span class="k-mono">Advisory 04</span><h3>Youth perspectives</h3><p>Experience of bringing children&rsquo;s and young people&rsquo;s views into decisions, for example through a youth council or youth participation work. You would help make sure the standard reflects what young people actually experience online.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a id="seat-a-ethics" class="k-card" href="index.html?seat=Ethics#advisory-interest"><span class="k-mono">Advisory 05</span><h3>Ethics</h3><p>Background in applied, research or technology ethics, or children&rsquo;s rights, ideally with ethics committee experience. You would advise on consent and assent in our research, the balance between safety and children&rsquo;s privacy and autonomy, and the ethics of data use and AI in our work.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <div class="k-card dark"><span class="k-mono">How applying works</span><h3>While in post</h3><p>Applying opens our Advisory Board form with the seat selected. While in post you cannot hold a paid or advisory role with an online service the standard covers.</p></div>
+      </div>
+    </section>
+
+    <section class="k-sec" id="how">
+      <span class="k-num k-mono">04 &middot; How we work</span>
+      <h2>Remote, independent, <em>safeguarded.</em></h2>
+      <ol class="k-list">
+        <li><b>Remote first.</b> We work across Europe, with a weekly check-in and written decisions.</li>
+        <li><b>Independence.</b> While in post you cannot hold a paid or advisory role with an online service the standard covers, or with a company selling products or services related to it.</li>
+        <li><b>Safeguarding.</b> Roles that touch work with or about children need a b&oslash;rneattest or the equivalent check from your country, and a volunteer agreement covering confidentiality, data protection and safeguarding.</li>
+        <li><b>Expenses.</b> Pre-approved out-of-pocket expenses are reimbursed.</li>
       </ol>
-    </aside>
+      <p>We welcome applications from everyone, whatever their background, and we assess every application on the skills and experience it shows. If you meet most of what a role asks but not all, we would still like to hear from you.</p>
+    </section>
 
-    <main class="main">
-
-      <section id="roles">
-        <span class="sectnum">01</span>
-        <h2>Open roles</h2>
-        <p class="intro">All open roles are volunteer positions, and each one shows the time we expect per week. Every role is intended to become paid once dedicated funding is secured. We cannot promise a date or salary, but the person in the role is considered first.</p>
-
-        <div class="roles">
-          <article class="role" id="founding-engineer"><span id="lead-security-engineer"></span>
-            <span class="tag">Volunteer position &middot; Engineering &middot; 1 to 2 days a week</span>
-            <h3>Founding Engineer, Secure Infrastructure</h3>
-            <p>Take two early-stage infrastructure tools from our research and development arm, the Notice Exchange and the Commons, from working prototypes to secure, production-ready systems: threat modelling, encryption, access control and audit logging, integrations with partner organisations, and technical onboarding of pilot partners. The systems never handle abuse material itself, only hashes and metadata.</p>
-            <p>Suits an experienced engineer who can give us 1 to 2 days a week for at least the next 6 to 12 months, for example a freelance security or platform engineer, someone on a career break, or someone with a public-sector, CERT or trust and safety background. You cannot currently work for an online service covered by the standard, or for a company selling child-safety products.</p>
-            <div class="rfacts">
-              <div><span>Engagement</span>Volunteer position; intended to become paid once funded</div>
-              <div><span>Time per week</span>Around 1 to 2 days a week to start</div>
-              <div><span>Location</span>Netherlands-based, remote, occasional travel</div>
-              <div><span>Vetting</span>Background checks, including a Dutch certificate of conduct (VOG)</div>
-            </div>
-            <div class="ractions"><a class="btn" href="#apply" data-role="Founding Engineer, Secure Infrastructure">Apply for this role</a><a class="pdf" href="careers/custorian-role-founding-engineer-secure-infrastructure.pdf" target="_blank" rel="noopener">Full role profile (PDF)</a></div>
-          </article>
-
-          <article class="role" id="head-of-communications">
-            <span class="tag">Volunteer position &middot; Communications &middot; 8 to 10 hours a week</span>
-            <h3>Head of Communications and Advocacy</h3>
-            <p>Lead how we talk about the standard, the certification scheme and our research: the version 1.0 launch and later public consultations, position papers and policy briefs, media relations, our channels and plain-language guidance for parents and professionals, and representing Custorian at meetings and events in Brussels. Above all, hold the line between what we can say and what we can show.</p>
-            <p>Suits an experienced communications or public affairs professional who can give us 8 to 10 hours a week for at least the next 6 to 12 months, for example someone freelance in Brussels, from an NGO or child rights organisation, or a former journalist or policy adviser. You cannot hold a paid or advisory role with an online service the standard covers, or with a company selling related products or services.</p>
-            <div class="rfacts">
-              <div><span>Engagement</span>Volunteer position; intended to become paid once funded</div>
-              <div><span>Time per week</span>8 to 10 hours a week</div>
-              <div><span>Location</span>Remote, within EU time zones; Brussels-based preferred</div>
-              <div><span>Vetting</span>B&oslash;rneattest or equivalent only if the role includes direct contact with children</div>
-            </div>
-            <div class="ractions"><a class="btn" href="#apply" data-role="Head of Communications and Advocacy">Apply for this role</a><a class="pdf" href="careers/custorian-role-head-of-communications-and-advocacy.pdf" target="_blank" rel="noopener">Full role profile (PDF)</a></div>
-          </article>
-
-          <article class="role" id="data-protection-officer">
-            <span class="tag">Volunteer position &middot; Data protection &middot; 4 to 6 hours a week</span>
-            <h3>Data Protection Officer</h3>
-            <p>Be our first Data Protection Officer, with the tasks and independence set out in Articles 37 to 39 of the GDPR: advise the Board and team, review impact assessments, keep our records of processing current, handle data subject requests and act as our contact with Datatilsynet. You report directly to the Board.</p>
-            <div class="rfacts">
-              <div><span>Engagement</span>Volunteer position; intended to become paid once funded</div>
-              <div><span>Time per week</span>Around 4 to 6 hours a week to start</div>
-              <div><span>Location</span>Remote, within EU time zones; Denmark-based preferred</div>
-              <div><span>Vetting</span>Criminal record certificate, or equivalent; b&oslash;rneattest only if the role includes direct contact with children</div>
-            </div>
-            <div class="ractions"><a class="btn" href="#apply" data-role="Data Protection Officer">Apply for this role</a><a class="pdf" href="careers/custorian-role-data-protection-officer.pdf" target="_blank" rel="noopener">Full role profile (PDF)</a></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="board">
-        <span class="sectnum">02</span>
-        <h2>Board of Directors: open seats</h2>
-        <p>The <a class="inline" href="governance.html#board">Board</a> governs Custorian. Board seats are unpaid, run for two-year terms and take four to six virtual meetings a year, with papers read in advance. New directors are appointed by the sitting Board and ratified by the general assembly, and you do not need to be a member to apply (&sect;&nbsp;3.4 and &sect;&nbsp;5.1). The articles require at least two independent directors: in the previous three years, no job, fees, ownership or management role with Custorian, a certification body under the scheme, or a platform certified or seeking certification under it (&sect;&nbsp;5.5).</p>
-        <div class="seats">
-          <div class="seat" id="board-chair">
-            <b>Independent Chair</b>
-            <span>Lead the Board and hold continuity as Custorian moves from building the standard to running it, and act as the association&rsquo;s legal signatory. The founder chairs the Board only until an independent chair is elected, which the articles require us to seek by 31 December 2028 (&sect;&nbsp;5.4).</span>
-            <a class="btn seat-apply" href="index.html?seat=Chair#governance">Apply for this seat</a>
+    <section class="k-sec" id="apply">
+      <span class="k-num k-mono">05 &middot; Apply</span>
+      <h2>Send your <em>application.</em></h2>
+      <p class="k-intro">Tell us which role you are applying for, attach your CV and a cover letter, and add your LinkedIn profile. Each role profile lists the questions to answer in your cover letter.</p>
+      <p>Questions about a role or the process? Write to <a href="mailto:people@custorian.org">people@custorian.org</a>.</p>
+      <form class="k-form p-careers-form" id="careersForm" action="#" novalidate>
+        <label class="p-careers-hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="k-field full"><label for="c-role">Role <b>*</b></label><select id="c-role" name="role" required><option value="">Select a role&hellip;</option><option>Founding Engineer, Secure Infrastructure</option><option>Head of Communications and Advocacy</option><option>Data Protection Officer</option></select></div>
+        <div class="k-field"><label for="c-name">Full name <b>*</b></label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="k-field"><label for="c-email">Email <b>*</b></label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="k-field"><label for="c-country">Country of residence <b>*</b></label><input id="c-country" name="country" autocomplete="country-name" required></div>
+        <div class="k-field"><label for="c-linkedin">LinkedIn profile <b>*</b></label><input id="c-linkedin" name="linkedin" type="url" required placeholder="https://www.linkedin.com/in/&hellip;"></div>
+        <div class="k-field"><label for="c-cv">CV <b>*</b></label><input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><span class="help">PDF or Word, up to 10 MB.</span></div>
+        <div class="k-field"><label for="c-cover">Cover letter <b>*</b></label><input id="c-cover" name="cover" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><span class="help">PDF or Word, up to 10 MB.</span></div>
+        <details>
+          <summary>Trouble uploading? Use links instead</summary>
+          <div class="inner">
+            <p>Paste a link to each document (for example Google Drive or Dropbox, shared so that anyone with the link can view). A link replaces the upload for that document.</p>
+            <div class="k-field"><label for="c-cvlink">Link to CV</label><input id="c-cvlink" name="cv_link" type="url" placeholder="https://"></div>
+            <div class="k-field"><label for="c-coverlink">Link to cover letter</label><input id="c-coverlink" name="cover_link" type="url" placeholder="https://"></div>
           </div>
-          <div class="seat" id="board-vice-chair">
-            <b>Vice Chair (independent)</b>
-            <span>Deputise for the Chair, and lead every decision about the founder&rsquo;s role, pay or conflicts of interest, on which the founder does not vote. You also hold board-level oversight of safeguarding.</span>
-            <a class="btn seat-apply" href="index.html?seat=Vice%20Chair#governance">Apply for this seat</a>
-          </div>
-          <div class="seat" id="board-treasurer">
-            <b>Treasurer (independent)</b>
-            <span>Oversee our finances, budget, grant compliance and financial controls, co-sign larger payments, watch our reserves and how much we rely on any one funder, and present the budget and annual accounts.</span>
-            <a class="btn seat-apply" href="index.html?seat=Treasurer#governance">Apply for this seat</a>
-          </div>
-          <div class="seat" id="board-secretary">
-            <b>Secretary (independent)</b>
-            <span>Keep the Board&rsquo;s record: minutes, the register, the resolutions log and the Advisory Board roster. You record declared conflicts of interest and keep our published decisions log current.</span>
-            <a class="btn seat-apply" href="index.html?seat=Secretary#governance">Apply for this seat</a>
-          </div>
-          <div class="seat" id="board-legal">
-            <b>Legal Adviser</b>
-            <span>Counsel-level oversight of our contracts, licences and regulatory exposure, including the licensing terms of the standard. The seat currently attends Board meetings without a vote.</span>
-            <a class="btn seat-apply" href="index.html?seat=Legal%20Adviser#governance">Apply for this seat</a>
-          </div>
-          <div class="seat" id="board-child-safety">
-            <b>Child Digital Safety and Wellbeing (independent)</b>
-            <span>The Board&rsquo;s subject-matter anchor, so that decisions are not driven by financial and legal considerations alone. We are looking for someone with a track record of building and scaling child-safety organisations, in the non-profit or for-profit sector. Safeguarding and survivor-informed practice are required.</span>
-            <a class="btn seat-apply" href="index.html?seat=Child%20Digital%20Safety%20%26%20Wellbeing#governance">Apply for this seat</a>
-          </div>
-        </div>
-        <p class="note">Applying opens our governance expression of interest form with the seat selected. Every director files the declarations our Conflict of Interest Policy requires, and independent directors confirm their independence in writing each year.</p>
-      </section>
+        </details>
+        <div class="k-field full"><label for="c-referral">How did you hear about this role?</label><input id="c-referral" name="referral"></div>
+        <div class="k-field full"><label for="c-conflicts">Any paid or advisory role with an online service, or with a company selling child safety products or services? <b>*</b></label><input id="c-conflicts" name="conflicts" required placeholder="Write &ldquo;None&rdquo; if none"></div>
+        <label class="k-check"><input id="c-consent" name="consent" type="checkbox" value="Yes" required> <span>I agree that Custorian may store my application and documents to assess it. They are kept private, seen only by the people assessing applications, and deleted six months after the role is filled unless I agree to longer. See our <a href="privacy-policy.html">privacy policy</a>. <b style="color:var(--violet);font-weight:500">*</b></span></label>
+        <p class="k-err" data-err hidden></p>
+        <div class="k-submit"><button class="k-btn solid" type="submit">Send application</button><p class="k-prog" data-progress hidden></p></div>
+      </form>
+      <div class="k-note p-careers-done" id="careersDone" role="status" data-done hidden><span class="k-mono">Application received</span><p><b>Thank you, your application has been received.</b> We review applications as they arrive and will reply by email. If you need any adjustment to take part in the process, write to <a href="mailto:people@custorian.org">people@custorian.org</a>.</p></div>
+    </section>
 
-      <section id="advisory">
-        <span class="sectnum">03</span>
-        <h2>Advisory Board: open seats</h2>
-        <p>Our <a class="inline" href="governance.html#advisory">Advisory Board</a> gives independent, non-binding advice to the Board and the standard&rsquo;s committees. Seats are unpaid and non-voting, formalised by a memorandum of understanding, and take a few meetings a year plus written advice when a question comes up. These five are open now; read more in our <a class="inline" href="governance.html#advisory-open">governance section</a>.</p>
-        <div class="seats">
-          <div class="seat" id="seat-legal">
-            <b>Legal and regulatory</b>
-            <span>Knowledge of the Digital Services Act, the GDPR, the Audiovisual Media Services Directive, national online safety law or children&rsquo;s rights law. You would advise on the legal references in the standard and on how it lines up with regulation.</span>
-            <a class="btn seat-apply" href="index.html?seat=Legal#advisory-interest">Apply for this seat</a>
+    <section class="k-sec" id="partner">
+      <span class="k-num k-mono">06 &middot; Partner with us</span>
+      <h2>Organisations, <em>too.</em></h2>
+      <p class="k-intro">We work with organisations as well as people. If your organisation wants to fund our work, run research with us, share data, build a joint programme or bring the standard into its own work, tell us who you are and what you have in mind.</p>
+      <p>We are looking to work with child-protection organisations, hotlines, regulators and public bodies, universities and researchers, educators and funders.</p>
+      <div class="k-note dark"><span class="k-mono">Independence</span><p>To protect the standard&rsquo;s independence, we do not accept funding from services that are, or may become, subject to assessment under it, or from companies that control or are controlled by them. Data is shared only under a written agreement, and we never receive child sexual abuse material.</p></div>
+      <form class="k-form p-careers-form" id="partnerForm" action="#" novalidate>
+        <label class="p-careers-hp" aria-hidden="true">Leave this empty <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label>
+        <div class="k-field"><label for="p-org">Organisation <b>*</b></label><input id="p-org" name="organisation" autocomplete="organization" required></div>
+        <div class="k-field"><label for="p-type">Type of organisation <b>*</b></label><select id="p-type" name="org_type" required><option value="">Select&hellip;</option><option>Child-protection organisation or charity</option><option>Hotline or helpline</option><option>Regulator or public body</option><option>University or research institute</option><option>Funder or foundation</option><option>Company</option><option>Other</option></select></div>
+        <div class="k-field"><label for="p-name">Your name <b>*</b></label><input id="p-name" name="name" autocomplete="name" required></div>
+        <div class="k-field"><label for="p-role">Your role</label><input id="p-role" name="contact_role" autocomplete="organization-title"></div>
+        <div class="k-field"><label for="p-email">Email <b>*</b></label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="k-field"><label for="p-country">Country <b>*</b></label><input id="p-country" name="country" autocomplete="country-name" required></div>
+        <div class="k-field full"><label for="p-web">Website</label><input id="p-web" name="website" type="url" placeholder="https://"></div>
+        <fieldset id="p-kinds">
+          <legend>How would you like to work with us? <b>*</b></legend>
+          <div class="opts">
+            <label class="k-check"><input type="checkbox" value="Funding"> Funding</label>
+            <label class="k-check"><input type="checkbox" value="Research"> Research</label>
+            <label class="k-check"><input type="checkbox" value="Data"> Data</label>
+            <label class="k-check"><input type="checkbox" value="Joint programme or project"> Joint programme or project</label>
+            <label class="k-check"><input type="checkbox" value="Bringing the standard into our work"> Bringing the standard into our work</label>
+            <label class="k-check"><input type="checkbox" value="Technology or infrastructure"> Technology or infrastructure</label>
+            <label class="k-check"><input type="checkbox" value="Other"> Other</label>
           </div>
-          <div class="seat" id="seat-technology">
-            <b>Technology and security</b>
-            <span>Experience in security engineering, trust and safety, privacy-enhancing technology or age assurance. You would help peer review the standard&rsquo;s technical controls and the tools we build.</span>
-            <a class="btn seat-apply" href="index.html?seat=Technology%20and%20security#advisory-interest">Apply for this seat</a>
-          </div>
-          <div class="seat" id="seat-law-enforcement">
-            <b>Law enforcement</b>
-            <span>Current or former experience of child exploitation investigations, victim identification or reporting of illegal content. You would advise on how reports and evidence flow between hotlines, providers and police.</span>
-            <a class="btn seat-apply" href="index.html?seat=Law%20enforcement#advisory-interest">Apply for this seat</a>
-          </div>
-          <div class="seat" id="seat-youth">
-            <b>Youth perspectives</b>
-            <span>Experience of bringing children&rsquo;s and young people&rsquo;s views into decisions, for example through a youth council or youth participation work. You would help make sure the standard reflects what young people actually experience online.</span>
-            <a class="btn seat-apply" href="index.html?seat=Youth#advisory-interest">Apply for this seat</a>
-          </div>
-          <div class="seat" id="advisory-ethics">
-            <b>Ethics</b>
-            <span>Background in applied, research or technology ethics, or children&rsquo;s rights, ideally with ethics committee experience. You would advise on consent and assent in our research, the balance between safety and children&rsquo;s privacy and autonomy, and the ethics of data use and AI in our work.</span>
-            <a class="btn seat-apply" href="index.html?seat=Ethics#advisory-interest">Apply for this seat</a>
-          </div>
-        </div>
-        <p class="note">Applying opens our Advisory Board form with the seat selected. While in post you cannot hold a paid or advisory role with an online service the standard covers.</p>
-      </section>
+        </fieldset>
+        <div class="k-field full"><label for="p-msg">What do you have in mind? <b>*</b></label><textarea id="p-msg" name="message" required rows="6" placeholder="A few lines is enough: what you would like to do together, and any timing or funding call you are working to."></textarea></div>
+        <div class="k-field full"><label for="p-conflict">Does your organisation run, control or belong to a group with an online service that children use, or sell child safety products or services? <b>*</b></label><input id="p-conflict" name="conflicts" required placeholder="Write &ldquo;No&rdquo; if not"></div>
+        <label class="k-check"><input id="p-consent" type="checkbox" value="Yes" required> <span>I agree that Custorian may store these details to reply to this inquiry. See our <a href="privacy-policy.html">privacy policy</a>. <b style="color:var(--violet);font-weight:500">*</b></span></label>
+        <p class="k-err" data-err hidden></p>
+        <div class="k-submit"><button class="k-btn solid" type="submit">Send inquiry</button></div>
+      </form>
+      <div class="k-note p-careers-done" id="partnerDone" role="status" data-done hidden><span class="k-mono">Inquiry received</span><p><b>Thank you, we have your inquiry.</b> We will reply by email. If it is urgent, write to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p></div>
+    </section>
 
-      <section id="how">
-        <span class="sectnum">04</span>
-        <h2>How we work</h2>
-        <ul class="ticks">
-          <li><strong>Remote first.</strong> We work across Europe, with a weekly check-in and written decisions.</li>
-          <li><strong>Independence.</strong> While in post you cannot hold a paid or advisory role with an online service the standard covers, or with a company selling products or services related to it.</li>
-          <li><strong>Safeguarding.</strong> Roles that touch work with or about children need a b&oslash;rneattest or the equivalent check from your country, and a volunteer agreement covering confidentiality, data protection and safeguarding.</li>
-          <li><strong>Expenses.</strong> Pre-approved out-of-pocket expenses are reimbursed.</li>
-        </ul>
-        <p class="note">We welcome applications from everyone, whatever their background, and we assess every application on the skills and experience it shows. If you meet most of what a role asks but not all, we would still like to hear from you.</p>
-      </section>
-
-      <section id="apply">
-        <span class="sectnum">05</span>
-        <h2>Apply</h2>
-        <p>Tell us which role you are applying for, attach your CV and a cover letter, and add your LinkedIn profile. Each role profile lists the questions to answer in your cover letter. Questions about a role or the process? Write to <a class="inline" href="mailto:people@custorian.org">people@custorian.org</a>.</p>
-
-        <form id="careersForm" class="cform" novalidate>
-          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="row">
-            <div class="field full"><label for="c-role">Role *</label>
-              <select id="c-role" name="role" required>
-                <option value="">Select a role&hellip;</option>
-                <option>Founding Engineer, Secure Infrastructure</option>
-                <option>Head of Communications and Advocacy</option>
-                <option>Data Protection Officer</option>
-              </select>
-            </div>
-            <div class="field"><label for="c-name">Full name *</label><input id="c-name" name="name" required autocomplete="name"></div>
-            <div class="field"><label for="c-email">Email *</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
-            <div class="field"><label for="c-country">Country of residence *</label><input id="c-country" name="country" required autocomplete="country-name"></div>
-            <div class="field"><label for="c-linkedin">LinkedIn profile *</label><input id="c-linkedin" name="linkedin" type="url" required placeholder="https://www.linkedin.com/in/&hellip;"></div>
-          </div>
-
-          <div class="field"><label for="c-cv">CV *</label>
-            <input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-            <p class="hint">PDF or Word, up to 10 MB.</p>
-          </div>
-          <div class="field"><label for="c-cover">Cover letter *</label>
-            <input id="c-cover" name="cover" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-            <p class="hint">PDF or Word, up to 10 MB.</p>
-          </div>
-          <details class="alt">
-            <summary>Trouble uploading? Use links instead</summary>
-            <p class="hint">Paste a link to each document (for example Google Drive or Dropbox, shared so that anyone with the link can view). A link replaces the upload for that document.</p>
-            <div class="row">
-              <div class="field"><label for="c-cvlink">Link to CV</label><input id="c-cvlink" name="cv_link" type="url" placeholder="https://"></div>
-              <div class="field"><label for="c-coverlink">Link to cover letter</label><input id="c-coverlink" name="cover_link" type="url" placeholder="https://"></div>
-            </div>
-          </details>
-
-          <div class="field"><label for="c-referral">How did you hear about this role?</label><input id="c-referral" name="referral"></div>
-          <div class="field"><label for="c-conflicts">Any paid or advisory role with an online service, or with a company selling child safety products or services? *</label><input id="c-conflicts" name="conflicts" required placeholder="Write &ldquo;None&rdquo; if none"></div>
-
-          <div class="field check"><input id="c-consent" name="consent" type="checkbox" value="Yes" required><label for="c-consent">I agree that Custorian may store my application and documents to assess it. They are kept private, seen only by the people assessing applications, and deleted six months after the role is filled unless I agree to longer. See our <a class="inline" href="privacy-policy.html">privacy policy</a>. *</label></div>
-
-          <p class="cerr" data-err hidden></p>
-          <button type="submit" class="btn">Send application</button>
-          <p class="progress" data-progress hidden></p>
-        </form>
-        <div class="cdone" data-done hidden>
-          <strong>Thank you, your application has been received.</strong>
-          <p>We review applications as they arrive and will reply by email. If you need any adjustment to take part in the process, write to <a class="inline" href="mailto:people@custorian.org">people@custorian.org</a>.</p>
-        </div>
-      </section>
-
-      <section id="partner">
-        <span class="sectnum">06</span>
-        <h2>Partner with us</h2>
-        <p>We work with organisations as well as people. If your organisation wants to fund our work, run research with us, share data, build a joint programme or bring the standard into its own work, tell us who you are and what you have in mind. We are looking to work with child-protection organisations, hotlines, regulators and public bodies, universities and researchers, educators and funders.</p>
-        <p class="note">To protect the standard&rsquo;s independence, we do not accept funding from services that are, or may become, subject to assessment under it, or from companies that control or are controlled by them. Data is shared only under a written agreement, and we never receive child sexual abuse material.</p>
-
-        <form id="partnerForm" class="cform" novalidate>
-          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
-          <div class="row">
-            <div class="field"><label for="p-org">Organisation *</label><input id="p-org" name="organisation" required autocomplete="organization"></div>
-            <div class="field"><label for="p-type">Type of organisation *</label>
-              <select id="p-type" name="org_type" required>
-                <option value="">Select&hellip;</option>
-                <option>Child-protection organisation or charity</option>
-                <option>Hotline or helpline</option>
-                <option>Regulator or public body</option>
-                <option>University or research institute</option>
-                <option>Funder or foundation</option>
-                <option>Company</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="field"><label for="p-name">Your name *</label><input id="p-name" name="name" required autocomplete="name"></div>
-            <div class="field"><label for="p-role">Your role</label><input id="p-role" name="contact_role" autocomplete="organization-title"></div>
-            <div class="field"><label for="p-email">Email *</label><input id="p-email" name="email" type="email" required autocomplete="email"></div>
-            <div class="field"><label for="p-country">Country *</label><input id="p-country" name="country" required autocomplete="country-name"></div>
-            <div class="field full"><label for="p-web">Website</label><input id="p-web" name="website" type="url" placeholder="https://"></div>
-          </div>
-          <fieldset class="field kinds" id="p-kinds">
-            <legend>How would you like to work with us? *</legend>
-            <label><input type="checkbox" value="Funding"> Funding</label>
-            <label><input type="checkbox" value="Research"> Research</label>
-            <label><input type="checkbox" value="Data"> Data</label>
-            <label><input type="checkbox" value="Joint programme or project"> Joint programme or project</label>
-            <label><input type="checkbox" value="Bringing the standard into our work"> Bringing the standard into our work</label>
-            <label><input type="checkbox" value="Technology or infrastructure"> Technology or infrastructure</label>
-            <label><input type="checkbox" value="Other"> Other</label>
-          </fieldset>
-          <div class="field"><label for="p-msg">What do you have in mind? *</label><textarea id="p-msg" name="message" required rows="6" placeholder="A few lines is enough: what you would like to do together, and any timing or funding call you are working to."></textarea></div>
-          <div class="field"><label for="p-conflict">Does your organisation run, control or belong to a group with an online service that children use, or sell child safety products or services? *</label><input id="p-conflict" name="conflicts" required placeholder="Write &ldquo;No&rdquo; if not"></div>
-          <div class="field check"><input id="p-consent" type="checkbox" value="Yes" required><label for="p-consent">I agree that Custorian may store these details to reply to this inquiry. See our <a class="inline" href="privacy-policy.html">privacy policy</a>. *</label></div>
-          <p class="cerr" data-err hidden></p>
-          <button type="submit" class="btn">Send inquiry</button>
-        </form>
-        <div class="cdone" data-done hidden>
-          <strong>Thank you, we have your inquiry.</strong>
-          <p>We will reply by email. If it is urgent, write to <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a>.</p>
-        </div>
-      </section>
-
-      <footer>
-    <div class="memberships" style="margin-top:0; display:flex; align-items:center; flex-wrap:wrap; gap:20px; font-size:12.5px; color:var(--muted, #6b6b6b);"><div style="flex-basis:100%; margin-bottom:-8px; font-size:11px; letter-spacing:.08em; text-transform:uppercase;">Proud member of</div><a href="https://www.w3.org/" target="_blank" rel="noopener"><img src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="64" style="display:block; height:64px; width:auto;"></a><a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" width="176" height="44" style="display:block; height:44px; width:auto;"></a><a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" width="151" height="44" style="display:block; height:44px; width:auto;"></a><div style="flex-basis:100%; margin-top:-8px; font-size:12.5px;">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</div></div>
-    <div class="footer-rule" style="border-top:1px solid var(--line, #ddd); margin:28px 0 24px;"></div>
-        Foreningen Custorian &middot; CVR 46399455 &middot; Copenhagen, Denmark
-        <nav>
-          <a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">CDSW v1.0 (DOI)</a>
-      <a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a>
-          <a href="how-it-works.html#pilot">Join the Pilot</a>
-          <a href="index.html#about">About</a>
-          <a href="index.html#get-involved">Get Involved</a>
-          <a href="governance.html">Governance</a>
-          <a href="careers.html">Careers</a>
-          <a href="bornalog.html">Bornalog Fest</a>
-          <a href="privacy-policy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="mailto:info@custorian.org">Contact</a>
-        </nav>
-      </footer>
-    </main>
   </div>
 </div>
 
-<script>
+<section class="k-band violet" data-dk aria-label="Independence">
+  <div class="k-wrap">
+    <div class="k-slide"><span class="w">Remote.</span><span class="who">Across Europe<em>A weekly check-in and written decisions.</em></span></div>
+    <div class="k-slide"><span class="w">Independent.</span><span class="who">While in post<em>No paid or advisory role with a service the standard covers.</em></span></div>
+    <div class="k-slide"><span class="w">Safeguarded.</span><span class="who">Every role<em>B&oslash;rneattest or equivalent where the work touches children.</em></span></div>
+  </div>
+</section>
 
-  /* Back button: browser history, falling back to home when there is none. */
-  (function () {
-    var b = document.getElementById('backBtn');
-    if (!b) return;
-    if (window.history.length <= 1) b.setAttribute('disabled', '');
-    b.addEventListener('click', function () {
-      if (window.history.length > 1) window.history.back();
-      else window.location.href = 'index.html';
-    });
-  })();
-</script>
+<section class="k-band paper" aria-label="Next" style="padding-bottom:0;padding-top:8vh">
+  <div class="k-gohead"><h2>Next.</h2></div>
+  <div class="k-gos sm">
+    <a class="k-go" href="governance.html"><span class="n k-mono">01</span><span class="gt">Governance</span><span class="d"><b>&rarr;</b>The Board, the Advisory Board and why it cannot be bought.</span></a>
+    <a class="k-go" href="membership.html"><span class="n k-mono">02</span><span class="gt">Membership</span><span class="d"><b>&rarr;</b>Join the association or the Parents&rsquo; Alliance.</span></a>
+    <a class="k-go" href="bornalog.html"><span class="n k-mono">03</span><span class="gt">Bornalog Fest</span><span class="d"><b>&rarr;</b>A festival day with no screens, Odense, February 2027.</span></a>
+  </div>
+</section>
+
 <script>
   /* Careers application.
      Files never go through Web3Forms: a multipart upload there broke mobile
@@ -816,8 +520,27 @@
     });
   })();
 </script>
-<script src="track.js?v=568d5b29"></script>
-<script src="sidetabs.js?v=c24a0729"></script>
-<script src="sectionnav.js?v=d5b93581"></script>
+
+</main>
+
+<!--k:footer-->
+<footer class="k-ft">
+  <div class="k-ft-word k-fit heavy" aria-hidden="true">Custorian</div>
+  <div class="k-ft-grid">
+    <div><span class="k-mono">Foreningen Custorian</span><p>A pan-European non-profit based in Denmark, working across standards, research and technology for children&rsquo;s digital safety. Frivillig forening, CVR 46399455.</p></div>
+    <div class="k-ft-links"><span class="k-mono">The standard</span><a href="cdsw/index.html">CDSW v1.0</a><a href="how-it-works.html">How it works</a><a href="how-it-works.html#pilot">Join the pilot</a><a href="registry.html">Register</a><a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Cite (DOI)</a><a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a></div>
+    <div class="k-ft-links"><span class="k-mono">Custorian</span><a href="index.html#get-involved">Get involved</a><a href="membership.html">Membership</a><a href="governance.html">Governance</a><a href="careers.html">Careers</a><a href="bornalog.html">Bornalog Fest</a><a href="mailto:info@custorian.org">Contact</a></div>
+    <div class="k-ft-links"><span class="k-mono">Legal</span><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="cdsw/access-terms.html">Access terms</a><a href="cdsw/complaints.html">Complaints</a></div>
+  </div>
+  <div class="k-members">
+    <span class="lbl k-mono">Proud member of</span>
+    <a href="https://www.w3.org/" target="_blank" rel="noopener"><img class="w3c" src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="56"></a>
+    <a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" height="40"></a>
+    <a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" height="40"></a>
+    <p class="std">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</p>
+  </div>
+  <div class="k-legal k-mono"><span>&copy; 2026 Foreningen Custorian &middot; CVR 46399455</span><span>CDSW is published under CC BY-ND 4.0</span></div>
+</footer>
+<!--/k:footer-->
 </body>
 </html>

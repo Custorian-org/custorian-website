@@ -1,11 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custorian: Governance &amp; Transparency</title>
+<!--k:head title="Governance · Custorian" desc="Custorian governance and transparency: legal identity, board, register of interests, firewalls, policies, decisions and finances."-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Governance · Custorian</title>
 <meta name="description" content="The public governance record of Foreningen Custorian: articles, structure, firewalls, decisions and accounts.">
-<link rel="canonical" href="https://custorian.org/governance.html">
+<link rel="icon" href="/custorian-logomark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/custorian-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/k.css">
+<script src="assets/k.js" defer></script>
+<script src="assets/stage.js" defer></script>
+<!--/k:head-->
+<style>
+@media(min-width:901px){.p-gov .k-phero-stage{top:calc(var(--hd) + 24px);bottom:210px}}
+.p-gov-stamp{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:flex-end;color:rgba(246,244,239,.62)}
+.p-gov-stamp span{border:1px solid rgba(246,244,239,.28);padding:8px 12px}
+.p-gov-arms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:26px 0 30px}
+.p-gov-arms>div{background:#fff;padding:20px 18px 22px;min-height:200px;display:flex;flex-direction:column;gap:10px}
+.p-gov-arms .k-mono{color:var(--violet)}
+.p-gov-arms h3{margin:0;font-weight:750;font-size:20px;letter-spacing:-.02em}
+.p-gov-arms p{margin:0;font-size:14px;line-height:1.45}
+.p-gov-arms .alt{background:var(--ink);color:#fff}
+.p-gov-arms .alt .k-mono{color:var(--vl)}
+.p-gov-arms .alt p{color:rgba(246,244,239,.75)}
+@media(max-width:1100px){.p-gov-arms{grid-template-columns:1fr 1fr}.p-gov-arms .alt{grid-column:1/-1}}
+@media(max-width:560px){.p-gov-arms{grid-template-columns:1fr}.p-gov-arms>div{min-height:0}}
+.p-gov-static{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);border-top:3px solid var(--violet);margin-top:-1px}
+.p-gov-static .k-mono{color:var(--violet)}
+.p-gov-static b{font-weight:650;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em;line-height:1.25}
+.p-gov-coi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:24px 0 3px}
+@media(max-width:600px){.p-gov-coi{grid-template-columns:1fr 1fr}}
+.p-gov-coi button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px;background:#fff;border:0;font:650 16px/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink);cursor:pointer;text-align:left;transition:background .25s,color .25s}
+.p-gov-coi button .k-mono{color:var(--muted);font-weight:500}
+.p-gov-coi button:hover{background:var(--vpale,#E9E3FF)}
+.p-gov-coi button[aria-pressed="true"]{background:var(--violet);color:#fff}
+.p-gov-coi button[aria-pressed="true"] .k-mono{color:rgba(255,255,255,.7)}
+.p-gov-coi-panels{background:var(--ink);color:#fff;padding:30px 32px 34px;min-height:120px}
+.p-gov-coi-empty{color:rgba(246,244,239,.72);margin:0;display:flex;align-items:center;gap:12px}
+.p-gov-coi-empty::before{content:"";width:8px;height:8px;background:var(--vl)}
+.p-gov-panel{display:none}
+.p-gov-panel.on{display:block;animation:pgovIn .45s ease}
+@keyframes pgovIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.p-gov-panel>.k-mono{color:var(--vl)}
+.p-gov-panel h3{color:#fff;margin:8px 0 22px;font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.03em}
+.p-gov-panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.p-gov-panel .h{display:block;color:rgba(246,244,239,.5);padding-bottom:10px;border-bottom:1px solid rgba(246,244,239,.2);margin-bottom:12px}
+.p-gov-panel ul{margin:0;padding-left:18px}
+.p-gov-panel li{color:rgba(246,244,239,.86);font-size:15px;line-height:1.55;margin-bottom:10px}
+@media(max-width:760px){.p-gov-panel .cols{grid-template-columns:1fr;gap:20px}.p-gov-coi-panels{padding:24px 20px}}
+#policies .k-acc summary{grid-template-columns:auto 1fr auto auto}
+.p-gov-st{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--violet);border:1px solid currentColor;padding:5px 7px;white-space:nowrap}
+.p-gov-pol{display:inline-block;margin-top:10px;color:var(--violet)}
+.p-gov-log{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--ink)}
+.p-gov-log li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.p-gov-log .d{color:var(--violet);padding-top:4px}
+.p-gov-log h3{margin:0 0 8px}
+.p-gov-log p{margin:0}
+@media(max-width:700px){.p-gov-log li{grid-template-columns:1fr;gap:6px}}
+.p-gov-seats .k-card.dark a{color:var(--vl)}
+.k-docrow span.act.req{cursor:default}
+</style>
 <meta property="og:title" content="Custorian governance and transparency">
 <meta property="og:description" content="The articles, the impartiality firewalls, the decisions and the accounts, all published.">
 <meta property="og:image" content="https://custorian.org/og-image.png">
@@ -13,695 +71,351 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Custorian">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/custorian-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="foundation.css?v=9be3b889">
-<link rel="stylesheet" href="sidetabs.css?v=2fdf89dd">
-<style>
-
-  /* --- BRAND FONT MODE: Brand Kit v1.0 (Inter only). Preview toggle, remove before ship. --- */
-  body { font-size:16.5px; line-height:1.62; }
-  .cover h1 { font-weight:700; letter-spacing:-.045em; line-height:1.0; }
-  .cover .lede { font-weight:400; letter-spacing:-.011em; }
-  h2 { font-weight:650; letter-spacing:-.032em; }
-  .intro { font-weight:400; letter-spacing:-.01em; }
-  .tier-price { font-weight:650; letter-spacing:-.04em; }
-  .person .r,
-  .entries .x,
-  .tier-who,
-  .tier-includes,
-  ul.plain li,
-  .callout { letter-spacing:-.006em; }
-  body {
-    background: var(--paper);
-    color: var(--body);
-    font-family: var(--serif);
-    font-size: 17.5px;
-    line-height: 1.68;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ---------- top bar ---------- */
-  .topbar {
-    border-bottom: 1px solid var(--hair);
-    background: var(--paper);
-    position: sticky; top:0; z-index:60;
-  }
-  .topbar a.back {
-    font-family:var(--sans); font-size:12.5px; color:var(--muted);
-    text-decoration:none; letter-spacing:.02em;
-  }
-
-  /* ---------- shell ---------- */
-  .shell { max-width:1180px; margin:0 auto; padding:0 32px 84px; }
-
-  /* ---------- cover ---------- */
-  .cover { padding:96px 0 72px; border-bottom:1px solid var(--line); }
-  .cover h1 {
-    font-family:var(--serif); font-weight:300;
-    font-size:clamp(44px,6.4vw,80px); line-height:1.02;
-    letter-spacing:-.025em; color:var(--ink); margin-bottom:32px;
-  }
-  .cover .lede {
-    font-size:clamp(19px,2.1vw,23px); line-height:1.58;
-    max-width:62ch; color:var(--body); font-weight:300;
-  }
-  .cover .stamp {
-    margin-top:44px; display:flex; flex-wrap:wrap; gap:10px 28px;
-    font-family:var(--sans); font-size:12.5px; color:var(--muted);
-  }
-
-  /* ---------- layout with rail ---------- */
-  .layout { display:grid; grid-template-columns:200px 1fr; gap:64px; padding-top:40px; }
-  .rail { position:sticky; top:104px; align-self:start; }
-  .rail ol { list-style:none; counter-reset:sec; }
-  .rail li { counter-increment:sec; margin-bottom:2px; }
-  .rail a {
-    font-family:var(--sans); font-size:13px; color:var(--muted);
-    text-decoration:none; display:flex; gap:10px; padding:6px 0; line-height:1.4;
-  }
-  .rail a::before {
-    content:counter(sec,decimal-leading-zero);
-    font-family:var(--mono); font-size:10.5px; color:var(--violet-l);
-    padding-top:2px; flex:none;
-  }
-  .rail a:hover { color:var(--ink); }
-
-  .main { min-width:0; max-width:74ch; }
-
-  /* ---------- sections ---------- */
-  section { padding-bottom:48px; }
-  section + section { border-top:1px solid var(--hair); padding-top:40px; }
-  h2 {
-    font-family:var(--serif); font-weight:400;
-    font-size:clamp(29px,3.4vw,38px); line-height:1.16; letter-spacing:-.02em;
-    color:var(--ink); margin-bottom:10px;
-  }
-  h3 {
-    font-family:var(--sans); font-weight:600; font-size:16.5px;
-    letter-spacing:-.01em; color:var(--ink); margin:44px 0 12px;
-  }
-  p { margin-bottom:20px; }
-  p:last-child { margin-bottom:0; }
-  a.inline { color:var(--violet); text-decoration:none; border-bottom:1px solid rgba(91,65,194,.3); }
-  a.inline:hover { border-bottom-color:var(--violet); }
-  .intro { font-size:19.5px; line-height:1.6; color:var(--body); font-weight:300; margin-bottom:28px; }
-
-  /* ---------- key facts ---------- */
-  .facts { margin:32px 0 8px; border-top:1px solid var(--line); }
-  .facts > div {
-    display:grid; grid-template-columns:200px 1fr; gap:24px;
-    padding:15px 0; border-bottom:1px solid var(--hair);
-  }
-  .facts .k {
-    font-family:var(--sans); font-size:12.5px; color:var(--muted);
-    letter-spacing:.02em; padding-top:2px;
-  }
-  .facts .v { font-family:var(--mono); font-size:14px; color:var(--ink); line-height:1.5; }
-
-  /* ---------- people ---------- */
-  .people { margin:26px 0 12px; }
-  .person { padding:22px 0; border-top:1px solid var(--hair); }
-  .person:last-child { border-bottom:1px solid var(--hair); }
-  .person .n { font-family:var(--sans); font-weight:600; font-size:16px; color:var(--ink); margin-bottom:5px; }
-  .person .r { font-size:16px; color:var(--body); line-height:1.6; }
-  .person.has-ph { display:grid; grid-template-columns:76px 1fr; gap:0 20px; align-items:start; }
-  .person .ph { grid-row:1 / span 3; width:76px; height:76px; border-radius:50%; overflow:hidden; background:var(--violet, #5B41C2); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-weight:600; font-size:22px; letter-spacing:.02em; }
-  .person .ph img { width:100%; height:100%; object-fit:cover; display:block; }
-  .person.has-ph .tag { justify-self:start; }
-  .person .ph { position:relative; transition:box-shadow .3s; }
-  .person .ph::after { content:""; position:absolute; inset:0; background:var(--violet, #5B41C2); mix-blend-mode:multiply; opacity:0; transition:opacity .3s; }
-  .person.has-ph:hover .ph { box-shadow:0 0 0 2px var(--paper, #F6F4EF), 0 0 0 4px var(--violet, #5B41C2); }
-  .person.has-ph:hover .ph::after { opacity:.6; }
-  .person.has-ph:hover .n { color:var(--violet, #5B41C2); }
-  @media (max-width:560px) { .person.has-ph { grid-template-columns:56px 1fr; gap:0 14px; } .person .ph { width:56px; height:56px; font-size:17px; } }
-  .tag {
-    display:inline-block; font-family:var(--sans); font-size:10.5px; font-weight:600;
-    letter-spacing:.1em; text-transform:uppercase; color:var(--violet);
-    border:1px solid rgba(91,65,194,.28); border-radius:100px; padding:2px 10px; margin-bottom:9px;
-  }
-
-  /* ---------- firewalls ---------- */
-  .firewalls { list-style:none; counter-reset:fw; margin:30px 0 0; }
-  .firewalls li {
-    counter-increment:fw; position:relative;
-    padding:20px 0 20px 52px; border-top:1px solid var(--hair);
-  }
-  .firewalls li:last-child { border-bottom:1px solid var(--hair); }
-  .firewalls li::before {
-    content:counter(fw,decimal-leading-zero);
-    position:absolute; left:0; top:22px;
-    font-family:var(--mono); font-size:11px; color:var(--violet-l);
-  }
-  .firewalls strong { display:block; font-family:var(--sans); font-size:15px; margin-bottom:4px; }
-  .firewalls details summary { list-style:none; cursor:pointer; position:relative; padding-right:36px; }
-  .firewalls details summary::-webkit-details-marker { display:none; }
-  .firewalls details summary strong { margin-bottom:0; transition:color .15s; }
-  .firewalls details summary:hover strong,
-  .firewalls details[open] summary strong { color:var(--violet); }
-  .firewalls details summary::after {
-    content:'+'; position:absolute; right:0; top:50%; transform:translateY(-50%);
-    width:24px; height:24px; border-radius:50%; border:1px solid var(--violet);
-    color:var(--violet); font-family:var(--mono); font-size:15px; line-height:22px; text-align:center;
-    transition:background .15s, color .15s;
-  }
-  .firewalls details summary:hover::after { background:var(--violet); color:#fff; }
-  .firewalls details[open] summary::after { content:'\2212'; background:var(--violet); color:#fff; }
-  .firewalls details summary:focus-visible { outline:2px solid var(--violet); outline-offset:4px; border-radius:4px; }
-  .firewalls details p { margin:10px 0 0; padding-left:14px; border-left:2px solid var(--violet); }
-
-  /* ---------- networks ---------- */
-
-  /* ---------- note / callout ---------- */
-  .callout {
-    background:var(--card); border:1px solid var(--line); border-left:2px solid var(--violet);
-    padding:24px 28px; margin:32px 0; font-size:16.5px; line-height:1.6;
-  }
-  .note { font-size:15px; color:var(--muted); line-height:1.6; }
-
-  /* ---------- tiers ---------- */
-  .tiers { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); margin:32px 0 22px; border:1px solid var(--line); }
-  .tier { background:var(--card); padding:26px 24px; display:flex; flex-direction:column; }
-  .tier-name { font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
-  .tier-price { font-family:var(--serif); font-size:38px; font-weight:300; color:var(--ink); letter-spacing:-.03em; line-height:1; margin-bottom:14px; }
-  .tier-price span { font-family:var(--sans); font-size:13px; font-weight:400; color:var(--muted); letter-spacing:0; }
-  .tier-who { font-size:15.5px; color:var(--ink); margin-bottom:10px; }
-  .tier-includes { font-size:15px; color:var(--body); line-height:1.55; flex:1; }
-  .tier a {
-    font-family:var(--sans); font-size:13px; font-weight:600; color:var(--violet);
-    text-decoration:none; margin-top:18px; display:inline-block;
-  }
-  .tier a:hover { color:var(--ink); }
-
-  .btn {
-    display:inline-block; font-family:var(--sans); font-size:14px; font-weight:600;
-    background:var(--violet); color:#fff; text-decoration:none;
-    padding:12px 24px; border-radius:2px;
-  }
-
-  /* ---------- lists ---------- */
-  ul.plain { list-style:none; margin:24px 0 0; column-count:2; column-gap:40px; }
-  ul.plain li {
-    font-size:16px; padding:9px 0 9px 18px; position:relative;
-    break-inside:avoid; color:var(--ink);
-  }
-  ul.plain li::before { content:''; position:absolute; left:0; top:18px; width:6px; height:1px; background:var(--violet-l); }
-
-  .entries { list-style:none; margin:26px 0 0; }
-  .entries li { padding:20px 0; border-top:1px solid var(--hair); }
-  .entries li:last-child { border-bottom:1px solid var(--hair); }
-  .entries .d { font-family:var(--mono); font-size:11.5px; color:var(--violet-l); letter-spacing:.04em; margin-bottom:6px; }
-  .entries .t { font-family:var(--sans); font-weight:600; font-size:16px; color:var(--ink); margin-bottom:5px; }
-  .entries .t a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
-  .entries .t a:hover { color:var(--violet); }
-  .entries .x { font-size:16px; color:var(--body); line-height:1.58; }
-
-  /* ---------- footer ---------- */
-  footer {
-    border-top:1px solid var(--line); margin-top:40px; padding:44px 0 0;
-    font-family:var(--sans); font-size:13.5px; color:var(--muted);
-  }
-
-  .flag {
-    background:#fff8e6; border:1px solid #e8d9a8; border-radius:3px;
-    padding:14px 18px; margin:0 0 0; font-family:var(--sans); font-size:13px;
-    color:#6b5618; line-height:1.55;
-  }
-
-  @media (max-width:900px) {
-    body { font-size:17px; }
-    .shell { padding:0 20px 60px; }
-    .topbar .inner { padding:12px 20px; }
-    .layout { grid-template-columns:1fr; gap:0; padding-top:28px; }
-    .rail { display:none; }
-    .cover { padding:60px 0 48px; }
-    .tiers { grid-template-columns:1fr; }
-    .facts div { grid-template-columns:1fr; gap:4px; }
-    ul.plain { column-count:1; }
-  }
-  .pol-status { display:block; margin:8px 0 0 16px; font-family:var(--mono); font-size:11.5px; color:var(--violet); letter-spacing:.03em; }
-  .acc-tools { display:flex; justify-content:flex-end; gap:8px; margin:24px 0 -14px; }
-  .acc-tools button { font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; color:var(--violet); background:transparent; border:1px solid var(--violet); border-radius:999px; padding:6px 14px; cursor:pointer; transition:background .15s,color .15s; }
-  .acc-tools button:hover { background:var(--violet); color:#fff; }
-  .acc-tools button:focus-visible { outline:2px solid var(--violet); outline-offset:2px; }
-  /* ---------- register of interests ---------- */
-  .coi-pick { display:flex; align-items:center; gap:12px; margin:22px 0 8px; }
-  .coi-pick label { font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .coi-pick select { font-family:var(--sans); font-size:15px; color:var(--ink); background:#fff; border:1px solid var(--hair); border-radius:8px; padding:9px 12px; min-width:260px; }
-  .coi { padding:20px 0; border-top:1px solid var(--hair); }
-  .coi-role { font-family:var(--mono); font-size:11.5px; color:var(--violet-l); letter-spacing:.04em; margin-bottom:6px; }
-  .coi-name { font-family:var(--sans); font-weight:600; font-size:16px; color:var(--ink); margin-bottom:10px; }
-  .coi-h { font-family:var(--sans); font-weight:600; font-size:14px; color:var(--ink); margin:12px 0 4px; }
-  .coi ul { margin:0 0 0 18px; color:var(--body); font-size:16px; line-height:1.6; }
-  .js .coi:not(.on) { display:none; }
-  /* ---------- open advisory seats ---------- */
-  .seats { margin:22px 0 18px; border-top:1px solid var(--line); }
-  .seat { padding:18px 0; border-bottom:1px solid var(--hair); display:grid; grid-template-columns:200px 1fr; gap:4px 24px; scroll-margin-top:90px; }
-  .seat b { font-family:var(--sans); font-size:15.5px; font-weight:600; color:var(--ink); grid-row:span 2; }
-  .seat span { font-size:15.5px; line-height:1.55; color:var(--body); }
-  .seat-apply { justify-self:start; margin-top:10px; }
-  @media (max-width:900px) { .seat { grid-template-columns:1fr; } .seat b { grid-row:auto; } }
-</style>
+<link rel="canonical" href="https://custorian.org/governance.html">
+<script src="track.js"></script>
 </head>
 <body>
+<!--k:header-->
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-hd">
+  <a class="k-brand" href="index.html" aria-label="Custorian home"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="15" y="15" width="10" height="10"/><rect x="47" y="15" width="10" height="10"/><rect x="79" y="15" width="10" height="10"/><rect x="111" y="15" width="10" height="10"/><rect x="143" y="15" width="10" height="10"/><rect x="175" y="15" width="10" height="10"/><rect x="15" y="47" width="10" height="10"/><rect x="175" y="47" width="10" height="10"/><rect x="15" y="79" width="10" height="10"/><rect x="175" y="79" width="10" height="10"/><rect x="15" y="111" width="10" height="10"/><rect x="175" y="111" width="10" height="10"/><rect x="15" y="143" width="10" height="10"/><rect x="175" y="143" width="10" height="10"/><rect x="15" y="175" width="10" height="10"/><rect x="47" y="175" width="10" height="10"/><rect x="79" y="175" width="10" height="10"/><rect x="111" y="175" width="10" height="10"/><rect x="143" y="175" width="10" height="10"/><rect x="175" y="175" width="10" height="10"/><rect class="in" x="71" y="71" width="26" height="26"/><rect class="in" x="103" y="71" width="26" height="26"/><rect class="in" x="71" y="103" width="26" height="26"/><rect class="in" x="103" y="103" width="26" height="26"/></svg> CUSTORIAN</a>
+  <nav class="k-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="cdsw/index.html">CDSW</a>
+    <a href="registry.html">Register</a>
+    <a href="membership.html">Membership</a>
+    <a href="governance.html">Governance</a>
+    <a href="careers.html">Careers</a>
+    <a class="k-nav-cta" href="cdsw/index.html">Read CDSW</a>
+  </nav>
+</header>
+<!--/k:header-->
 
-<nav class="sidetabs" aria-label="Sections">
-  <a class="sidetab solid" href="index.html#take-action">Take action</a>
-  <a class="sidetab" href="index.html#about">About</a>
-  <a class="sidetab" href="how-it-works.html">How it works</a>
-  <a class="sidetab" href="registry.html">Register</a>
-  <a class="sidetab" href="membership.html">Membership</a>
-  <a class="sidetab" href="governance.html" aria-current="page">Governance</a>
-  <a class="sidetab" href="governance.html#advisory">Advisory</a>
-</nav>
+<main id="main" class="p-gov">
 
-
-<div class="topbar">
-  <div class="inner">
-    <span class="navleft">
-      <button type="button" class="navbtn" id="backBtn" title="Back to the previous page" aria-label="Back to the previous page">&larr;</button>
-      <a class="navbtn" href="index.html" title="Home">Home</a>
-      <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Custorian"> <rect class="outer" style="--idx:0" x="15" y="15" width="10" height="10"/> <rect class="outer" style="--idx:1" x="47" y="15" width="10" height="10"/> <rect class="outer" style="--idx:2" x="79" y="15" width="10" height="10"/> <rect class="outer" style="--idx:3" x="111" y="15" width="10" height="10"/> <rect class="outer" style="--idx:4" x="143" y="15" width="10" height="10"/> <rect class="outer" style="--idx:5" x="175" y="15" width="10" height="10"/> <rect class="outer" style="--idx:19" x="15" y="47" width="10" height="10"/> <rect class="outer" style="--idx:20" x="47" y="47" width="10" height="10"/> <rect class="outer" style="--idx:21" x="79" y="47" width="10" height="10"/> <rect class="outer" style="--idx:22" x="111" y="47" width="10" height="10"/> <rect class="outer" style="--idx:23" x="143" y="47" width="10" height="10"/> <rect class="outer" style="--idx:6" x="175" y="47" width="10" height="10"/> <rect class="outer" style="--idx:18" x="15" y="79" width="10" height="10"/> <rect class="outer" style="--idx:31" x="47" y="79" width="10" height="10"/> <rect class="outer" style="--idx:24" x="143" y="79" width="10" height="10"/> <rect class="outer" style="--idx:7" x="175" y="79" width="10" height="10"/> <rect class="outer" style="--idx:17" x="15" y="111" width="10" height="10"/> <rect class="outer" style="--idx:30" x="47" y="111" width="10" height="10"/> <rect class="outer" style="--idx:25" x="143" y="111" width="10" height="10"/> <rect class="outer" style="--idx:8" x="175" y="111" width="10" height="10"/> <rect class="outer" style="--idx:16" x="15" y="143" width="10" height="10"/> <rect class="outer" style="--idx:29" x="47" y="143" width="10" height="10"/> <rect class="outer" style="--idx:28" x="79" y="143" width="10" height="10"/> <rect class="outer" style="--idx:27" x="111" y="143" width="10" height="10"/> <rect class="outer" style="--idx:26" x="143" y="143" width="10" height="10"/> <rect class="outer" style="--idx:9" x="175" y="143" width="10" height="10"/> <rect class="outer" style="--idx:15" x="15" y="175" width="10" height="10"/> <rect class="outer" style="--idx:14" x="47" y="175" width="10" height="10"/> <rect class="outer" style="--idx:13" x="79" y="175" width="10" height="10"/> <rect class="outer" style="--idx:12" x="111" y="175" width="10" height="10"/> <rect class="outer" style="--idx:11" x="143" y="175" width="10" height="10"/> <rect class="outer" style="--idx:10" x="175" y="175" width="10" height="10"/> <rect class="inner i1" x="71" y="71" width="26" height="26"/> <rect class="inner i2" x="103" y="71" width="26" height="26"/> <rect class="inner i3" x="71" y="103" width="26" height="26"/> <rect class="inner i4" x="103" y="103" width="26" height="26"/> </svg> Custorian</a>
-    </span>
+<section class="k-phero has-stage" data-dk aria-label="Governance and transparency">
+  <div class="k-phero-stage"><div class="k-stage bare" data-stage="roles" data-from="grid" aria-hidden="true"></div></div>
+  <div>
+    <div class="k-kicker k-mono">Governance &amp; Transparency</div>
+    <h1>Owned in the <em>open.</em></h1>
   </div>
-</div>
+  <div class="k-phero-foot">
+    <p class="k-lede">Custorian owns a standard it is structurally unable to sell. A promise like that is only worth the paper it is audited on, so this is the paper. Our legal identity, our articles, the firewalls that keep the standard independent, the decisions we take, and the accounts behind them. Published, and kept current.</p>
+    <div class="p-gov-stamp k-mono"><span>Foreningen Custorian</span><span>CVR 46399455</span><span>Copenhagen, Denmark</span></div>
+  </div>
+</section>
 
-<div class="shell">
-
-  <div class="cover">
-    <div class="eyebrow">Governance &amp; Transparency</div>
-    <h1>Owned in the open.</h1>
-    <p class="lede">Custorian owns a standard it is structurally unable to sell. A promise like that is only worth the paper it is audited on, so this is the paper. Our legal identity, our articles, the firewalls that keep the standard independent, the decisions we take, and the accounts behind them. Published, and kept current.</p>
-    <div class="stamp">
-      <span>Foreningen Custorian</span>
-      <span>CVR 46399455</span>
-      <span>Copenhagen, Denmark</span>
+<section class="k-band violet tight" data-dk aria-label="Governance in numbers">
+  <div class="k-wrap">
+    <div class="k-head"><div><span class="k-mono">Under the articles</span><h2>Built so it <em>cannot be captured.</em></h2></div><p>Every number below is a rule in the Articles of Association or the funding cap, not a personal undertaking.</p></div>
+    <div class="k-nums" style="--n:4">
+      <div><b><span data-count="3">3</span>&ndash;<span data-count="7">7</span></b><span class="k-mono">Board members</span><p>Two-year terms, seated by the board and ratified by the general assembly (&sect;&nbsp;5).</p></div>
+      <div><b data-count="2">2</b><span class="k-mono">Independent directors, minimum</span><p>Each confirms independence in writing on appointment and every year (&sect;&nbsp;5.5, &sect;&nbsp;5.6).</p></div>
+      <div><b>2028</b><span class="k-mono">Independent chair, latest</span><p>The founder is interim Chair until an independent chair is elected, and in any case no later than the end of her term on 31 December 2028 (&sect;&nbsp;5.4).</p></div>
+      <div><b><span data-count="30">30</span>%</b><span class="k-mono">Funding cap per source</span><p>No single source exceeds about 30% of income; any exception is recorded and published.</p></div>
     </div>
   </div>
+</section>
 
-  <div class="layout">
+<div class="k-doc">
+  <aside class="k-toc" aria-label="On this page">
+    <span class="k-mono">On this page</span>
+    <ol>
+      <li><a href="#legal-identity">Legal identity</a></li>
+      <li><a href="#governed">How we are governed</a></li>
+      <li><a href="#people">Who holds these roles</a></li>
+      <li><a href="#advisory">Advisory bodies</a></li>
+      <li><a href="#volunteers">Volunteers</a></li>
+      <li><a href="#arms">Five arms</a></li>
+      <li><a href="#no-certification">We do not certify</a></li>
+      <li><a href="#firewalls">The firewalls</a></li>
+      <li><a href="#interests">Register of interests</a></li>
+      <li><a href="#donations">Donations</a></li>
+      <li><a href="#policies">Policies</a></li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#finances">Finances</a></li>
+      <li><a href="#press">Publications</a></li>
+    </ol>
+  </aside>
 
-    <aside class="rail">
-      <ol>
-        <li><a href="#legal-identity">Legal identity</a></li>
-        <li><a href="#governed">How we are governed</a></li>
-        <li><a href="membership.html">Membership</a></li>
-        <li><a href="#interests">Register of interests</a></li>
-        <li><a href="#donations">Donations</a></li>
-        <li><a href="#policies">Policies</a></li>
-        <li><a href="#decisions">Decisions</a></li>
-        <li><a href="#finances">Finances</a></li>
-        <li><a href="#press">Publications</a></li>
+  <div class="k-prose">
+
+    <section class="k-sec" id="legal-identity">
+      <span class="k-num k-mono">01 &middot; Legal identity</span>
+      <h2>A non-profit with <em>nothing to sell.</em></h2>
+      <p class="k-intro">Custorian is a Danish frivillig forening: a non-profit membership association. It has no shareholders and distributes no profit. The standard it maintains is licensed <b>CC BY-ND 4.0</b> and remains public even if the association dissolves.</p>
+      <dl class="k-dl">
+        <dt>Legal name</dt><dd>Foreningen Custorian</dd>
+        <dt>Legal form</dt><dd>Frivillig forening (non-profit)</dd>
+        <dt>CVR number</dt><dd>46399455</dd>
+        <dt>Registered seat</dt><dd>R&aring;dhusstr&aelig;de 15, 1466 K&oslash;benhavn K, Denmark</dd>
+        <dt>Founded</dt><dd>2026</dd>
+        <dt>Standard licence</dt><dd>CC BY-ND 4.0</dd>
+      </dl>
+    </section>
+
+    <section class="k-sec" id="governed">
+      <span class="k-num k-mono">02 &middot; How we are governed</span>
+      <h2>The board and the <em>general assembly.</em></h2>
+      <h3 id="board">The board</h3>
+      <p><b>Custorian</b> is governed by a Board of Directors. Board seats are filled by resolution of the sitting board and presented to the general assembly for ratification, not by direct membership election. Under the articles (&sect;&nbsp;5), the board has three to seven members serving two-year terms, at least two of whom must be independent: in the previous three years, no employment by, fees from, or ownership or management position in the association, any entity it controls, any certification body operating under the scheme, or any platform certified or seeking certification under it, and no close family or close personal relationship with anyone who has (&sect;&nbsp;5.5). Each independent director confirms their independence in writing on appointment and annually thereafter (&sect;&nbsp;5.6).</p>
+      <p>The founder holds a seat by right (&sect;&nbsp;5.2), and since 8 December 2026 so does Waheedullah Pardess (&sect;&nbsp;5.2a); he can be removed only for cause and with the founder&rsquo;s written consent (&sect;&nbsp;10.4). She serves as Executive Director (managing director under the articles) on an interim basis, reconfirmed by the board annually, ending no later than 31 December 2029 unless the board extends it by a majority that includes every independent director; if the association does not have at least two independent directors at that point the question goes to the general assembly, which appoints or confirms a managing director, and she continues in the role until it has decided (&sect;&nbsp;5.3). She is interim Chair until an independent chair is elected, and in any case no later than the end of her term on 31 December 2028 (&sect;&nbsp;5.4). Until then an independent vice-chair leads every decision about the founder&rsquo;s role, pay or conflicts, and the founder does not vote on them.</p>
+      <p>Protected provisions (&sect;&nbsp;10) prevent any majority from changing the association&rsquo;s purpose, selling or exclusively licensing the standard, refusing, ending or materially changing the standard&rsquo;s licence to the association&rsquo;s commercial company (&sect;&nbsp;7.6), or admitting as members platforms that could be assessed under the standard, without the founder&rsquo;s written consent. Amendments to the articles need two-thirds of the votes cast (&sect;&nbsp;4.6). The standard&rsquo;s technical content sits outside the general assembly&rsquo;s vote (&sect;&nbsp;5.8).</p>
+      <p>Platforms and services that are or may become subject to assessment under the standard, and companies that control or are controlled by them, are not eligible for membership (&sect;&nbsp;3.1) and hold no board seats. Other for-profit organisations may join as Support Members. Since Articles v1.7 (19 October 2026) the association has two classes of membership: Support Members, the voting class, and Alliance Members of the Parents&rsquo; Alliance, a passive class for parents and others caring for a child, wherever they live, who have no vote at the general assembly and do not count toward its quorum (&sect;&nbsp;3.1, &sect;&nbsp;3.5). The board oversees the association&rsquo;s operating arms (below) and recuses from the day-to-day decisions of the advisory bodies and the Certification &amp; Impartiality Committee.</p>
+      <h3>The general assembly</h3>
+      <p>The general assembly meets by 30 June each year and is quorate with one third of eligible voting members, and in any case no fewer than five (&sect;&nbsp;4.9). Where that quorum is not met the board may reconvene the assembly on no less than seven days&rsquo; notice with the same agenda, and the reconvened meeting is validly constituted whatever the turnout, so the quorum delays a decision rather than blocking it. The assembly elects a lay auditor every year who may not sit on the board (&sect;&nbsp;7.4), and approves the annual accounts on the board&rsquo;s recommendation (&sect;&nbsp;5.13, &sect;&nbsp;4.4(c)). Voting requires three months&rsquo; continuous membership (&sect;&nbsp;4.8). General assemblies may be held online, with electronic voting and written proxies, and no one may hold more than two proxies (&sect;&nbsp;4.10).</p>
+      <div class="k-note"><span class="k-mono">Membership</span><p>Who can join, the two classes of membership and the fees are set out on the <a href="membership.html">membership page</a>.</p></div>
+    </section>
+
+    <section class="k-sec" id="people">
+      <span class="k-num k-mono">03 &middot; Who holds these roles</span>
+      <h2>People the public <em>can name.</em></h2>
+      <p>A standard that asks platforms to prove their claims should not be run by people the public cannot name. Every role below is held under the articles cited beside it, and every recusal listed is a rule in those articles rather than a personal undertaking.</p>
+      <div class="k-people" style="--cols:2">
+        <article class="k-person"><div class="ph"><img src="tanya-founder.jpg?v=2" alt="Tanya Becheva" loading="lazy"></div><div class="bd"><span class="role k-mono">Founder &middot; Interim Chair &middot; Executive Director</span><h3>Tanya Becheva</h3><p>Founded the association and holds a board seat by right (&sect;&nbsp;5.2). Interim Chair of the board until an independent chair is elected, and in any case no later than the end of her term on 31 December 2028 (&sect;&nbsp;5.4), and serves as Executive Director (interim managing director under the articles) subject to annual reconfirmation. The appointment ends no later than 31 December 2029 unless the board extends it; if there are not then two independent directors, the general assembly decides, and she continues until it has (&sect;&nbsp;5.3).</p></div></article>
+        <article class="k-person"><div class="ph"><img src="headshots/waheedullah-pardess.jpg?v=2" alt="Waheedullah Pardess" loading="lazy"></div><div class="bd"><span class="role k-mono">Co-Founder &middot; Board member &middot; Director of Research, GRC and MEL</span><h3>Waheedullah Pardess</h3><p>Appointed to the board by Board resolution 2026-15A, with a vote; not an independent director. Under the articles as amended on 8 December 2026 he holds the seat by right (&sect;&nbsp;5.2a), and can be removed only for cause and with the founder&rsquo;s written consent (&sect;&nbsp;10.4). Leads research, governance, risk and compliance (GRC), and monitoring, evaluation and learning (MEL): the evidence base, the control set and risk catalogue, the review process and the scheme rules.</p></div></article>
+      </div>
+      <div class="k-note"><span class="k-mono">Open board seats</span><p>The board is actively recruiting independent directors. The articles require at least two, each meeting the independence test in &sect;&nbsp;5.5 and confirming it in writing on appointment and annually thereafter (&sect;&nbsp;5.6). Seats are unpaid. The open seats, Chair, Vice Chair, Treasurer, Secretary, Legal Adviser and Child Digital Safety and Wellbeing, are described on our <a href="careers.html#board">careers page</a>, each with a link to apply. To suggest someone, write to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p></div>
+    </section>
+
+    <section class="k-sec" id="advisory">
+      <span class="k-num k-mono">04 &middot; Advisory bodies</span>
+      <h2>Advice that <em>cannot bind.</em></h2>
+      <p>A single, non-governing <b>Advisory Board</b> of ten to twelve named individual experts, spanning child rights, legal and regulatory, technology, academic and clinical practice, law enforcement, and youth perspectives, feeds independent, ad hoc, non-binding input into the standard, its ethical dimensions, and child-facing content; it holds no vote and cannot bind the board. Members are drawn from that one roster into focused sub-committees as needed: <b>Standards &amp; Technical</b> (technical evolution and peer review of the standard), <b>Certification &amp; Impartiality</b> (protects the certification firewall and arbitrates appeals, with its own independence safeguards, including the founder&rsquo;s recusal from membership), and <b>Policy &amp; Rights</b> (regulatory, academic and societal grounding).</p>
+      <div class="k-people" style="--cols:2">
+        <article class="k-person"><div class="ph"><img src="headshots/beckett-leclair.jpg?v=2" alt="Beckett LeClair" loading="lazy"></div><div class="bd"><span class="role k-mono">Advisory Board &middot; Standards &amp; Technical</span><h3>Beckett LeClair</h3><p>Head of Technology at 5Rights Foundation. Advises on child-rights-by-design, alignment with BSI and IEEE technical standards work, and the ethical framing of the standard.</p></div></article>
+        <article class="k-person"><div class="ph"><img src="headshots/alison-mcclymont.jpg?v=2" alt="Dr Alison McClymont" loading="lazy"></div><div class="bd"><span class="role k-mono">Advisory Board &middot; Standards &amp; Technical</span><h3>Dr Alison McClymont</h3><p>Clinical psychologist specialising in trauma and child exploitation. Advises on the standard&rsquo;s child-facing content and its behavioural-harm and grooming-dynamics frameworks.</p></div></article>
+        <article class="k-person"><div class="ph"><img src="headshots/albert-knuth.jpg?v=2" alt="Albert Knuth" loading="lazy"></div><div class="bd"><span class="role k-mono">Advisory Board &middot; Policy &amp; Rights</span><h3>Albert Knuth</h3><p>Strategic partnerships and commercial strategy. Advises on routes to adoption of the standard, including the role of the insurance sector, and on partnerships with insurers, brokers, industry associations and institutional partners.</p></div></article>
+        <article class="k-person"><div class="ph"><img src="headshots/smita-mitra.jpg?v=2" alt="Smita Mitra" loading="lazy"></div><div class="bd"><span class="role k-mono">Advisory Board &middot; Policy &amp; Rights</span><h3>Smita Mitra</h3><p>Former INTERPOL intelligence specialist on online crimes against children, with more than two decades of work across the United Nations system. Advises on law enforcement and criminal intelligence perspectives, including how online offending against children is detected, reported and investigated.</p></div></article>
+      </div>
+      <h3 id="advisory-open">Open Advisory Board seats</h3>
+      <p>We are recruiting for five kinds of seat. Seats are unpaid and non-voting, formalised individually by a memorandum of understanding, and held by individuals rather than organisations. While in post you cannot hold a paid or advisory role with an online service the standard covers.</p>
+      <div class="k-cards p-gov-seats" style="--cols:2">
+        <a class="k-card" id="seat-legal" href="index.html?seat=Legal#advisory-interest"><span class="k-mono">Seat 01</span><h3>Legal and regulatory</h3><p>Knowledge of the Digital Services Act, the GDPR, the Audiovisual Media Services Directive, national online safety law or children&rsquo;s rights law. You would advise on the legal references in the standard and on how it lines up with regulation.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a class="k-card" id="seat-technology" href="index.html?seat=Technology%20and%20security#advisory-interest"><span class="k-mono">Seat 02</span><h3>Technology and security</h3><p>Experience in security engineering, trust and safety, privacy-enhancing technology or age assurance. You would help peer review the standard&rsquo;s technical controls and the tools we build.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a class="k-card" id="seat-law-enforcement" href="index.html?seat=Law%20enforcement#advisory-interest"><span class="k-mono">Seat 03</span><h3>Law enforcement</h3><p>Current or former experience of child exploitation investigations, victim identification or reporting of illegal content. You would advise on how reports and evidence flow between hotlines, providers and police.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a class="k-card" id="seat-youth" href="index.html?seat=Youth#advisory-interest"><span class="k-mono">Seat 04</span><h3>Youth perspectives</h3><p>Experience of bringing children&rsquo;s and young people&rsquo;s views into decisions, for example through a youth council or youth participation work. You would help make sure the standard reflects what young people actually experience online.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <a class="k-card" id="seat-ethics" href="index.html?seat=Ethics#advisory-interest"><span class="k-mono">Seat 05</span><h3>Ethics</h3><p>Background in applied, research or technology ethics, or children&rsquo;s rights, ideally with ethics committee experience. You would advise on consent and assent in our research, the balance between safety and children&rsquo;s privacy and autonomy, and the ethics of data use and AI in our work.</p><span class="k-card-foot">Apply for this seat <i>&rarr;</i></span></a>
+        <div class="k-card dark"><span class="k-mono">Suggestions</span><h3>Know someone?</h3><p>Applying opens our expression of interest form with the seat selected. We are also approaching people directly and welcome suggestions, including self-nominations: write to <a href="mailto:info@custorian.org">info@custorian.org</a>. Other open roles are on our <a href="careers.html">careers page</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="k-sec" id="volunteers">
+      <span class="k-num k-mono">05 &middot; Volunteers</span>
+      <h2>Built mostly by <em>people giving time.</em></h2>
+      <p>Custorian is built mostly by people giving time rather than by staff. Volunteers work on the control set, legal citation checking, translation, research, design and outreach, with a named role brief and a scope agreed in advance rather than open-ended asks. Volunteers hold no governance role and no say over certification outcomes, and anyone working with material covered by the safeguarding or sensitive-information policies is briefed on those before they start.</p>
+      <div class="k-note"><span class="k-mono">Help out</span><p>Open roles are listed on our <a href="careers.html">careers page</a>. If you want to help in another way, write to <a href="mailto:info@custorian.org">info@custorian.org</a> saying what you would like to work on and roughly how much time you have. We reply within five working days.</p></div>
+    </section>
+
+    <section class="k-sec" id="arms">
+      <span class="k-num k-mono">06 &middot; Five arms, one organisation</span>
+      <h2>Organised so influence <em>cannot travel.</em></h2>
+      <p>The association runs as one organisation. It is organised into five arms so that influence cannot travel between them, not so that each raises its own money. A funder gives to Custorian; what the arms do is decide what that money is allowed to buy, which is never a say over the standard or over any certification outcome.</p>
+      <div class="p-gov-arms">
+        <div><span class="k-mono">01</span><h3>Association</h3><p>Membership, fundraising and donor stewardship.</p></div>
+        <div><span class="k-mono">02</span><h3>Standards</h3><p>Owns the standard and control framework, kept independent of commercial revenue.</p></div>
+        <div><span class="k-mono">03</span><h3>Certification</h3><p>Manages the scheme and professional credentialing, and never audits a platform directly.</p></div>
+        <div><span class="k-mono">04</span><h3>Research</h3><p>Runs studies and corpus validation on grant funding, so that a study is never paid for by anyone with an interest in its result.</p></div>
+        <div class="alt"><span class="k-mono">05 &middot; Separate company</span><h3>Commercial</h3><p>Downstream Labs ApS, a separate limited company, where outside capital goes.</p></div>
+      </div>
+      <p>The fifth is different in kind. The <b>Commercial</b> arm is Downstream Labs ApS, a separate limited company. It is where outside capital goes: an investor takes equity there, not in the association, and the association itself cannot be invested in or sold. The association licenses research outputs to it at arm&rsquo;s length, for a running fee and a 5% non-voting shareholding that carries no governance rights. The licence conveys no raw personal data and never covers the standard, the certification scheme, the registry or the association&rsquo;s name and marks, which stay with the association permanently. The company may not call any product certified or endorsed by the association, and can be certified only through an independent certification body on the same terms as anyone else. The association may end the licence for uncured material breach, for breach of its child-safety and data terms, or on the company&rsquo;s insolvency. The founder is a director of the company and of its controlling shareholder. That interest is declared in the <a href="#interests">register of interests</a>, and she is recused from every decision on the licence, its fee, the association&rsquo;s shareholding and any sale of the company.</p>
+    </section>
+
+    <section class="k-sec" id="no-certification">
+      <span class="k-num k-mono">07 &middot; Certification</span>
+      <h2>The association <em>does not certify</em> platforms.</h2>
+      <p>Certification is issued only by independent certification bodies licensed under CDSW&nbsp;2 and operating to ISO/IEC&nbsp;17065. A licensed body may certify before it is accredited for the scheme; its certificates then say &ldquo;Unaccredited&rdquo; on their face and in the register. The association maintains the scheme and licenses certification bodies, and never audits or certifies a product or service itself. No certification mark has been registered, and none may be used until one is.</p>
+      <p>A separate, in-house professional credentialing track (for auditors and child safety officers) runs under ISO/IEC&nbsp;17024 through the Certification arm. Credentialing people is not the same activity as certifying platforms, and neither is confused with the other.</p>
+      <div class="k-note dark"><span class="k-mono">Licensed bodies</span><p>No certification body is licensed under the scheme yet; the list will appear here when the first is.</p></div>
+    </section>
+
+    <section class="k-sec" id="firewalls" data-acc-scope>
+      <span class="k-num k-mono">08 &middot; The firewalls</span>
+      <h2>The full list of how we stay <em>unbought.</em></h2>
+      <p>A standard is only independent if it cannot be captured. This is the full list of how Custorian stays unbought, not a summary. The Articles of Association that make each of these binding are available on request from <a href="mailto:info@custorian.org">info@custorian.org</a>. The Governance Charter that implements them day to day is Custorian&rsquo;s internal operating document, marked not for public distribution; this page is its public summary.</p>
+      <div class="k-accs-tools"><button type="button" data-acc-all="open">+ Expand all</button><button type="button" data-acc-all="close">&minus; Collapse all</button></div>
+      <div class="k-accs">
+        <details class="k-acc"><summary><span class="k-mono">F01</span><span class="t">Certification independence.</span></summary><div class="bd"><p>Only independent, licensed certification bodies decide whether a product or service passes. Custorian is structurally unable to certify itself or anyone else.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F02</span><span class="t">No funding from anyone subject to assessment.</span></summary><div class="bd"><p>Custorian takes no funding, in any form, from a platform or company that is or may become subject to assessment under its own standard, or from anyone that controls or substantially funds one.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F03</span><span class="t">Founder recusal.</span></summary><div class="bd"><p>The founder previously worked for a major platform company; the interest is declared in the <a href="#interests">register of interests</a>. She is recused from any decision touching that company and from any decision on the commercial arm, and the association makes no editorial statement about that company&rsquo;s platforms, positive or negative, until two years after the employment ended.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F04</span><span class="t">No shares to sell.</span></summary><div class="bd"><p>The association itself has no shares, and no structure exists that would let anyone buy influence over it. The commercial arm does have shares, on the terms above; none of them carry any right over the association or the standard.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F05</span><span class="t">Independent data protection.</span></summary><div class="bd"><p>The data protection lead reports to the board, outside the revenue-generating arms, and neither the Chair nor the Executive Director may hold that role, even on an interim basis (Articles &sect;&nbsp;5.11), a rule required by GDPR Article 38(6), not just house policy. The role is currently vacant and will be filled by board resolution; until then, data requests sent to <a href="mailto:info@custorian.org">info@custorian.org</a> are logged and answered within one month, and any determination requiring independent judgement is recorded in the register.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F06</span><span class="t">No pay-to-play on the Certification &amp; Impartiality Committee.</span></summary><div class="bd"><p>No one from the Certification arm or the commercial arm sits on it, and the founder may not sit on or chair it. Professional credentialing is preferred for certification bodies, never a mandatory gate.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F07</span><span class="t">Membership cannot buy influence.</span></summary><div class="bd"><p>No fee tier, at any price, confers a board seat, a vote on board composition, or certification eligibility for a member&rsquo;s own platform or product.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F08</span><span class="t">Paid work is arm&rsquo;s-length and capped.</span></summary><div class="bd"><p>Board and Advisory service is unpaid. Where the association separately engages a Board or Advisory member&rsquo;s professional services, that work is disclosed, priced at market rate, and capped as a share of annual expenditure, both in aggregate and per person.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F09</span><span class="t">Board independence is on a public timeline.</span></summary><div class="bd"><p>The articles require at least two independent directors, an independent vice-chair from the first appointment, and an independent chair once found, at the latest when the founder&rsquo;s term as interim Chair ends on 31 December 2028. Board appointments are ratified by the general assembly, which may refuse them.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F10</span><span class="t">Advisory, never audit.</span></summary><div class="bd"><p>The association and its commercial arm may advise a platform; neither ever audits one, and the records are kept apart.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F11</span><span class="t">Research impartiality.</span></summary><div class="bd"><p>No money passes between the Research arm and any platform under study.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F12</span><span class="t">Data firewall.</span></summary><div class="bd"><p>Research data is separated from any commercial product telemetry; no raw data crosses the licence to the commercial arm.</p></div></details>
+        <details class="k-acc"><summary><span class="k-mono">F13</span><span class="t">Mission lock.</span></summary><div class="bd"><p>The standard, name and trademarks stay with the association; the licence to the commercial arm can be ended for uncured breach or on the company&rsquo;s insolvency.</p></div></details>
+      </div>
+      <div class="p-gov-static"><span class="k-mono">F14</span><b>Every board decision is published with its rationale.</b></div>
+      <blockquote class="k-pull">Governance you cannot inspect is a marketing claim; governance you can inspect is a commitment.<cite>Why this page exists</cite></blockquote>
+      <p>Custorian asks platforms to prove their claims about children rather than assert them. We hold ourselves to the same test.</p>
+    </section>
+
+    <section class="k-sec" id="interests">
+      <span class="k-num k-mono">09 &middot; Register of interests</span>
+      <h2>Declared, and <em>managed.</em></h2>
+      <p>Board members and Advisory Board members declare their interests on appointment, every year, and whenever they change. Choose a person to see what they have declared and how it is managed. Last updated 8 December 2026.</p>
+      <div class="p-gov-coi" role="group" aria-label="Choose a person">
+        <button type="button" data-person="becheva"><span class="k-mono">Board</span>Tanya Becheva</button>
+        <button type="button" data-person="pardess"><span class="k-mono">Board</span>Waheedullah Pardess</button>
+        <button type="button" data-person="knuth"><span class="k-mono">Advisory</span>Albert Knuth</button>
+        <button type="button" data-person="leclair"><span class="k-mono">Advisory</span>Beckett LeClair</button>
+        <button type="button" data-person="mcclymont"><span class="k-mono">Advisory</span>Dr Alison McClymont</button>
+        <button type="button" data-person="mitra"><span class="k-mono">Advisory</span>Smita Mitra</button>
+      </div>
+      <div class="p-gov-coi-panels">
+        <p class="p-gov-coi-empty k-mono">Choose a person above</p>
+        <div class="p-gov-panel" data-person="becheva">
+          <span class="k-mono">Founder &middot; Interim Chair &middot; Executive Director</span><h3>Tanya Becheva</h3>
+          <div class="cols"><div><span class="k-mono h">Declared</span><ul><li>Previously worked for Meta Platforms, Inc.; no longer does.</li><li>Director of Downstream Labs ApS, the association&rsquo;s commercial arm, and of Omnisapien Holding ApS, its controlling shareholder.</li></ul></div>
+          <div><span class="k-mono h">Why it is not a conflict</span><ul><li>The employment has ended. She is recused from any decision touching that company, the association makes no editorial statement about its platforms until two years after the employment ended, and the association takes no funding from any platform that is or may become subject to assessment under the standard (&sect;&nbsp;7.7).</li><li>Decisions on the research licence, its fee, the association&rsquo;s shareholding and any sale of the company are taken without her (&sect;&nbsp;5.10). Until unconflicted directors are seated, they go to the general assembly instead. The licence never covers the standard, the certification scheme, the registry or the association&rsquo;s name and marks, and the company can be certified only through an independent certification body on the same terms as anyone else.</li></ul></div></div>
+        </div>
+        <div class="p-gov-panel" data-person="pardess">
+          <span class="k-mono">Co-Founder &middot; Board member</span><h3>Waheedullah Pardess</h3>
+          <div class="cols"><div><span class="k-mono h">Declared</span><ul><li>Previously worked for Meta Platforms, Inc.; no longer does.</li><li>Expected to hold shares in Downstream Labs ApS under a shareholders&rsquo; agreement with Omnisapien Holding ApS and the company, not yet signed.</li></ul></div>
+          <div><span class="k-mono h">Why it is not a conflict</span><ul><li>The employment has ended. He does not count as an independent director, so the board&rsquo;s independent majority rules never rely on him, and the association takes no funding from any platform that is or may become subject to assessment under the standard (&sect;&nbsp;7.7).</li><li>He takes no part in decisions on his own equity, the licence and fee between the association and the company, or the company&rsquo;s valuation or sale (&sect;&nbsp;5.10). The association decides nothing about his shareholding; it is set only by his agreement with the company.</li></ul></div></div>
+        </div>
+        <div class="p-gov-panel" data-person="knuth">
+          <span class="k-mono">Advisory Board &middot; Policy &amp; Rights</span><h3>Albert Knuth</h3>
+          <div class="cols"><div><span class="k-mono h">Declared</span><ul><li>No interests declared.</li></ul></div>
+          <div><span class="k-mono h">Why it is not a conflict</span><ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul></div></div>
+        </div>
+        <div class="p-gov-panel" data-person="leclair">
+          <span class="k-mono">Advisory Board &middot; Standards &amp; Technical</span><h3>Beckett LeClair</h3>
+          <div class="cols"><div><span class="k-mono h">Declared</span><ul><li>No interests declared.</li></ul></div>
+          <div><span class="k-mono h">Why it is not a conflict</span><ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul></div></div>
+        </div>
+        <div class="p-gov-panel" data-person="mcclymont">
+          <span class="k-mono">Advisory Board &middot; Standards &amp; Technical</span><h3>Dr Alison McClymont</h3>
+          <div class="cols"><div><span class="k-mono h">Declared</span><ul><li>No interests declared.</li></ul></div>
+          <div><span class="k-mono h">Why it is not a conflict</span><ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul></div></div>
+        </div>
+        <div class="p-gov-panel" data-person="mitra">
+          <span class="k-mono">Advisory Board &middot; Policy &amp; Rights</span><h3>Smita Mitra</h3>
+          <div class="cols"><div><span class="k-mono h">Declared</span><ul><li>No conflict of interest declared.</li></ul></div>
+          <div><span class="k-mono h">Why it is not a conflict</span><ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="k-sec" id="donations">
+      <span class="k-num k-mono">10 &middot; Donations</span>
+      <h2>Giving stays separate <em>from influence.</em></h2>
+      <p>Custorian is permitted by Indsamlingsn&aelig;vnet (the Danish Fundraising Board) under &sect;3 of Indsamlingsloven to collect public donations from 12 August 2026 to 11 August 2027, for project-specific expenses that advance children&rsquo;s safety online, and operating costs. This channel is for individual donations only. Separately, and regardless of channel, Custorian never accepts donations, grants or sponsorship from a platform or company that is or may become subject to assessment under the standard, or from anyone that controls or substantially funds one, in line with the Funding Policy below. Giving stays separate from influence, the same firewall that shapes membership.</p>
+      <div class="k-ctas" style="margin:26px 0"><a class="k-btn solid" href="https://buy.stripe.com/14AdR3a1hgNY4qb3hseQM01" target="_blank" rel="noopener">Donate <i>&rarr;</i></a><a class="k-btn" href="donation-agreement.html">Donation agreement <i>&rarr;</i></a></div>
+      <dl class="k-dl">
+        <dt>Card</dt><dd>Via Stripe, using the Donate button above</dd>
+        <dt>MobilePay</dt><dd>2133 (Denmark)</dd>
+        <dt>Bank transfer</dt><dd>IBAN DK97&nbsp;0828&nbsp;0001&nbsp;1766&nbsp;17 &middot; BIC/SWIFT SWESDK22</dd>
+        <dt>Terms</dt><dd>Full terms, what your donation funds, and how the collection is accounted for: <a href="donation-agreement.html">read the donation agreement</a>.</dd>
+      </dl>
+      <div class="k-note"><span class="k-mono">Cancelling a recurring donation</span><p>If you set up a recurring donation, you can cancel at any time before the next payment, with no fee, through the <b>Stripe Customer Portal</b>: use the &ldquo;Manage subscription&rdquo; link in your payment receipt and renewal emails to cancel yourself, or write to <a href="mailto:info@custorian.org">info@custorian.org</a>; we confirm within two business days. Cancelling stops future payments only. All donations, one-time or an instalment already taken under a recurring donation, are voluntary gifts, final and non-refundable once received. Donations are not currently tax-deductible in Denmark.</p></div>
+    </section>
+
+    <section class="k-sec" id="policies" data-acc-scope>
+      <span class="k-num k-mono">11 &middot; Policies</span>
+      <h2>Fourteen approved <em>policies.</em></h2>
+      <p>Custorian operates under a set of approved internal policies covering safeguarding, sensitive data handling, conflicts of interest, anti-fraud, data protection, and funding eligibility.</p>
+      <div class="k-accs-tools"><button type="button" data-acc-all="open">+ Expand all</button><button type="button" data-acc-all="close">&minus; Collapse all</button></div>
+      <div class="k-accs">
+        <details class="k-acc"><summary><span class="k-mono">P01</span><span class="t">Child Safeguarding Policy</span><span class="p-gov-st">v1.1</span></summary><div class="bd"><p>How everyone working with or for Custorian keeps children safe, recognises and reports concerns, and what happens when a concern is raised.</p><span class="p-gov-pol k-mono">Approved &middot; v1.1</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P02</span><span class="t">Sensitive Information &amp; CSAM-Adjacent Data Handling Policy</span><span class="p-gov-st">v1.1</span></summary><div class="bd"><p>Strict rules for sensitive material: Custorian never seeks, stores or shares child sexual abuse material or real abuse conversations, and anything received by accident is reported to the proper authority.</p><span class="p-gov-pol k-mono">Approved &middot; v1.1</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P03</span><span class="t">Conflict of Interest Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>How board, advisory and staff interests are declared, published in the register of interests and managed through recusal.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P04</span><span class="t">Anti-Fraud and Anti-Corruption Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>Zero tolerance for fraud, bribery and corruption, with controls on payments, gifts and hospitality.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P05</span><span class="t">Data Protection and GDPR Compliance Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>How Custorian handles personal data lawfully under the GDPR, and how anyone can exercise their data rights.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P06</span><span class="t">Communications Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>Who may speak for Custorian and how statements are approved, the rules that protect Custorian&rsquo;s independence, and the requirement that every public claim is sourced and every number reproducible.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P07</span><span class="t">Funding Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>Which money Custorian may accept, and the bar on funding from any platform that is or may become subject to assessment under the standard.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P08</span><span class="t">AI Usage Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>Rules for using approved AI tools and building Custorian&rsquo;s own AI systems: people check every output and make the decisions, and restricted data such as children&rsquo;s data never goes into AI tools.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P09</span><span class="t">Data Handling Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>How all information Custorian holds is classified, stored, accessed, shared and deleted.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P10</span><span class="t">Custorian Data Sovereignty and Ethical AI Principles Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>Ethical rules for Custorian&rsquo;s AI systems: bias testing before deployment, ethics review of any bias found, documented storage and transfers for each dataset, and explainable automated decisions affecting children.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P11</span><span class="t">Whistleblowing and Protected Disclosure Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>How Custorian members, volunteers, contractors and board or Advisory Board members can report misconduct, including anonymously, and the protection from retaliation given to anyone reporting in good faith.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P12</span><span class="t">Document Retention and Records Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>How long each kind of record is kept, and how it is archived or destroyed.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P13</span><span class="t">Standard Publication &amp; Versioning Policy</span><span class="p-gov-st">v1.0</span></summary><div class="bd"><p>How the standard is versioned, changed and published, with public consultation on every major version, so every version stays traceable.</p><span class="p-gov-pol k-mono">Approved &middot; v1.0</span></div></details>
+        <details class="k-acc"><summary><span class="k-mono">P14</span><span class="t">Annex A: Gender Equality Plan</span><span class="p-gov-st">v1.1</span></summary><div class="bd"><p>Custorian&rsquo;s commitments and measures on gender equality across its governance, staff and research.</p><span class="p-gov-pol k-mono">Approved &middot; v1.1</span></div></details>
+      </div>
+      <div class="k-note"><span class="k-mono">Full text</span><p>Full policy text is available on request: write to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p></div>
+    </section>
+
+    <section class="k-sec" id="decisions">
+      <span class="k-num k-mono">12 &middot; Decisions &amp; minutes</span>
+      <h2>Every material decision, <em>with its reasoning.</em></h2>
+      <p>The board publishes a summary of every material decision, with the reasoning behind it. We publish approved decisions and their rationale rather than verbatim minutes. This keeps individuals, third parties and unfinished deliberations out of the public record while keeping the association&rsquo;s choices fully accountable.</p>
+      <ol class="p-gov-log">
+        <li><span class="d k-mono">21 July 2026</span><div><h3>Certification &amp; Commercial Roadmap</h3><p>Set the staged path to third-party certification, endorsed a professional credentialing programme for auditors and practitioners, and confirmed commercial activity stays firewalled from standard-setting.</p></div></li>
+        <li><span class="d k-mono">21 August 2026, revised 8 and 9 September</span><div><h3>Membership fee tiers</h3><p>Set Support Membership fees across the individual, organisation, trust &amp; safety expert and for-profit tiers.</p></div></li>
+        <li><span class="d k-mono">7 September 2026</span><div><h3>Statutes v1.4 adopted</h3><p>Adopted board expansion, independent directors, conflict-of-interest and signing-authority safeguards, and the domicile move to Copenhagen.</p></div></li>
+        <li><span class="d k-mono">15 September 2026</span><div><h3>Statutes v1.6 and Governance Charter v2.3 adopted</h3><p>An extraordinary general assembly adopted Articles of Association v1.6, replacing v1.4: a single membership class (Support Membership) with five eligible categories and the express exclusion of platforms subject to assessment and their affiliates; board appointment by the sitting board subject to general assembly ratification; board size of three to seven; a definition of director independence with a minimum of two independent directors; the founder as chair until an independent chair is elected, targeted by 31 December 2028; an interim managing-director appointment ending no later than 31 December 2029; a general assembly quorum; and a founder right to require the board to convene the dissolution process in defined mission-integrity circumstances. Version 1.5 was proposed on 8 and 9 September and was superseded by v1.6 without separate adoption. The board then adopted Governance Charter v2.3 with its appendices, including the Governance Implementation Schedule, and Policies 1 to 14.</p></div></li>
+        <li><span class="d k-mono">19 October 2026</span><div><h3>Statutes v1.7 and Governance Charter v2.4 adopted</h3><p>A reconvened extraordinary general assembly, the assembly of 11 October 2026 not having been quorate, adopted Articles of Association v1.7 with the founder&rsquo;s consent: two classes of membership, with Support Membership as the voting class and a new passive class of Alliance Members for parents and others caring for a child, wherever they live, in the Parents&rsquo; Alliance; notice, votes and the right to call an extraordinary assembly held by Support Members entitled to vote; and online meetings, electronic voting and written proxies, with no more than two proxies per person. The board then adopted Governance Charter v2.4, adding the Alliance Member definition and the rules on how Alliance Members talk to each other, and resolved that Alliance Members are admitted on payment of the alliance fee. The minutes record that the association is in its founding period, with one seated director: decisions made in this period take effect when signed, and once the board is fully constituted, further decisions, and any change to what was decided in this period, are made by vote under the articles and the charter.</p></div></li>
+        <li><span class="d k-mono">8 December 2026</span><div><h3>Statutes v1.8 adopted</h3><p>A reconvened extraordinary general assembly, the assembly of 30 November 2026 not having been quorate, adopted Articles of Association v1.8 with the founder&rsquo;s written consent. The licence of the standard to the association&rsquo;s commercial company (&sect;&nbsp;7.6) joins the founder&rsquo;s protected provisions, so it cannot be refused, ended or materially changed without her consent (&sect;&nbsp;10.1(b)). A founding period (&sect;&nbsp;11.3), ending when the board has three members including two independent directors and no later than 31 December 2027, lets the board correct obvious errors in the articles, for ratification by the next general assembly, and adopt or amend policies, the Governance Charter and the scheme rules by simple majority; every such decision is published and reviewed by the full board once it is seated. Waheedullah Pardess holds his board seat by right (&sect;&nbsp;5.2a), removable only for cause and with the founder&rsquo;s consent (&sect;&nbsp;10.4). If there are not two independent directors by 31 December 2029, the managing director question goes to the general assembly rather than the role ending automatically (&sect;&nbsp;5.3). The assembly also confirmed Board resolution 2026-17 on the association&rsquo;s shareholding in, and research licence to, Downstream Labs ApS. The founder declared her interests in items concerning the licence, her own role and Downstream Labs ApS; those decisions will be reviewed by the first independent director once seated.</p></div></li>
       </ol>
-    </aside>
+    </section>
 
-    <main class="main">
+    <section class="k-sec" id="finances">
+      <span class="k-num k-mono">13 &middot; Finances</span>
+      <h2>Accounts, <em>published.</em></h2>
+      <p>As a Danish non-profit, Custorian keeps and publishes annual accounts. Funding is capped so that no single source exceeds about 30% of income, with any exception recorded by the board and published. Accounts will be posted here for each financial year.</p>
+      <div class="k-docs">
+        <div class="k-docrow"><span class="id">2026</span><div><h3>Annual accounts (&Aring;rsregnskab), 2026</h3><p>First financial year. Published after approval at the general assembly.</p></div><span class="meta">Pending</span><span class="act req">Not yet published</span></div>
+        <div class="k-docrow"><span class="id">2026</span><div><h3>Annual activity report, 2026</h3><p>Required by the CERV programme; published alongside the annual accounts.</p></div><span class="meta">Pending</span><span class="act req">Not yet published</span></div>
+      </div>
+      <div class="k-note"><span class="k-mono">Funders</span><p>Funders are published here under the Conflict of Interest Policy. Currently: founder contributions and individual donations; no institutional funders.</p></div>
+    </section>
 
-      <section id="legal-identity">
-        <span class="sectnum">01</span>
-        <h2>Legal identity</h2>
-        <p class="intro">Custorian is a Danish frivillig forening: a non-profit membership association. It has no shareholders and distributes no profit. The standard it maintains is licensed <strong>CC BY-ND 4.0</strong> and remains public even if the association dissolves.</p>
-        <div class="facts">
-          <div><div class="k">Legal name</div><div class="v">Foreningen Custorian</div></div>
-          <div><div class="k">Legal form</div><div class="v">Frivillig forening (non-profit)</div></div>
-          <div><div class="k">CVR number</div><div class="v">46399455</div></div>
-          <div><div class="k">Registered seat</div><div class="v">R&aring;dhusstr&aelig;de 15, 1466 K&oslash;benhavn K, Denmark</div></div>
-          <div><div class="k">Founded</div><div class="v">2026</div></div>
-          <div><div class="k">Standard licence</div><div class="v">CC BY-ND 4.0</div></div>
-        </div>
-      </section>
+    <section class="k-sec" id="press">
+      <span class="k-num k-mono">14 &middot; Publications &amp; press</span>
+      <h2>What we have <em>put our name to.</em></h2>
+      <p>Standards, guidance and public statements issued by Custorian.</p>
+      <div class="k-docs">
+        <div class="k-docrow"><span class="id">1 Dec 2026</span><div><h3>Child Digital Safety and Wellbeing Standard (CDSW), Version 1.0: Standard, Control Set and Risk Catalogue</h3><p>Zenodo &middot; DOI 10.5281/zenodo.24697739 &middot; CC BY-ND 4.0</p></div><span class="meta">Standard</span><a class="act" href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Open &rarr;</a></div>
+        <div class="k-docrow"><span class="id">7 Jul 2026</span><div><h3>Europe Can Protect Children Online Without Surveillance or Age Bans</h3><p>Tech Policy Press</p></div><span class="meta">Article</span><a class="act" href="https://www.techpolicy.press/europe-can-protect-children-online-without-surveillance-or-age-bans/" target="_blank" rel="noopener">Read &rarr;</a></div>
+        <div class="k-docrow"><span class="id">Apr 2026</span><div><h3>The Custorian White Paper</h3><p>Zenodo</p></div><span class="meta">White paper</span><a class="act" href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">Open &rarr;</a></div>
+      </div>
+    </section>
 
-      <section id="governed">
-        <span class="sectnum">02</span>
-        <h2>How Custorian is governed</h2>
-
-        <h3>The board</h3>
-        <p><span style="color:var(--violet); font-weight:600;">Custorian</span> is governed by a Board of Directors. Board seats are filled by resolution of the sitting board and presented to the general assembly for ratification, not by direct membership election. Under the articles (&sect;&nbsp;5), the board has three to seven members serving two-year terms, at least two of whom must be independent: in the previous three years, no employment by, fees from, or ownership or management position in the association, any entity it controls, any certification body operating under the scheme, or any platform certified or seeking certification under it, and no close family or close personal relationship with anyone who has (&sect;&nbsp;5.5). Each independent director confirms their independence in writing on appointment and annually thereafter (&sect;&nbsp;5.6). The founder holds a seat by right (&sect;&nbsp;5.2), and since 8 December 2026 so does Waheedullah Pardess (&sect;&nbsp;5.2a); he can be removed only for cause and with the founder&rsquo;s written consent (&sect;&nbsp;10.4). She serves as Executive Director (managing director under the articles) on an interim basis, reconfirmed by the board annually, ending no later than 31 December 2029 unless the board extends it by a majority that includes every independent director; if the association does not have at least two independent directors at that point the question goes to the general assembly, which appoints or confirms a managing director, and she continues in the role until it has decided (&sect;&nbsp;5.3). She is interim Chair until an independent chair is elected, and in any case no later than the end of her term on 31 December 2028 (&sect;&nbsp;5.4). Until then an independent vice-chair leads every decision about the founder&rsquo;s role, pay or conflicts, and the founder does not vote on them. Protected provisions (&sect;&nbsp;10) prevent any majority from changing the association&rsquo;s purpose, selling or exclusively licensing the standard, refusing, ending or materially changing the standard&rsquo;s licence to the association&rsquo;s commercial company (&sect;&nbsp;7.6), or admitting as members platforms that could be assessed under the standard, without the founder&rsquo;s written consent. Amendments to the articles need two-thirds of the votes cast (&sect;&nbsp;4.6). The standard&rsquo;s technical content sits outside the general assembly&rsquo;s vote (&sect;&nbsp;5.8). Platforms and services that are or may become subject to assessment under the standard, and companies that control or are controlled by them, are not eligible for membership (&sect;&nbsp;3.1) and hold no board seats. Other for-profit organisations may join as Support Members. Since Articles v1.7 (19 October 2026) the association has two classes of membership: Support Members, the voting class, and Alliance Members of the Parents&rsquo; Alliance, a passive class for parents and others caring for a child, wherever they live, who have no vote at the general assembly and do not count toward its quorum (&sect;&nbsp;3.1, &sect;&nbsp;3.5). The board oversees the association&rsquo;s operating arms (below) and recuses from the day-to-day decisions of the advisory bodies and the Certification &amp; Impartiality Committee.</p>
-        <p>The general assembly meets by 30 June each year and is quorate with one third of eligible voting members, and in any case no fewer than five (&sect;&nbsp;4.9). Where that quorum is not met the board may reconvene the assembly on no less than seven days&rsquo; notice with the same agenda, and the reconvened meeting is validly constituted whatever the turnout, so the quorum delays a decision rather than blocking it. The assembly elects a lay auditor every year who may not sit on the board (&sect;&nbsp;7.4), and approves the annual accounts on the board&rsquo;s recommendation (&sect;&nbsp;5.13, &sect;&nbsp;4.4(c)). Voting requires three months&rsquo; continuous membership (&sect;&nbsp;4.8). General assemblies may be held online, with electronic voting and written proxies, and no one may hold more than two proxies (&sect;&nbsp;4.10).</p>
-
-        <h3 id="people">Who holds these roles</h3>
-        <p>A standard that asks platforms to prove their claims should not be run by people the public cannot name. Every role below is held under the articles cited beside it, and every recusal listed is a rule in those articles rather than a personal undertaking.</p>
-        <div class="people">
-          <div class="person has-ph">
-            <div class="ph"><img src="tanya-founder.jpg?v=2" alt="Tanya Becheva" loading="lazy"></div>
-            <span class="tag">Founder &middot; Interim Chair &middot; Executive Director</span>
-            <div class="n">Tanya Becheva</div>
-            <div class="r">Founded the association and holds a board seat by right (&sect;&nbsp;5.2). Interim Chair of the board until an independent chair is elected, and in any case no later than the end of her term on 31 December 2028 (&sect;&nbsp;5.4), and serves as Executive Director (interim managing director under the articles) subject to annual reconfirmation. The appointment ends no later than 31 December 2029 unless the board extends it; if there are not then two independent directors, the general assembly decides, and she continues until it has (&sect;&nbsp;5.3).</div>
-          </div>
-          <div class="person has-ph">
-            <div class="ph"><img src="headshots/waheedullah-pardess.jpg?v=2" alt="Waheedullah Pardess" loading="lazy"></div>
-            <span class="tag">Co-Founder &middot; Board member &middot; Director of Research, GRC and MEL</span>
-            <div class="n">Waheedullah Pardess</div>
-            <div class="r">Appointed to the board by Board resolution 2026-15A, with a vote; not an independent director. Under the articles as amended on 8 December 2026 he holds the seat by right (&sect;&nbsp;5.2a), and can be removed only for cause and with the founder&rsquo;s written consent (&sect;&nbsp;10.4). Leads research, governance, risk and compliance (GRC), and monitoring, evaluation and learning (MEL): the evidence base, the control set and risk catalogue, the review process and the scheme rules.</div>
-          </div>
-        </div>
-        <p class="note">The board is actively recruiting independent directors. The articles require at least two, each meeting the independence test in &sect;&nbsp;5.5 and confirming it in writing on appointment and annually thereafter (&sect;&nbsp;5.6). Seats are unpaid. The open seats, Chair, Vice Chair, Treasurer, Secretary, Legal Adviser and Child Digital Safety and Wellbeing, are described on our <a class="inline" href="careers.html#board">careers page</a>, each with a link to apply. To suggest someone, write to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p>
-
-        <h3 id="advisory">Advisory bodies</h3>
-        <p>A single, non-governing <strong>Advisory Board</strong> of ten to twelve named individual experts, spanning child rights, legal and regulatory, technology, academic and clinical practice, law enforcement, and youth perspectives, feeds independent, ad hoc, non-binding input into the standard, its ethical dimensions, and child-facing content; it holds no vote and cannot bind the board. Members are drawn from that one roster into focused sub-committees as needed: <strong>Standards &amp; Technical</strong> (technical evolution and peer review of the standard), <strong>Certification &amp; Impartiality</strong> (protects the certification firewall and arbitrates appeals, with its own independence safeguards, including the founder&rsquo;s recusal from membership), and <strong>Policy &amp; Rights</strong> (regulatory, academic and societal grounding).</p>
-
-        <div class="people">
-          <div class="person has-ph">
-            <div class="ph"><img src="headshots/beckett-leclair.jpg?v=2" alt="Beckett LeClair" loading="lazy"></div>
-            <span class="tag">Advisory Board &middot; Standards &amp; Technical</span>
-            <div class="n">Beckett LeClair</div>
-            <div class="r">Head of Technology at 5Rights Foundation. Advises on child-rights-by-design, alignment with BSI and IEEE technical standards work, and the ethical framing of the standard.</div>
-          </div>
-          <div class="person has-ph">
-            <div class="ph"><img src="headshots/alison-mcclymont.jpg?v=2" alt="Dr Alison McClymont" loading="lazy"></div>
-            <span class="tag">Advisory Board &middot; Standards &amp; Technical</span>
-            <div class="n">Dr Alison McClymont</div>
-            <div class="r">Clinical psychologist specialising in trauma and child exploitation. Advises on the standard&rsquo;s child-facing content and its behavioural-harm and grooming-dynamics frameworks.</div>
-          </div>
-          <div class="person has-ph">
-            <div class="ph"><img src="headshots/albert-knuth.jpg?v=2" alt="Albert Knuth" loading="lazy"></div>
-            <span class="tag">Advisory Board &middot; Policy &amp; Rights</span>
-            <div class="n">Albert Knuth</div>
-            <div class="r">Strategic partnerships and commercial strategy. Advises on routes to adoption of the standard, including the role of the insurance sector, and on partnerships with insurers, brokers, industry associations and institutional partners.</div>
-          </div>
-          <div class="person has-ph">
-            <div class="ph"><img src="headshots/smita-mitra.jpg?v=2" alt="Smita Mitra" loading="lazy"></div>
-            <span class="tag">Advisory Board &middot; Policy &amp; Rights</span>
-            <div class="n">Smita Mitra</div>
-            <div class="r">Former INTERPOL intelligence specialist on online crimes against children, with more than two decades of work across the United Nations system. Advises on law enforcement and criminal intelligence perspectives, including how online offending against children is detected, reported and investigated.</div>
-          </div>
-        </div>
-        <h3 id="advisory-open">Open Advisory Board seats</h3>
-        <p>We are recruiting for five kinds of seat. Seats are unpaid and non-voting, formalised individually by a memorandum of understanding, and held by individuals rather than organisations. While in post you cannot hold a paid or advisory role with an online service the standard covers.</p>
-        <div class="seats">
-          <div class="seat" id="seat-legal">
-            <b>Legal and regulatory</b>
-            <span>Knowledge of the Digital Services Act, the GDPR, the Audiovisual Media Services Directive, national online safety law or children&rsquo;s rights law. You would advise on the legal references in the standard and on how it lines up with regulation.</span>
-            <a class="btn seat-apply" href="index.html?seat=Legal#advisory-interest">Apply for this seat</a>
-          </div>
-          <div class="seat" id="seat-technology">
-            <b>Technology and security</b>
-            <span>Experience in security engineering, trust and safety, privacy-enhancing technology or age assurance. You would help peer review the standard&rsquo;s technical controls and the tools we build.</span>
-            <a class="btn seat-apply" href="index.html?seat=Technology%20and%20security#advisory-interest">Apply for this seat</a>
-          </div>
-          <div class="seat" id="seat-law-enforcement">
-            <b>Law enforcement</b>
-            <span>Current or former experience of child exploitation investigations, victim identification or reporting of illegal content. You would advise on how reports and evidence flow between hotlines, providers and police.</span>
-            <a class="btn seat-apply" href="index.html?seat=Law%20enforcement#advisory-interest">Apply for this seat</a>
-          </div>
-          <div class="seat" id="seat-youth">
-            <b>Youth perspectives</b>
-            <span>Experience of bringing children&rsquo;s and young people&rsquo;s views into decisions, for example through a youth council or youth participation work. You would help make sure the standard reflects what young people actually experience online.</span>
-            <a class="btn seat-apply" href="index.html?seat=Youth#advisory-interest">Apply for this seat</a>
-          </div>
-          <div class="seat" id="seat-ethics">
-            <b>Ethics</b>
-            <span>Background in applied, research or technology ethics, or children&rsquo;s rights, ideally with ethics committee experience. You would advise on consent and assent in our research, the balance between safety and children&rsquo;s privacy and autonomy, and the ethics of data use and AI in our work.</span>
-            <a class="btn seat-apply" href="index.html?seat=Ethics#advisory-interest">Apply for this seat</a>
-          </div>
-        </div>
-        <p class="note">Applying opens our expression of interest form with the seat selected. We are also approaching people directly and welcome suggestions, including self-nominations: write to <a href="mailto:info@custorian.org">info@custorian.org</a>. Other open roles are on our <a class="inline" href="careers.html">careers page</a>.</p>
-
-        <h3 id="volunteers">Volunteers</h3>
-        <p>Custorian is built mostly by people giving time rather than by staff. Volunteers work on the control set, legal citation checking, translation, research, design and outreach, with a named role brief and a scope agreed in advance rather than open-ended asks. Volunteers hold no governance role and no say over certification outcomes, and anyone working with material covered by the safeguarding or sensitive-information policies is briefed on those before they start.</p>
-        <p class="note">Open roles are listed on our <a class="inline" href="careers.html">careers page</a>. If you want to help in another way, write to <a href="mailto:info@custorian.org">info@custorian.org</a> saying what you would like to work on and roughly how much time you have. We reply within five working days.</p>
-
-        <h3>Five arms, one organisation</h3>
-        <p>The association runs as one organisation. It is organised into five arms so that influence cannot travel between them, not so that each raises its own money. A funder gives to Custorian; what the arms do is decide what that money is allowed to buy, which is never a say over the standard or over any certification outcome.</p>
-        <p>An <strong>Association</strong> arm handles membership, fundraising and donor stewardship. A <strong>Standards</strong> arm owns the standard and control framework and is kept independent of commercial revenue. A <strong>Certification</strong> arm manages the scheme and professional credentialing, and never audits a platform directly. A <strong>Research</strong> arm runs studies and corpus validation on grant funding, so that a study is never paid for by anyone with an interest in its result.</p>
-        <p>The fifth is different in kind. The <strong>Commercial</strong> arm is Downstream Labs ApS, a separate limited company. It is where outside capital goes: an investor takes equity there, not in the association, and the association itself cannot be invested in or sold. The association licenses research outputs to it at arm&rsquo;s length, for a running fee and a 5% non-voting shareholding that carries no governance rights. The licence conveys no raw personal data and never covers the standard, the certification scheme, the registry or the association&rsquo;s name and marks, which stay with the association permanently. The company may not call any product certified or endorsed by the association, and can be certified only through an independent certification body on the same terms as anyone else. The association may end the licence for uncured material breach, for breach of its child-safety and data terms, or on the company&rsquo;s insolvency. The founder is a director of the company and of its controlling shareholder. That interest is declared in the <a class="inline" href="#interests">register of interests</a>, and she is recused from every decision on the licence, its fee, the association&rsquo;s shareholding and any sale of the company.</p>
-
-        <h3>The association does not certify platforms</h3>
-        <p>Certification is issued only by independent certification bodies licensed under CDSW&nbsp;2 and operating to ISO/IEC&nbsp;17065. A licensed body may certify before it is accredited for the scheme; its certificates then say &ldquo;Unaccredited&rdquo; on their face and in the register. The association maintains the scheme and licenses certification bodies, and never audits or certifies a product or service itself. No certification mark has been registered, and none may be used until one is. A separate, in-house professional credentialing track (for auditors and child safety officers) runs under ISO/IEC&nbsp;17024 through the Certification arm. Credentialing people is not the same activity as certifying platforms, and neither is confused with the other. No certification body is licensed under the scheme yet; the list will appear here when the first is.</p>
-
-        <h3>The firewalls</h3>
-        <p>A standard is only independent if it cannot be captured. This is the full list of how Custorian stays unbought, not a summary. The Articles of Association that make each of these binding are available on request from <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a>. The Governance Charter that implements them day to day is Custorian&rsquo;s internal operating document, marked not for public distribution; this page is its public summary.</p>
-        <div class="acc-tools" data-for="firewallList"><button type="button" data-act="open">+ Expand all</button><button type="button" data-act="close">&minus; Collapse all</button></div>
-        <ul class="firewalls" id="firewallList">
-          <li><details><summary><strong>Certification independence.</strong></summary><p>Only independent, licensed certification bodies decide whether a product or service passes. Custorian is structurally unable to certify itself or anyone else.</p></details></li>
-          <li><details><summary><strong>No funding from anyone subject to assessment.</strong></summary><p>Custorian takes no funding, in any form, from a platform or company that is or may become subject to assessment under its own standard, or from anyone that controls or substantially funds one.</p></details></li>
-          <li><details><summary><strong>Founder recusal.</strong></summary><p>The founder previously worked for a major platform company; the interest is declared in the <a class="inline" href="#interests">register of interests</a>. She is recused from any decision touching that company and from any decision on the commercial arm, and the association makes no editorial statement about that company&rsquo;s platforms, positive or negative, until two years after the employment ended.</p></details></li>
-          <li><details><summary><strong>No shares to sell.</strong></summary><p>The association itself has no shares, and no structure exists that would let anyone buy influence over it. The commercial arm does have shares, on the terms above; none of them carry any right over the association or the standard.</p></details></li>
-          <li><details><summary><strong>Independent data protection.</strong></summary><p>The data protection lead reports to the board, outside the revenue-generating arms, and neither the Chair nor the Executive Director may hold that role, even on an interim basis (Articles &sect;&nbsp;5.11), a rule required by GDPR Article 38(6), not just house policy. The role is currently vacant and will be filled by board resolution; until then, data requests sent to <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a> are logged and answered within one month, and any determination requiring independent judgement is recorded in the register.</p></details></li>
-          <li><details><summary><strong>No pay-to-play on the Certification &amp; Impartiality Committee.</strong></summary><p>No one from the Certification arm or the commercial arm sits on it, and the founder may not sit on or chair it. Professional credentialing is preferred for certification bodies, never a mandatory gate.</p></details></li>
-          <li><details><summary><strong>Membership cannot buy influence.</strong></summary><p>No fee tier, at any price, confers a board seat, a vote on board composition, or certification eligibility for a member&rsquo;s own platform or product.</p></details></li>
-          <li><details><summary><strong>Paid work is arm&rsquo;s-length and capped.</strong></summary><p>Board and Advisory service is unpaid. Where the association separately engages a Board or Advisory member&rsquo;s professional services, that work is disclosed, priced at market rate, and capped as a share of annual expenditure, both in aggregate and per person.</p></details></li>
-          <li><details><summary><strong>Board independence is on a public timeline.</strong></summary><p>The articles require at least two independent directors, an independent vice-chair from the first appointment, and an independent chair once found, at the latest when the founder&rsquo;s term as interim Chair ends on 31 December 2028. Board appointments are ratified by the general assembly, which may refuse them.</p></details></li>
-          <li><details><summary><strong>Advisory, never audit.</strong></summary><p>The association and its commercial arm may advise a platform; neither ever audits one, and the records are kept apart.</p></details></li>
-          <li><details><summary><strong>Research impartiality.</strong></summary><p>No money passes between the Research arm and any platform under study.</p></details></li>
-          <li><details><summary><strong>Data firewall.</strong></summary><p>Research data is separated from any commercial product telemetry; no raw data crosses the licence to the commercial arm.</p></details></li>
-          <li><details><summary><strong>Mission lock.</strong></summary><p>The standard, name and trademarks stay with the association; the licence to the commercial arm can be ended for uncured breach or on the company&rsquo;s insolvency.</p></details></li>
-          <li class="fw-static"><strong>Every board decision is published with its rationale.</strong></li>
-        </ul>
-
-        <div class="callout">
-          <strong>Why this page exists.</strong> Custorian asks platforms to prove their claims about children rather than assert them. We hold ourselves to the same test. Governance you cannot inspect is a marketing claim; governance you can inspect is a commitment.
-        </div>
-      </section>
-
-      <section id="interests">
-        <span class="sectnum">04</span>
-        <h2>Register of interests</h2>
-        <p>Board members and Advisory Board members declare their interests on appointment, every year, and whenever they change. Choose a person to see what they have declared and how it is managed. Last updated 8 December 2026.</p>
-        <div class="coi-pick">
-          <label for="coiPerson">Person</label>
-          <select id="coiPerson">
-            <option value="" selected disabled>Choose a person</option>
-            <option value="becheva">Tanya Becheva</option>
-            <option value="pardess">Waheedullah Pardess</option>
-            <option value="knuth">Albert Knuth</option>
-            <option value="leclair">Beckett LeClair</option>
-            <option value="mcclymont">Dr Alison McClymont</option>
-            <option value="mitra">Smita Mitra</option>
-          </select>
-        </div>
-        <div class="coi-panels">
-          <div class="coi" data-person="becheva">
-            <div class="coi-role">Founder &middot; Interim Chair &middot; Executive Director</div>
-            <div class="coi-name">Tanya Becheva</div>
-            <div class="coi-h">Declared</div>
-            <ul><li>Previously worked for Meta Platforms, Inc.; no longer does.</li><li>Director of Downstream Labs ApS, the association&rsquo;s commercial arm, and of Omnisapien Holding ApS, its controlling shareholder.</li></ul>
-            <div class="coi-h">Why it is not a conflict</div>
-            <ul><li>The employment has ended. She is recused from any decision touching that company, the association makes no editorial statement about its platforms until two years after the employment ended, and the association takes no funding from any platform that is or may become subject to assessment under the standard (&sect;&nbsp;7.7).</li><li>Decisions on the research licence, its fee, the association&rsquo;s shareholding and any sale of the company are taken without her (&sect;&nbsp;5.10). Until unconflicted directors are seated, they go to the general assembly instead. The licence never covers the standard, the certification scheme, the registry or the association&rsquo;s name and marks, and the company can be certified only through an independent certification body on the same terms as anyone else.</li></ul>
-          </div>
-          <div class="coi" data-person="pardess">
-            <div class="coi-role">Co-Founder &middot; Board member</div>
-            <div class="coi-name">Waheedullah Pardess</div>
-            <div class="coi-h">Declared</div>
-            <ul><li>Previously worked for Meta Platforms, Inc.; no longer does.</li><li>Expected to hold shares in Downstream Labs ApS under a shareholders&rsquo; agreement with Omnisapien Holding ApS and the company, not yet signed.</li></ul>
-            <div class="coi-h">Why it is not a conflict</div>
-            <ul><li>The employment has ended. He does not count as an independent director, so the board&rsquo;s independent majority rules never rely on him, and the association takes no funding from any platform that is or may become subject to assessment under the standard (&sect;&nbsp;7.7).</li><li>He takes no part in decisions on his own equity, the licence and fee between the association and the company, or the company&rsquo;s valuation or sale (&sect;&nbsp;5.10). The association decides nothing about his shareholding; it is set only by his agreement with the company.</li></ul>
-          </div>
-          <div class="coi" data-person="knuth">
-            <div class="coi-role">Advisory Board &middot; Policy &amp; Rights</div>
-            <div class="coi-name">Albert Knuth</div>
-            <div class="coi-h">Declared</div>
-            <ul><li>No interests declared.</li></ul>
-            <div class="coi-h">Why it is not a conflict</div>
-            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
-          </div>
-          <div class="coi" data-person="leclair">
-            <div class="coi-role">Advisory Board &middot; Standards &amp; Technical</div>
-            <div class="coi-name">Beckett LeClair</div>
-            <div class="coi-h">Declared</div>
-            <ul><li>No interests declared.</li></ul>
-            <div class="coi-h">Why it is not a conflict</div>
-            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
-          </div>
-          <div class="coi" data-person="mcclymont">
-            <div class="coi-role">Advisory Board &middot; Standards &amp; Technical</div>
-            <div class="coi-name">Dr Alison McClymont</div>
-            <div class="coi-h">Declared</div>
-            <ul><li>No interests declared.</li></ul>
-            <div class="coi-h">Why it is not a conflict</div>
-            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
-          </div>
-          <div class="coi" data-person="mitra">
-            <div class="coi-role">Advisory Board &middot; Policy &amp; Rights</div>
-            <div class="coi-name">Smita Mitra</div>
-            <div class="coi-h">Declared</div>
-            <ul><li>No conflict of interest declared.</li></ul>
-            <div class="coi-h">Why it is not a conflict</div>
-            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="donations">
-        <span class="sectnum">05</span>
-        <h2>Donations</h2>
-        <p>Custorian is permitted by Indsamlingsn&aelig;vnet (the Danish Fundraising Board) under &sect;3 of Indsamlingsloven to collect public donations from 12 August 2026 to 11 August 2027, for project-specific expenses that advance children&rsquo;s safety online, and operating costs. This channel is for individual donations only. Separately, and regardless of channel, Custorian never accepts donations, grants or sponsorship from a platform or company that is or may become subject to assessment under the standard, or from anyone that controls or substantially funds one, in line with the Funding Policy below. Giving stays separate from influence, the same firewall that shapes membership.</p>
-        <p><a class="btn" href="https://buy.stripe.com/14AdR3a1hgNY4qb3hseQM01" target="_blank" rel="noopener">Donate &rarr;</a></p>
-        <p class="note" style="margin-top:20px;">Card payment via Stripe, shown above. If you&rsquo;re in Denmark you can also give via MobilePay (2133), or by bank transfer from abroad (IBAN DK97&nbsp;0828&nbsp;0001&nbsp;1766&nbsp;17, BIC/SWIFT SWESDK22). Full terms, what your donation funds, and how the collection is accounted for: <a href="donation-agreement.html">read the donation agreement</a>.</p>
-
-        <div class="callout">
-          <strong>Cancelling a recurring donation.</strong> If you set up a recurring donation, you can cancel at any time before the next payment, with no fee, through the <strong>Stripe Customer Portal</strong>: use the &ldquo;Manage subscription&rdquo; link in your payment receipt and renewal emails to cancel yourself, or write to <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a>; we confirm within two business days. Cancelling stops future payments only. All donations, one-time or an instalment already taken under a recurring donation, are voluntary gifts, final and non-refundable once received. Donations are not currently tax-deductible in Denmark.
-        </div>
-      </section>
-
-      <section id="policies">
-        <span class="sectnum">06</span>
-        <h2>Policies</h2>
-        <p>Custorian operates under a set of approved internal policies covering safeguarding, sensitive data handling, conflicts of interest, anti-fraud, data protection, and funding eligibility.</p>
-        <div class="acc-tools" data-for="policyList"><button type="button" data-act="open">+ Expand all</button><button type="button" data-act="close">&minus; Collapse all</button></div>
-        <ul class="firewalls" id="policyList">
-          <li><details><summary><strong>Child Safeguarding Policy</strong></summary><p>How everyone working with or for Custorian keeps children safe, recognises and reports concerns, and what happens when a concern is raised.</p><span class="pol-status">Approved &middot; v1.1</span></details></li>
-          <li><details><summary><strong>Sensitive Information &amp; CSAM-Adjacent Data Handling Policy</strong></summary><p>Strict rules for sensitive material: Custorian never seeks, stores or shares child sexual abuse material or real abuse conversations, and anything received by accident is reported to the proper authority.</p><span class="pol-status">Approved &middot; v1.1</span></details></li>
-          <li><details><summary><strong>Conflict of Interest Policy</strong></summary><p>How board, advisory and staff interests are declared, published in the register of interests and managed through recusal.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Anti-Fraud and Anti-Corruption Policy</strong></summary><p>Zero tolerance for fraud, bribery and corruption, with controls on payments, gifts and hospitality.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Data Protection and GDPR Compliance Policy</strong></summary><p>How Custorian handles personal data lawfully under the GDPR, and how anyone can exercise their data rights.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Communications Policy</strong></summary><p>Who may speak for Custorian and how statements are approved, the rules that protect Custorian&rsquo;s independence, and the requirement that every public claim is sourced and every number reproducible.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Funding Policy</strong></summary><p>Which money Custorian may accept, and the bar on funding from any platform that is or may become subject to assessment under the standard.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>AI Usage Policy</strong></summary><p>Rules for using approved AI tools and building Custorian&rsquo;s own AI systems: people check every output and make the decisions, and restricted data such as children&rsquo;s data never goes into AI tools.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Data Handling Policy</strong></summary><p>How all information Custorian holds is classified, stored, accessed, shared and deleted.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Custorian Data Sovereignty and Ethical AI Principles Policy</strong></summary><p>Ethical rules for Custorian&rsquo;s AI systems: bias testing before deployment, ethics review of any bias found, documented storage and transfers for each dataset, and explainable automated decisions affecting children.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Whistleblowing and Protected Disclosure Policy</strong></summary><p>How Custorian members, volunteers, contractors and board or Advisory Board members can report misconduct, including anonymously, and the protection from retaliation given to anyone reporting in good faith.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Document Retention and Records Policy</strong></summary><p>How long each kind of record is kept, and how it is archived or destroyed.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Standard Publication &amp; Versioning Policy</strong></summary><p>How the standard is versioned, changed and published, with public consultation on every major version, so every version stays traceable.</p><span class="pol-status">Approved &middot; v1.0</span></details></li>
-          <li><details><summary><strong>Annex A: Gender Equality Plan</strong></summary><p>Custorian&rsquo;s commitments and measures on gender equality across its governance, staff and research.</p><span class="pol-status">Approved &middot; v1.1</span></details></li>
-        </ul>
-        <p class="note" style="margin-top:24px;">Full policy text is available on request: write to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p>
-      </section>
-
-      <section id="decisions">
-        <span class="sectnum">07</span>
-        <h2>Decisions &amp; minutes</h2>
-        <p>The board publishes a summary of every material decision, with the reasoning behind it. We publish approved decisions and their rationale rather than verbatim minutes. This keeps individuals, third parties and unfinished deliberations out of the public record while keeping the association&rsquo;s choices fully accountable.</p>
-        <ul class="entries">
-          <li>
-            <div class="d">21 July 2026</div>
-            <div class="t">Certification &amp; Commercial Roadmap</div>
-            <div class="x">Set the staged path to third-party certification, endorsed a professional credentialing programme for auditors and practitioners, and confirmed commercial activity stays firewalled from standard-setting.</div>
-          </li>
-          <li>
-            <div class="d">21 August 2026, revised 8 and 9 September</div>
-            <div class="t">Membership fee tiers</div>
-            <div class="x">Set Support Membership fees across the individual, organisation, trust &amp; safety expert and for-profit tiers.</div>
-          </li>
-          <li>
-            <div class="d">7 September 2026</div>
-            <div class="t">Statutes v1.4 adopted</div>
-            <div class="x">Adopted board expansion, independent directors, conflict-of-interest and signing-authority safeguards, and the domicile move to Copenhagen.</div>
-          </li>
-          <li>
-            <div class="d">15 September 2026</div>
-            <div class="t">Statutes v1.6 and Governance Charter v2.3 adopted</div>
-            <div class="x">An extraordinary general assembly adopted Articles of Association v1.6, replacing v1.4: a single membership class (Support Membership) with five eligible categories and the express exclusion of platforms subject to assessment and their affiliates; board appointment by the sitting board subject to general assembly ratification; board size of three to seven; a definition of director independence with a minimum of two independent directors; the founder as chair until an independent chair is elected, targeted by 31 December 2028; an interim managing-director appointment ending no later than 31 December 2029; a general assembly quorum; and a founder right to require the board to convene the dissolution process in defined mission-integrity circumstances. Version 1.5 was proposed on 8 and 9 September and was superseded by v1.6 without separate adoption. The board then adopted Governance Charter v2.3 with its appendices, including the Governance Implementation Schedule, and Policies 1 to 14.</div>
-          </li>
-          <li>
-            <div class="d">19 October 2026</div>
-            <div class="t">Statutes v1.7 and Governance Charter v2.4 adopted</div>
-            <div class="x">A reconvened extraordinary general assembly, the assembly of 11 October 2026 not having been quorate, adopted Articles of Association v1.7 with the founder&rsquo;s consent: two classes of membership, with Support Membership as the voting class and a new passive class of Alliance Members for parents and others caring for a child, wherever they live, in the Parents&rsquo; Alliance; notice, votes and the right to call an extraordinary assembly held by Support Members entitled to vote; and online meetings, electronic voting and written proxies, with no more than two proxies per person. The board then adopted Governance Charter v2.4, adding the Alliance Member definition and the rules on how Alliance Members talk to each other, and resolved that Alliance Members are admitted on payment of the alliance fee. The minutes record that the association is in its founding period, with one seated director: decisions made in this period take effect when signed, and once the board is fully constituted, further decisions, and any change to what was decided in this period, are made by vote under the articles and the charter.</div>
-          </li>
-          <li>
-            <div class="d">8 December 2026</div>
-            <div class="t">Statutes v1.8 adopted</div>
-            <div class="x">A reconvened extraordinary general assembly, the assembly of 30 November 2026 not having been quorate, adopted Articles of Association v1.8 with the founder&rsquo;s written consent. The licence of the standard to the association&rsquo;s commercial company (&sect;&nbsp;7.6) joins the founder&rsquo;s protected provisions, so it cannot be refused, ended or materially changed without her consent (&sect;&nbsp;10.1(b)). A founding period (&sect;&nbsp;11.3), ending when the board has three members including two independent directors and no later than 31 December 2027, lets the board correct obvious errors in the articles, for ratification by the next general assembly, and adopt or amend policies, the Governance Charter and the scheme rules by simple majority; every such decision is published and reviewed by the full board once it is seated. Waheedullah Pardess holds his board seat by right (&sect;&nbsp;5.2a), removable only for cause and with the founder&rsquo;s consent (&sect;&nbsp;10.4). If there are not two independent directors by 31 December 2029, the managing director question goes to the general assembly rather than the role ending automatically (&sect;&nbsp;5.3). The assembly also confirmed Board resolution 2026-17 on the association&rsquo;s shareholding in, and research licence to, Downstream Labs ApS. The founder declared her interests in items concerning the licence, her own role and Downstream Labs ApS; those decisions will be reviewed by the first independent director once seated.</div>
-          </li>
-        </ul>
-      </section>
-
-      <section id="finances">
-        <span class="sectnum">08</span>
-        <h2>Finances</h2>
-        <p>As a Danish non-profit, Custorian keeps and publishes annual accounts. Funding is capped so that no single source exceeds about 30% of income, with any exception recorded by the board and published. Accounts will be posted here for each financial year.</p>
-        <ul class="entries">
-          <li>
-            <div class="t">Annual accounts (&Aring;rsregnskab), 2026</div>
-            <div class="x">First financial year. Published after approval at the general assembly.</div>
-          </li>
-          <li>
-            <div class="t">Annual activity report, 2026</div>
-            <div class="x">Required by the CERV programme; published alongside the annual accounts.</div>
-          </li>
-        </ul>
-        <p class="note" style="margin-top:24px;">Funders are published here under the Conflict of Interest Policy. Currently: founder contributions and individual donations; no institutional funders.</p>
-      </section>
-
-      <section id="press">
-        <span class="sectnum">09</span>
-        <h2>Publications &amp; press</h2>
-        <p>Standards, guidance and public statements issued by Custorian.</p>
-        <ul class="entries">
-          <li>
-            <div class="d">1 December 2026 &middot; Zenodo</div>
-            <div class="t"><a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Child Digital Safety and Wellbeing Standard (CDSW), Version 1.0: Standard, Control Set and Risk Catalogue</a> <span class="note">DOI 10.5281/zenodo.24697739 &middot; CC BY-ND 4.0</span></div>
-          </li>
-          <li>
-            <div class="d">7 July 2026 &middot; Tech Policy Press</div>
-            <div class="t"><a href="https://www.techpolicy.press/europe-can-protect-children-online-without-surveillance-or-age-bans/" target="_blank" rel="noopener">Europe Can Protect Children Online Without Surveillance or Age Bans</a></div>
-          </li>
-          <li>
-            <div class="d">April 2026</div>
-            <div class="t"><a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">The Custorian White Paper</a></div>
-          </li>
-        </ul>
-      </section>
-
-      <footer>
-    <div class="memberships" style="margin-top:0; display:flex; align-items:center; flex-wrap:wrap; gap:20px; font-size:12.5px; color:var(--muted, #6b6b6b);"><div style="flex-basis:100%; margin-bottom:-8px; font-size:11px; letter-spacing:.08em; text-transform:uppercase;">Proud member of</div><a href="https://www.w3.org/" target="_blank" rel="noopener"><img src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="64" style="display:block; height:64px; width:auto;"></a><a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" width="176" height="44" style="display:block; height:44px; width:auto;"></a><a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" width="151" height="44" style="display:block; height:44px; width:auto;"></a><div style="flex-basis:100%; margin-top:-8px; font-size:12.5px;">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</div></div>
-    <div class="footer-rule" style="border-top:1px solid var(--line, #ddd); margin:28px 0 24px;"></div>
-        Foreningen Custorian &middot; CVR 46399455 &middot; Copenhagen, Denmark
-        <nav>
-          <a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">CDSW v1.0 (DOI)</a>
-      <a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a>
-          <a href="how-it-works.html#pilot">Join the Pilot</a>
-          <a href="index.html#about">About</a>
-          <a href="index.html#get-involved">Get Involved</a>
-          <a href="governance.html">Governance</a>
-          <a href="careers.html">Careers</a>
-          <a href="bornalog.html">Bornalog Fest</a>
-          <a href="privacy-policy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="mailto:info@custorian.org">Contact</a>
-        </nav>
-      </footer>
-
-    </main>
   </div>
 </div>
 
+<section class="k-band paper" aria-label="Next" style="padding-bottom:0;padding-top:8vh">
+  <div class="k-gohead"><h2>Next.</h2></div>
+  <div class="k-gos sm">
+    <a class="k-go" href="membership.html"><span class="n k-mono">01</span><span class="gt">Membership</span><span class="d"><b>&rarr;</b>Two classes, and what membership can never buy.</span></a>
+    <a class="k-go" href="careers.html#board"><span class="n k-mono">02</span><span class="gt">Join the board</span><span class="d"><b>&rarr;</b>Six open seats, unpaid, independent.</span></a>
+    <a class="k-go" href="cdsw/index.html"><span class="n k-mono">03</span><span class="gt">Read CDSW</span><span class="d"><b>&rarr;</b>The standard this governance protects.</span></a>
+  </div>
+</section>
+
+</main>
+
+<!--k:footer-->
+<footer class="k-ft">
+  <div class="k-ft-word k-fit heavy" aria-hidden="true">Custorian</div>
+  <div class="k-ft-grid">
+    <div><span class="k-mono">Foreningen Custorian</span><p>A pan-European non-profit based in Denmark, working across standards, research and technology for children&rsquo;s digital safety. Frivillig forening, CVR 46399455.</p></div>
+    <div class="k-ft-links"><span class="k-mono">The standard</span><a href="cdsw/index.html">CDSW v1.0</a><a href="how-it-works.html">How it works</a><a href="how-it-works.html#pilot">Join the pilot</a><a href="registry.html">Register</a><a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Cite (DOI)</a><a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a></div>
+    <div class="k-ft-links"><span class="k-mono">Custorian</span><a href="index.html#get-involved">Get involved</a><a href="membership.html">Membership</a><a href="governance.html">Governance</a><a href="careers.html">Careers</a><a href="bornalog.html">Bornalog Fest</a><a href="mailto:info@custorian.org">Contact</a></div>
+    <div class="k-ft-links"><span class="k-mono">Legal</span><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="cdsw/access-terms.html">Access terms</a><a href="cdsw/complaints.html">Complaints</a></div>
+  </div>
+  <div class="k-members">
+    <span class="lbl k-mono">Proud member of</span>
+    <a href="https://www.w3.org/" target="_blank" rel="noopener"><img class="w3c" src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="56"></a>
+    <a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" height="40"></a>
+    <a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" height="40"></a>
+    <p class="std">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</p>
+  </div>
+  <div class="k-legal k-mono"><span>&copy; 2026 Foreningen Custorian &middot; CVR 46399455</span><span>CDSW is published under CC BY-ND 4.0</span></div>
+</footer>
+<!--/k:footer-->
 <script>
-
-  /* Back button: browser history, falling back to home when there is none. */
-  (function () {
-    var b = document.getElementById('backBtn');
-    if (!b) return;
-    if (window.history.length <= 1) b.setAttribute('disabled', '');
-    b.addEventListener('click', function () {
-      if (window.history.length > 1) window.history.back();
-      else window.location.href = 'index.html';
-    });
-  })();
-
-  /* Register of interests: show the chosen person only. */
-  (function () {
-    var sel = document.getElementById('coiPerson');
-    if (!sel) return;
-    document.documentElement.classList.add('js');
-    var panels = document.querySelectorAll('.coi');
-    function show() {
-      for (var i = 0; i < panels.length; i++) {
-        panels[i].classList.toggle('on', panels[i].getAttribute('data-person') === sel.value);
-      }
-    }
-    sel.addEventListener('change', show);
-    show();
-  })();
-  /* Expand all / collapse all for accordion lists. */
-  (function () {
-    var tools = document.querySelectorAll('.acc-tools');
-    for (var t = 0; t < tools.length; t++) {
-      tools[t].addEventListener('click', function (e) {
-        var b = e.target.closest('button');
-        if (!b) return;
-        var list = document.getElementById(this.getAttribute('data-for'));
-        var open = b.getAttribute('data-act') === 'open';
-        var d = list.querySelectorAll('details');
-        for (var i = 0; i < d.length; i++) d[i].open = open;
-      });
-    }
-  })();
+(function(){
+  var btns=document.querySelectorAll('.p-gov-coi button'),panels=document.querySelectorAll('.p-gov-panel'),empty=document.querySelector('.p-gov-coi-empty');
+  function show(p){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.person===p?'true':'false')});panels.forEach(function(x){x.classList.toggle('on',x.dataset.person===p)});if(empty)empty.style.display=p?'none':''}
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.person)})});
+  show('');
+})();
 </script>
-<script src="track.js?v=568d5b29"></script>
-<script src="sidetabs.js?v=c24a0729"></script>
-<script src="sectionnav.js?v=d5b93581"></script>
 </body>
 </html>

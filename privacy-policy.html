@@ -1,220 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custorian: Privacy Policy</title>
-<link rel="stylesheet" href="sidetabs.css?v=2fdf89dd">
+<!--k:head title="Privacy policy · Custorian" desc="What Custorian collects, why, who it is shared with, and how it is protected."-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy · Custorian</title>
 <meta name="description" content="How Foreningen Custorian collects, uses, discloses and protects personal data across its website, membership, donations and payments.">
+<link rel="icon" href="/custorian-logomark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/custorian-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/k.css">
+<script src="assets/k.js" defer></script>
+<script src="assets/stage.js" defer></script>
+<!--/k:head-->
+<style>
+.p-legal .k-prose h2{font-size:clamp(28px,2.7vw,42px);max-width:22ch}
+.p-legal .k-prose ul{margin-top:16px}
+.p-legal .k-prose ul li{position:relative;padding-left:22px;margin-top:12px}
+.p-legal .k-prose ul li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;background:var(--violet)}
+.p-legal .k-table-wrap{margin:22px 0 8px}
+.p-legal .k-table td{vertical-align:top;font-size:14.5px;line-height:1.55}
+.p-legal .k-table td:first-child{font-weight:600;color:var(--ink)}
+.p-legal .k-note{margin-top:28px}
+.p-legal .p-legal-small{font-size:13.5px!important;color:var(--muted)!important}
+.p-legal .p-legal-pay{margin:6px 0 20px}
+.p-legal-hero{min-height:0!important;padding-bottom:7vh}
+.p-legal-hero .k-phero-foot{margin-top:9vh}
+.p-legal-meta{display:grid;gap:8px;justify-self:end;text-align:right;color:rgba(246,244,239,.6)}
+.p-legal-meta b{color:#fff;font-weight:500}
+@media (max-width:900px){.p-legal-meta{justify-self:start;text-align:left}}
+</style>
+
 <meta property="og:title" content="Custorian: Privacy Policy">
 <meta property="og:description" content="What data Custorian collects, why, who it is shared with, and how it is protected.">
 <meta property="og:image" content="https://custorian.org/og-image.png">
 <meta property="og:url" content="https://custorian.org/privacy-policy.html">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="/custorian-logo.png">
-<style>
-  :root {
-    --purple: #8B5CF6;
-    --ink: #1a1a1a;
-    --muted: #6b6b6b;
-    --line: #e4e0da;
-    --paper: #ffffff;
-    --wash: #faf8f5;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
-    font-size: 15px;
-  }
-  .doc { max-width: 920px; margin: 0 auto; padding: 56px 48px 80px; }
-
-  .actionbar {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--purple); color: #fff;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px;
-    padding: 12px 24px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  }
-  .actionbar a.home {
-    color: #fff; text-decoration: none; opacity: 0.75; font-size: 12px;
-    letter-spacing: 0.2em; text-transform: uppercase;
-  }
-  .actionbar a.home:hover { opacity: 1; }
-
-  .cover { border-bottom: 2px solid var(--ink); padding-bottom: 40px; margin-bottom: 44px; }
-  .wordmark {
-    font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; font-weight: 800;
-    display: flex; align-items: center; gap: 12px; margin-bottom: 48px;
-  }
-  .wordmark .glyph {
-    display: inline-grid; grid-template-columns: repeat(2, 7px); grid-gap: 2px;
-  }
-  .wordmark .glyph i { width: 7px; height: 7px; background: var(--purple); display: block; }
-  .cover h1 {
-    font-size: clamp(34px, 6vw, 56px); font-weight: 900; letter-spacing: -0.03em;
-    line-height: 0.98; text-transform: uppercase; margin-bottom: 20px;
-  }
-  .cover .lede { font-size: 18px; line-height: 1.5; max-width: 62ch; color: var(--ink); }
-  .cover .meta {
-    margin-top: 28px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
-  }
-  .cover .meta span { margin-right: 18px; }
-
-  h2 {
-    font-size: 13px; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 800;
-    color: var(--purple); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
-  }
-  p { margin-bottom: 14px; max-width: 72ch; }
-  ul.plain { margin: 0 0 14px 20px; max-width: 72ch; }
-  ul.plain li { margin-bottom: 8px; }
-  a.inline { color: var(--purple); text-decoration: none; font-weight: 600; }
-  a.inline:hover { text-decoration: underline; }
-
-  .callout {
-    background: var(--wash); border-left: 3px solid var(--purple); padding: 18px 22px; margin: 18px 0; font-size: 14px;
-    max-width: 72ch;
-  }
-  .callout strong { font-weight: 800; }
-
-  table.parties { width: 100%; max-width: 76ch; border-collapse: collapse; margin: 12px 0 20px; font-size: 13.5px; }
-  table.parties th, table.parties td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.parties th { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
-
-  footer {
-    margin-top: 56px; padding-top: 22px; border-top: 2px solid var(--ink);
-    font-size: 11px; letter-spacing: 0.06em; color: var(--muted);
-  }
-  footer a { color: var(--purple); text-decoration: none; }
-
-  @media (max-width: 640px) {
-    .doc { padding: 40px 22px 64px; }
-    table.parties { display: block; overflow-x: auto; }
-  }
-</style>
 </head>
 <body>
+<!--k:header-->
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-hd">
+  <a class="k-brand" href="index.html" aria-label="Custorian home"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="15" y="15" width="10" height="10"/><rect x="47" y="15" width="10" height="10"/><rect x="79" y="15" width="10" height="10"/><rect x="111" y="15" width="10" height="10"/><rect x="143" y="15" width="10" height="10"/><rect x="175" y="15" width="10" height="10"/><rect x="15" y="47" width="10" height="10"/><rect x="175" y="47" width="10" height="10"/><rect x="15" y="79" width="10" height="10"/><rect x="175" y="79" width="10" height="10"/><rect x="15" y="111" width="10" height="10"/><rect x="175" y="111" width="10" height="10"/><rect x="15" y="143" width="10" height="10"/><rect x="175" y="143" width="10" height="10"/><rect x="15" y="175" width="10" height="10"/><rect x="47" y="175" width="10" height="10"/><rect x="79" y="175" width="10" height="10"/><rect x="111" y="175" width="10" height="10"/><rect x="143" y="175" width="10" height="10"/><rect x="175" y="175" width="10" height="10"/><rect class="in" x="71" y="71" width="26" height="26"/><rect class="in" x="103" y="71" width="26" height="26"/><rect class="in" x="71" y="103" width="26" height="26"/><rect class="in" x="103" y="103" width="26" height="26"/></svg> CUSTORIAN</a>
+  <nav class="k-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="cdsw/index.html">CDSW</a>
+    <a href="registry.html">Register</a>
+    <a href="membership.html">Membership</a>
+    <a href="governance.html">Governance</a>
+    <a href="careers.html">Careers</a>
+    <a class="k-nav-cta" href="cdsw/index.html">Read CDSW</a>
+  </nav>
+</header>
+<!--/k:header-->
 
-<nav class="sidetabs" aria-label="Sections">
-  <a class="sidetab solid" href="index.html#take-action">Take action</a>
-  <a class="sidetab" href="index.html#about">About</a>
-  <a class="sidetab" href="how-it-works.html">How it works</a>
-  <a class="sidetab" href="registry.html">Register</a>
-  <a class="sidetab" href="membership.html">Membership</a>
-  <a class="sidetab" href="governance.html">Governance</a>
-  <a class="sidetab" href="governance.html#advisory">Advisory</a>
-</nav>
+<main id="main">
 
-
-<div class="actionbar">
-  <span>Custorian &middot; Privacy Policy</span>
-  <a class="home" href="/index.html">&larr; custorian.org</a>
-</div>
-
-<div class="doc">
-
-  <div class="cover">
-    <div class="wordmark">
-      <span class="glyph"><i></i><i></i><i></i><i></i></span>
-      Custorian
-    </div>
-    <h1>Privacy, plainly.</h1>
-    <p class="lede">What we collect, why we collect it, who we share it with, and how we protect it. This applies to custorian.org and to Custorian's membership, donation and payment processes.</p>
-    <div class="meta">
-      <span>Foreningen Custorian</span>
-      <span>CVR 46399455</span>
-      <span>Copenhagen, Denmark</span>
-      <span>Version 1.0 &middot; effective 7 September 2026</span>
+<section class="k-phero p-legal-hero" data-dk aria-label="Page introduction">
+  <div>
+    <div class="k-kicker k-mono">Legal &middot; Privacy policy</div>
+    <h1>Privacy, <em>plainly.</em></h1>
+  </div>
+  <div class="k-phero-foot">
+    <p class="k-lede">What we collect, why we collect it, who we share it with, and how we protect it. This applies to custorian.org and to Custorian's membership, donation and payment processes.</p>
+    <div class="p-legal-meta">
+      <span class="k-mono"><b>Foreningen Custorian</b></span>
+      <span class="k-mono">CVR 46399455</span>
+      <span class="k-mono">Copenhagen, Denmark</span>
+      <span class="k-mono">Version 1.0 &middot; effective 7 September 2026</span>
     </div>
   </div>
+</section>
 
-  <h2>Who we are</h2>
-  <p>Foreningen Custorian (CVR 46399455, Copenhagen, Denmark) is the data controller for personal data processed through custorian.org, its membership and donation forms, and its payment flows. Questions or requests go to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p>
+<div class="k-doc p-legal">
+  <aside class="k-toc" aria-label="On this page">
+    <span class="k-mono">On this page</span>
+    <ol>
+      <li><a href="#who-we-are">Who we are</a></li>
+      <li><a href="#what-we-collect-and-why">What we collect, and why</a></li>
+      <li><a href="#cdsw">CDSW downloads, invitations and notifications</a></li>
+      <li><a href="#cdsw2">CDSW 2 requests, comments and complaints</a></li>
+      <li><a href="#legal-basis">Legal basis</a></li>
+      <li><a href="#who-we-share-it-with-and-how">Who we share it with, and how</a></li>
+      <li><a href="#retention">Retention</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#your-rights">Your rights</a></li>
+      <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+    </ol>
+  </aside>
 
-  <h2>What we collect, and why</h2>
-  <ul class="plain">
+  <div class="k-prose">
+    <section class="k-sec" id="who-we-are">
+      <span class="k-num k-mono">01 &middot; Who we are</span>
+      <h2>Who we are</h2>
+<p>Foreningen Custorian (CVR 46399455, Copenhagen, Denmark) is the data controller for personal data processed through custorian.org, its membership and donation forms, and its payment flows. Questions or requests go to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p>
+    </section>
+    <section class="k-sec" id="what-we-collect-and-why">
+      <span class="k-num k-mono">02 &middot; What we collect, and why</span>
+      <h2>What we collect, and why</h2>
+<ul>
     <li><strong>Membership and donation data:</strong> name, email, and (for organisation membership) organisation name, collected when you join, donate, or make an enquiry. Used to administer your membership or gift and to contact you about it.</li>
     <li><strong>Payment data:</strong> when you pay via Stripe (card) or MobilePay, your payment details are entered directly into that provider's own secure checkout, not into Custorian's systems. We receive confirmation of the payment, the amount, and the billing name/email, not your card or account number.</li>
     <li><strong>Enquiry and outreach data:</strong> name, email, organisation and any message you send us via a form (pilot applications, advisory interest, general enquiries) or by email, held to respond to you and, where relevant, pursue the association's non-profit purpose.</li>
     <li><strong>Website analytics:</strong> cookieless, first-party analytics (page views, referrers) via Custorian's own script. No third-party trackers and no advertising cookies are used, so no cookie consent banner is shown.</li>
   </ul>
   <p>We do not knowingly collect personal data from children through this website. It is scoped to adults, organisations and professional contacts; it is not directed at children, and none of Custorian's own web forms are intended for use by a child.</p>
-
-  <h2 id="cdsw">CDSW downloads, invitations and notifications</h2>
-  <p>This section is the information we give you under GDPR Article 13 when you download the CDSW documents at <a href="/cdsw/">custorian.org/cdsw</a> or sign up for CDSW notifications.</p>
-  <table class="parties">
-    <tr><th>What</th><th>Why, and on what legal basis</th><th>How long</th></tr>
+    </section>
+    <section class="k-sec" id="cdsw">
+      <span class="k-num k-mono">03 &middot; CDSW downloads, invitations and notifications</span>
+      <h2>CDSW downloads, invitations and notifications</h2>
+<p>This section is the information we give you under GDPR Article 13 when you download the CDSW documents at <a href="cdsw/index.html">custorian.org/cdsw</a> or sign up for CDSW notifications.</p>
+  <div class="k-table-wrap"><table class="k-table"><thead><tr><th>What</th><th>Why, and on what legal basis</th><th>How long</th></tr></thead><tbody>
     <tr><td>Name, email address, country, organisation (optional), the release and files you received, the date, that you accepted the licence and download terms, and when you verified your email address</td><td>To check that the email address is yours (we email a one-time code), release the files to you, keep a record of who holds which edition, tell you about corrections and new editions of those files, and enforce the download terms. <strong>Legitimate interest</strong> (Art.&nbsp;6(1)(f)): as the body that maintains a certification standard, we need to know which edition is in circulation and to correct it reliably. We ask only for what this needs: country rather than a full address, and organisation is optional. Giving these details is a condition of the download; without them we cannot release the files.</td><td>Three years after the edition you received is replaced by a new one, then deleted</td></tr>
     <tr><td>Your choice on the optional invitations box: whether you agreed, the exact wording you saw, its version, the date and the form you used</td><td>To email you invitations to CDSW review rounds, public consultations, pilots and related events. <strong>Consent</strong> (Art.&nbsp;6(1)(a)), given separately from the download by ticking a box that is unticked by default. The download never depends on it. We keep the wording and date as proof of your consent (Art.&nbsp;7(1)).</td><td>Invitations stop as soon as you withdraw. The proof of consent and of withdrawal is kept for three years after you withdraw, in case we need to show we acted lawfully, then deleted</td></tr>
     <tr><td>Notify list (the &ldquo;Get review updates&rdquo; form): name, email address, organisation and field (both optional), the topics you ticked, the exact wording you saw, its version and the date</td><td>To email you when the next CDSW review round or public consultation opens, and/or when a new edition, correction or amendment of CDSW is published, as you chose. <strong>Consent</strong> (Art.&nbsp;6(1)(a)), one box per topic, unticked by default. The form is also emailed to info@custorian.org through Web3Forms, our processor for form email.</td><td>Until you withdraw, or until we stop sending these notices</td></tr>
       <tr><td>A request you did not complete: the details above and a one-way hash of the code (the code itself is never stored)</td><td>To verify your email address before releasing the files. Legitimate interest, as above.</td><td>Deleted after 24 hours if the code is not entered</td></tr>
-  </table>
-  <ul class="plain">
-    <li><strong>Withdrawing consent.</strong> You can withdraw at any time, as easily as you gave it: use the link in any invitation or notification, the form at <a href="/cdsw/unsubscribe.html">custorian.org/cdsw/unsubscribe</a>, or write to <a href="mailto:info@custorian.org">info@custorian.org</a>. Withdrawal does not affect invitations already sent.</li>
+  </tbody></table></div>
+  <ul>
+    <li><strong>Withdrawing consent.</strong> You can withdraw at any time, as easily as you gave it: use the link in any invitation or notification, the form at <a href="cdsw/unsubscribe.html">custorian.org/cdsw/unsubscribe</a>, or write to <a href="mailto:info@custorian.org">info@custorian.org</a>. Withdrawal does not affect invitations already sent.</li>
     <li><strong>Objecting.</strong> You can object at any time to the processing based on legitimate interest, including notices about corrections. We will stop unless we have compelling legitimate grounds, such as enforcing the download terms.</li>
     <li><strong>Who processes it.</strong> The record is stored by Supabase, our processor under a data processing agreement, in the EU (Frankfurt), with no public read access; only Custorian's working team can see it. Verification codes, invitations and notices are sent from Custorian's own Google Workspace. We do not sell your data or share it with anyone for their own marketing.</li>
     <li><strong>No profiling.</strong> We make no automated decisions about you.</li>
-    <li><strong>Your rights.</strong> Access, rectification, erasure, restriction, portability and objection, by writing to <a href="mailto:info@custorian.org">info@custorian.org</a>. We reply within one month. You can complain to the Danish Data Protection Agency, <a class="inline" href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>.</li>
+    <li><strong>Your rights.</strong> Access, rectification, erasure, restriction, portability and objection, by writing to <a href="mailto:info@custorian.org">info@custorian.org</a>. We reply within one month. You can complain to the Danish Data Protection Agency, <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>.</li>
   </ul>
-
-  <h2 id="cdsw2">CDSW 2 requests, comments and complaints</h2>
-  <p>Foreningen Custorian (CVR 46399455) is the controller of the personal data you give us when you request CDSW&nbsp;2, comment on CDSW or raise a complaint or concern.</p>
-  <ul class="plain">
+    </section>
+    <section class="k-sec" id="cdsw2">
+      <span class="k-num k-mono">04 &middot; CDSW 2 requests, comments and complaints</span>
+      <h2>CDSW 2 requests, comments and complaints</h2>
+<p>Foreningen Custorian (CVR 46399455) is the controller of the personal data you give us when you request CDSW&nbsp;2, comment on CDSW or raise a complaint or concern.</p>
+  <ul>
     <li><strong>CDSW 2 requests:</strong> name, organisation (optional), email address, which category you fall into and the purpose of your request. We use it to release CDSW&nbsp;2, keep a record of each release and enforce the access terms, on the basis of our legitimate interests (GDPR Art.&nbsp;6(1)(f)) and, for certification bodies, the performance of the access terms. We keep it for as long as the edition you received is in force, and three years after that.</li>
     <li><strong>Comments:</strong> whatever you choose to give (name, organisation and email are optional) and your comment. We use it to prepare revisions of CDSW, on the basis of our legitimate interest in maintaining the standard, and keep it until the revision that considers it is adopted, then for three years as part of the revision record.</li>
     <li><strong>Complaints and concerns:</strong> what you tell us, and an email address only if you give one. We use it to handle your complaint or concern and, where needed, pass it to the certification body concerned, on the basis of our legitimate interest in running the scheme and, where a child may be at risk, to protect them. We keep it for three years after the matter is closed.</li>
   </ul>
-  <p>These records are held in Supabase (EU, Frankfurt) with no public read access, and notified to Custorian&rsquo;s mailbox through Web3Forms, which does not retain submissions after delivery. You can ask to see, correct or delete your data, or object to its use, at <a href="mailto:privacy@custorian.org">privacy@custorian.org</a>. You can also complain to the Danish Data Protection Agency, <a class="inline" href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>.</p>
-
-  <h2>Legal basis</h2>
-  <p>We process membership and donation data under <strong>contract / legitimate interest</strong> (administering your membership or gift), enquiry data under <strong>legitimate interest</strong> (responding to you and pursuing our non-profit purpose), and payment confirmation data under <strong>contract</strong> (fulfilling the membership or donation you requested). Where Danish association law requires us to keep a member register or financial records, that processing rests on <strong>legal obligation</strong>.</p>
-
-  <h2>Who we share it with, and how</h2>
-  <p>We do not sell, rent, or share personal data with third parties for their own marketing. Data passes to the following processors, each strictly to deliver the service you requested:</p>
-  <table class="parties">
-    <tr><th>Party</th><th>What they receive</th><th>Why</th></tr>
+  <p>These records are held in Supabase (EU, Frankfurt) with no public read access, and notified to Custorian&rsquo;s mailbox through Web3Forms, which does not retain submissions after delivery. You can ask to see, correct or delete your data, or object to its use, at <a href="mailto:privacy@custorian.org">privacy@custorian.org</a>. You can also complain to the Danish Data Protection Agency, <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>.</p>
+    </section>
+    <section class="k-sec" id="legal-basis">
+      <span class="k-num k-mono">05 &middot; Legal basis</span>
+      <h2>Legal basis</h2>
+<p>We process membership and donation data under <strong>contract / legitimate interest</strong> (administering your membership or gift), enquiry data under <strong>legitimate interest</strong> (responding to you and pursuing our non-profit purpose), and payment confirmation data under <strong>contract</strong> (fulfilling the membership or donation you requested). Where Danish association law requires us to keep a member register or financial records, that processing rests on <strong>legal obligation</strong>.</p>
+    </section>
+    <section class="k-sec" id="who-we-share-it-with-and-how">
+      <span class="k-num k-mono">06 &middot; Who we share it with, and how</span>
+      <h2>Who we share it with, and how</h2>
+<p>We do not sell, rent, or share personal data with third parties for their own marketing. Data passes to the following processors, each strictly to deliver the service you requested:</p>
+  <div class="k-table-wrap"><table class="k-table"><thead><tr><th>Party</th><th>What they receive</th><th>Why</th></tr></thead><tbody>
     <tr><td>Stripe</td><td>Payment and billing details you enter directly on Stripe's checkout page</td><td>Processes membership dues and donation payments. Custorian never sees or stores your card number.</td></tr>
     <tr><td>MobilePay</td><td>Payment details you enter directly in the MobilePay app</td><td>Alternative Danish payment method for donations (2133) only; not used for membership dues.</td></tr>
     <tr><td>Web3Forms</td><td>Whatever you type into a website form</td><td>Relays form submissions by email to info@custorian.org; Web3Forms does not retain submissions after delivery.</td></tr>
     <tr><td>Supabase</td><td>Stakeholder/outreach contact records, access-restricted</td><td>Hosts Custorian's internal, login-gated contact log. No public read access.</td></tr>
     <tr><td>Google Workspace</td><td>Email and shared documents</td><td>Custorian's operational email and document platform, under Google's own data processing terms (Google for Nonprofits).</td></tr>
-  </table>
+  </tbody></table></div>
   <p>Where a processor is based outside the EU/EEA, that transfer relies on the processor's own GDPR-compliant safeguards (standard contractual clauses or equivalent). Custorian does not itself transfer personal data outside the EU/EEA on its own initiative.</p>
+    </section>
+    <section class="k-sec" id="retention">
+      <span class="k-num k-mono">07 &middot; Retention</span>
+      <h2>Retention</h2>
+<p>Member data is kept for as long as you are a member, then deleted, subject to Danish bookkeeping law requiring certain financial records to be kept for five years. Donation records are kept as long as required for accounting purposes. Enquiry and outreach data is kept only as long as relevant to the purpose it was collected for, and is reviewed periodically.</p>
+    </section>
+    <section class="k-sec" id="security">
+      <span class="k-num k-mono">08 &middot; Security</span>
+      <h2>Security</h2>
+<p>Access to membership and stakeholder data is restricted to Custorian's working team through a login-gated internal system with row-level access control and no public write access. Payment card data is handled entirely by Stripe and MobilePay under their own PCI-compliant security standards; Custorian's systems never receive or store it. Financial and banking credentials are held by the chairperson only.</p>
+    </section>
+    <section class="k-sec" id="your-rights">
+      <span class="k-num k-mono">09 &middot; Your rights</span>
+      <h2>Your rights</h2>
+<p>Under GDPR, you can ask us to access, correct, delete, or provide a copy of your personal data, or object to how we use it, by writing to <a href="mailto:info@custorian.org">info@custorian.org</a>. We respond within one month. You can also complain to the Danish Data Protection Agency, <a href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>.</p>
+    </section>
+    <section class="k-sec" id="changes-to-this-policy">
+      <span class="k-num k-mono">10 &middot; Changes to this policy</span>
+      <h2>Changes to this policy</h2>
+<p>We will update this page as our data practices change and note the effective date above. Material changes affecting members or donors will be communicated by email.</p>
 
-  <h2>Retention</h2>
-  <p>Member data is kept for as long as you are a member, then deleted, subject to Danish bookkeeping law requiring certain financial records to be kept for five years. Donation records are kept as long as required for accounting purposes. Enquiry and outreach data is kept only as long as relevant to the purpose it was collected for, and is reviewed periodically.</p>
-
-  <h2>Security</h2>
-  <p>Access to membership and stakeholder data is restricted to Custorian's working team through a login-gated internal system with row-level access control and no public write access. Payment card data is handled entirely by Stripe and MobilePay under their own PCI-compliant security standards; Custorian's systems never receive or store it. Financial and banking credentials are held by the chairperson only.</p>
-
-  <h2>Your rights</h2>
-  <p>Under GDPR, you can ask us to access, correct, delete, or provide a copy of your personal data, or object to how we use it, by writing to <a href="mailto:info@custorian.org">info@custorian.org</a>. We respond within one month. You can also complain to the Danish Data Protection Agency, <a class="inline" href="https://www.datatilsynet.dk" target="_blank" rel="noopener">Datatilsynet</a>.</p>
-
-  <h2>Changes to this policy</h2>
-  <p>We will update this page as our data practices change and note the effective date above. Material changes affecting members or donors will be communicated by email.</p>
-
-  <div class="callout">
-    <strong>Status.</strong> This policy reflects Custorian's actual current data practices as of the effective date above. It is published for transparency and to meet payment-provider requirements; a fuller internal Data Protection &amp; GDPR Compliance Policy is being finalised with external legal counsel and will be reflected here as it is adopted.
+  <div class="k-note"><span class="k-mono">Status</span><p>This policy reflects Custorian's actual current data practices as of the effective date above. It is published for transparency and to meet payment-provider requirements; a fuller internal Data Protection &amp; GDPR Compliance Policy is being finalised with external legal counsel and will be reflected here as it is adopted.</p></div>
+    </section>
   </div>
-
-  <footer>
-    <div class="memberships" style="margin-top:0; display:flex; align-items:center; flex-wrap:wrap; gap:20px; font-size:12.5px; color:var(--muted, #6b6b6b);"><div style="flex-basis:100%; margin-bottom:-8px; font-size:11px; letter-spacing:.08em; text-transform:uppercase;">Proud member of</div><a href="https://www.w3.org/" target="_blank" rel="noopener"><img src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="64" style="display:block; height:64px; width:auto;"></a><a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" width="176" height="44" style="display:block; height:44px; width:auto;"></a><a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" width="151" height="44" style="display:block; height:44px; width:auto;"></a><div style="flex-basis:100%; margin-top:-8px; font-size:12.5px;">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</div></div>
-    <div class="footer-rule" style="border-top:1px solid var(--line, #ddd); margin:28px 0 24px;"></div>
-    Foreningen Custorian &middot; CVR 46399455 &middot; Copenhagen, Denmark<br>
-    <a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">CDSW v1.0 (DOI)</a>
-      <a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a> &middot;
-    <a href="how-it-works.html#pilot">Join the Pilot</a> &middot;
-    <a href="index.html#get-involved">Get Involved</a> &middot;
-    <a href="governance.html">Governance</a> &middot;
-    <a href="privacy-policy.html">Privacy</a> &middot;
-    <a href="terms.html">Terms</a> &middot;
-    <a href="mailto:info@custorian.org">Contact</a>
-  </footer>
-
 </div>
-<script src="sidetabs.js?v=c24a0729"></script>
+
+</main>
+
+<!--k:footer-->
+<footer class="k-ft">
+  <div class="k-ft-word k-fit heavy" aria-hidden="true">Custorian</div>
+  <div class="k-ft-grid">
+    <div><span class="k-mono">Foreningen Custorian</span><p>A pan-European non-profit based in Denmark, working across standards, research and technology for children&rsquo;s digital safety. Frivillig forening, CVR 46399455.</p></div>
+    <div class="k-ft-links"><span class="k-mono">The standard</span><a href="cdsw/index.html">CDSW v1.0</a><a href="how-it-works.html">How it works</a><a href="how-it-works.html#pilot">Join the pilot</a><a href="registry.html">Register</a><a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Cite (DOI)</a><a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a></div>
+    <div class="k-ft-links"><span class="k-mono">Custorian</span><a href="index.html#get-involved">Get involved</a><a href="membership.html">Membership</a><a href="governance.html">Governance</a><a href="careers.html">Careers</a><a href="bornalog.html">Bornalog Fest</a><a href="mailto:info@custorian.org">Contact</a></div>
+    <div class="k-ft-links"><span class="k-mono">Legal</span><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="cdsw/access-terms.html">Access terms</a><a href="cdsw/complaints.html">Complaints</a></div>
+  </div>
+  <div class="k-members">
+    <span class="lbl k-mono">Proud member of</span>
+    <a href="https://www.w3.org/" target="_blank" rel="noopener"><img class="w3c" src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="56"></a>
+    <a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" height="40"></a>
+    <a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" height="40"></a>
+    <p class="std">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</p>
+  </div>
+  <div class="k-legal k-mono"><span>&copy; 2026 Foreningen Custorian &middot; CVR 46399455</span><span>CDSW is published under CC BY-ND 4.0</span></div>
+</footer>
+<!--/k:footer-->
 </body>
 </html>

@@ -1,184 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custorian: Terms of Use</title>
-<link rel="stylesheet" href="sidetabs.css?v=2fdf89dd">
+<!--k:head title="Terms of use · Custorian" desc="The terms for using custorian.org and for joining, donating to, or paying Foreningen Custorian."-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of use · Custorian</title>
 <meta name="description" content="Terms governing use of custorian.org, membership, donations and payments to Foreningen Custorian.">
+<link rel="icon" href="/custorian-logomark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/custorian-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/k.css">
+<script src="assets/k.js" defer></script>
+<script src="assets/stage.js" defer></script>
+<!--/k:head-->
+<style>
+.p-legal .k-prose h2{font-size:clamp(28px,2.7vw,42px);max-width:22ch}
+.p-legal .k-prose ul{margin-top:16px}
+.p-legal .k-prose ul li{position:relative;padding-left:22px;margin-top:12px}
+.p-legal .k-prose ul li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;background:var(--violet)}
+.p-legal .k-table-wrap{margin:22px 0 8px}
+.p-legal .k-table td{vertical-align:top;font-size:14.5px;line-height:1.55}
+.p-legal .k-table td:first-child{font-weight:600;color:var(--ink)}
+.p-legal .k-note{margin-top:28px}
+.p-legal .p-legal-small{font-size:13.5px!important;color:var(--muted)!important}
+.p-legal .p-legal-pay{margin:6px 0 20px}
+.p-legal-hero{min-height:0!important;padding-bottom:7vh}
+.p-legal-hero .k-phero-foot{margin-top:9vh}
+.p-legal-meta{display:grid;gap:8px;justify-self:end;text-align:right;color:rgba(246,244,239,.6)}
+.p-legal-meta b{color:#fff;font-weight:500}
+@media (max-width:900px){.p-legal-meta{justify-self:start;text-align:left}}
+</style>
+
 <meta property="og:title" content="Custorian: Terms of Use">
 <meta property="og:description" content="Terms governing use of custorian.org, membership, donations and payments to Foreningen Custorian.">
 <meta property="og:image" content="https://custorian.org/og-image.png">
 <meta property="og:url" content="https://custorian.org/terms.html">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="/custorian-logo.png">
-<style>
-  :root {
-    --purple: #8B5CF6;
-    --ink: #1a1a1a;
-    --muted: #6b6b6b;
-    --line: #e4e0da;
-    --paper: #ffffff;
-    --wash: #faf8f5;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
-    font-size: 15px;
-  }
-  .doc { max-width: 920px; margin: 0 auto; padding: 56px 48px 80px; }
-
-  .actionbar {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--purple); color: #fff;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px;
-    padding: 12px 24px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  }
-  .actionbar a.home {
-    color: #fff; text-decoration: none; opacity: 0.75; font-size: 12px;
-    letter-spacing: 0.2em; text-transform: uppercase;
-  }
-  .actionbar a.home:hover { opacity: 1; }
-
-  .cover { border-bottom: 2px solid var(--ink); padding-bottom: 40px; margin-bottom: 44px; }
-  .wordmark {
-    font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; font-weight: 800;
-    display: flex; align-items: center; gap: 12px; margin-bottom: 48px;
-  }
-  .wordmark .glyph {
-    display: inline-grid; grid-template-columns: repeat(2, 7px); grid-gap: 2px;
-  }
-  .wordmark .glyph i { width: 7px; height: 7px; background: var(--purple); display: block; }
-  .cover h1 {
-    font-size: clamp(34px, 6vw, 56px); font-weight: 900; letter-spacing: -0.03em;
-    line-height: 0.98; text-transform: uppercase; margin-bottom: 20px;
-  }
-  .cover .lede { font-size: 18px; line-height: 1.5; max-width: 62ch; color: var(--ink); }
-  .cover .meta {
-    margin-top: 28px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
-  }
-  .cover .meta span { margin-right: 18px; }
-
-  h2 {
-    font-size: 13px; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 800;
-    color: var(--purple); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
-  }
-  p { margin-bottom: 14px; max-width: 72ch; }
-  ul.plain { margin: 0 0 14px 20px; max-width: 72ch; }
-  ul.plain li { margin-bottom: 8px; }
-  a.inline { color: var(--purple); text-decoration: none; font-weight: 600; }
-  a.inline:hover { text-decoration: underline; }
-
-  .callout {
-    background: var(--wash); border-left: 3px solid var(--purple); padding: 18px 22px; margin: 18px 0; font-size: 14px;
-    max-width: 72ch;
-  }
-  .callout strong { font-weight: 800; }
-
-  footer {
-    margin-top: 56px; padding-top: 22px; border-top: 2px solid var(--ink);
-    font-size: 11px; letter-spacing: 0.06em; color: var(--muted);
-  }
-  footer a { color: var(--purple); text-decoration: none; }
-
-  @media (max-width: 640px) {
-    .doc { padding: 40px 22px 64px; }
-  }
-</style>
 </head>
 <body>
+<!--k:header-->
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-hd">
+  <a class="k-brand" href="index.html" aria-label="Custorian home"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="15" y="15" width="10" height="10"/><rect x="47" y="15" width="10" height="10"/><rect x="79" y="15" width="10" height="10"/><rect x="111" y="15" width="10" height="10"/><rect x="143" y="15" width="10" height="10"/><rect x="175" y="15" width="10" height="10"/><rect x="15" y="47" width="10" height="10"/><rect x="175" y="47" width="10" height="10"/><rect x="15" y="79" width="10" height="10"/><rect x="175" y="79" width="10" height="10"/><rect x="15" y="111" width="10" height="10"/><rect x="175" y="111" width="10" height="10"/><rect x="15" y="143" width="10" height="10"/><rect x="175" y="143" width="10" height="10"/><rect x="15" y="175" width="10" height="10"/><rect x="47" y="175" width="10" height="10"/><rect x="79" y="175" width="10" height="10"/><rect x="111" y="175" width="10" height="10"/><rect x="143" y="175" width="10" height="10"/><rect x="175" y="175" width="10" height="10"/><rect class="in" x="71" y="71" width="26" height="26"/><rect class="in" x="103" y="71" width="26" height="26"/><rect class="in" x="71" y="103" width="26" height="26"/><rect class="in" x="103" y="103" width="26" height="26"/></svg> CUSTORIAN</a>
+  <nav class="k-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="cdsw/index.html">CDSW</a>
+    <a href="registry.html">Register</a>
+    <a href="membership.html">Membership</a>
+    <a href="governance.html">Governance</a>
+    <a href="careers.html">Careers</a>
+    <a class="k-nav-cta" href="cdsw/index.html">Read CDSW</a>
+  </nav>
+</header>
+<!--/k:header-->
 
-<nav class="sidetabs" aria-label="Sections">
-  <a class="sidetab solid" href="index.html#take-action">Take action</a>
-  <a class="sidetab" href="index.html#about">About</a>
-  <a class="sidetab" href="how-it-works.html">How it works</a>
-  <a class="sidetab" href="registry.html">Register</a>
-  <a class="sidetab" href="membership.html">Membership</a>
-  <a class="sidetab" href="governance.html">Governance</a>
-  <a class="sidetab" href="governance.html#advisory">Advisory</a>
-</nav>
+<main id="main">
 
-
-<div class="actionbar">
-  <span>Custorian &middot; Terms of Use</span>
-  <a class="home" href="/index.html">&larr; custorian.org</a>
-</div>
-
-<div class="doc">
-
-  <div class="cover">
-    <div class="wordmark">
-      <span class="glyph"><i></i><i></i><i></i><i></i></span>
-      Custorian
-    </div>
-    <h1>Terms of use.</h1>
-    <p class="lede">The terms for using custorian.org and for joining, donating to, or paying Foreningen Custorian.</p>
-    <div class="meta">
-      <span>Foreningen Custorian</span>
-      <span>CVR 46399455</span>
-      <span>Copenhagen, Denmark</span>
-      <span>Version 1.0 &middot; effective 7 September 2026</span>
+<section class="k-phero p-legal-hero" data-dk aria-label="Page introduction">
+  <div>
+    <div class="k-kicker k-mono">Legal &middot; Terms of use</div>
+    <h1>Terms of <em>use.</em></h1>
+  </div>
+  <div class="k-phero-foot">
+    <p class="k-lede">The terms for using custorian.org and for joining, donating to, or paying Foreningen Custorian.</p>
+    <div class="p-legal-meta">
+      <span class="k-mono"><b>Foreningen Custorian</b></span>
+      <span class="k-mono">CVR 46399455</span>
+      <span class="k-mono">Copenhagen, Denmark</span>
+      <span class="k-mono">Version 1.0 &middot; effective 7 September 2026</span>
     </div>
   </div>
+</section>
 
-  <h2>Who you're dealing with</h2>
-  <p>custorian.org is operated by Foreningen Custorian, a Danish frivillig forening (non-profit membership association), CVR 46399455, registered in Copenhagen, Denmark. These terms apply to anyone using this website, joining as a member, or making a donation.</p>
+<div class="k-doc p-legal">
+  <aside class="k-toc" aria-label="On this page">
+    <span class="k-mono">On this page</span>
+    <ol>
+      <li><a href="#who-you-re-dealing-with">Who you're dealing with</a></li>
+      <li><a href="#the-website-and-the-standard">The website and the standard</a></li>
+      <li><a href="#cdsw">Downloading the CDSW documents</a></li>
+      <li><a href="#membership">Membership</a></li>
+      <li><a href="#donations">Donations</a></li>
+      <li><a href="#payments">Payments</a></li>
+      <li><a href="#acceptable-use">Acceptable use</a></li>
+      <li><a href="#liability">Liability</a></li>
+      <li><a href="#governing-law">Governing law</a></li>
+      <li><a href="#changes-to-these-terms">Changes to these terms</a></li>
+    </ol>
+  </aside>
 
-  <h2>The website and the standard</h2>
-  <p>Information on this site is published in good faith for general, informational and transparency purposes; Custorian gives no warranty as to its completeness and updates it as governance and the standard evolve. The CDSW documents are released under the licence stated on each one (CDSW 1, 3 and 5 under <a class="inline" href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND&nbsp;4.0</a>: you may copy and share them in unmodified form with attribution; you may not distribute modified versions). The licences do not cover the names CDSW and Custorian, or any logo or certification mark. No certification mark has been registered, and none may be used until one is. Custorian does not audit or certify any organisation, product or service; certification bodies licensed under CDSW&nbsp;2 do. See <a class="inline" href="governance.html">Governance</a>.</p>
-
-  <h2 id="cdsw">Downloading the CDSW documents</h2>
-  <p>The CDSW 1, 3 and 5 files are released under <a class="inline" href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND&nbsp;4.0</a> and the Regulatory Overlays under <a class="inline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY&nbsp;4.0</a>, as stated on each file. To download them you give your name, location and email address (organisation optional), and agree to these download terms:</p>
-  <ul class="plain">
-    <li>You will not use the files, or the CDSW pages of this site, for text and data mining, including to train, fine-tune or evaluate an AI system, or allow anyone to do so on your behalf. The authors expressly reserve the use of the CDSW documents for text and data mining, including the training of AI systems, under Article 4(3) of Directive (EU) 2019/790, and Foreningen Custorian makes the same reservation for the CDSW pages of this site. This does not affect uses permitted under Article 3 of that Directive. The reservation is also stated in machine-readable form at <a class="inline" href="/.well-known/tdmrep.json">/.well-known/tdmrep.json</a> and in robots.txt.</li>
-    <li>You will download the files through the form on <a class="inline" href="/cdsw/">custorian.org/cdsw</a> and will not post the download links, which are personal and expire after 10 minutes.</li>
+  <div class="k-prose">
+    <section class="k-sec" id="who-you-re-dealing-with">
+      <span class="k-num k-mono">01 &middot; Who you're dealing with</span>
+      <h2>Who you're dealing with</h2>
+<p>custorian.org is operated by Foreningen Custorian, a Danish frivillig forening (non-profit membership association), CVR 46399455, registered in Copenhagen, Denmark. These terms apply to anyone using this website, joining as a member, or making a donation.</p>
+    </section>
+    <section class="k-sec" id="the-website-and-the-standard">
+      <span class="k-num k-mono">02 &middot; The website and the standard</span>
+      <h2>The website and the standard</h2>
+<p>Information on this site is published in good faith for general, informational and transparency purposes; Custorian gives no warranty as to its completeness and updates it as governance and the standard evolve. The CDSW documents are released under the licence stated on each one (CDSW 1, 3 and 5 under <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND&nbsp;4.0</a>: you may copy and share them in unmodified form with attribution; you may not distribute modified versions). The licences do not cover the names CDSW and Custorian, or any logo or certification mark. No certification mark has been registered, and none may be used until one is. Custorian does not audit or certify any organisation, product or service; certification bodies licensed under CDSW&nbsp;2 do. See <a href="governance.html">Governance</a>.</p>
+    </section>
+    <section class="k-sec" id="cdsw">
+      <span class="k-num k-mono">03 &middot; Downloading the CDSW documents</span>
+      <h2>Downloading the CDSW documents</h2>
+<p>The CDSW 1, 3 and 5 files are released under <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND&nbsp;4.0</a> and the Regulatory Overlays under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY&nbsp;4.0</a>, as stated on each file. To download them you give your name, location and email address (organisation optional), and agree to these download terms:</p>
+  <ul>
+    <li>You will not use the files, or the CDSW pages of this site, for text and data mining, including to train, fine-tune or evaluate an AI system, or allow anyone to do so on your behalf. The authors expressly reserve the use of the CDSW documents for text and data mining, including the training of AI systems, under Article 4(3) of Directive (EU) 2019/790, and Foreningen Custorian makes the same reservation for the CDSW pages of this site. This does not affect uses permitted under Article 3 of that Directive. The reservation is also stated in machine-readable form at <a href=".well-known/tdmrep.json">/.well-known/tdmrep.json</a> and in robots.txt.</li>
+    <li>You will download the files through the form on <a href="cdsw/index.html">custorian.org/cdsw</a> and will not post the download links, which are personal and expire after 10 minutes.</li>
     <li>CDSW 2 is not covered by these terms. It is released on request under its own access terms.</li>
   </ul>
-  <h2>Membership</h2>
-  <p>Custorian has two classes of membership: Support Membership, the voting class, and the Parents&rsquo; Alliance, the membership class for parents and others caring for a child. Members of either class are not spokespeople for Custorian. Both are described in full on the <a class="inline" href="membership.html">Membership page</a>, including current fees and who is eligible; members also accept the membership terms in the <a class="inline" href="https://members.custorian.org/terms">members area</a>. Commercial platforms and companies are not eligible for membership except through the dedicated for-profit tier. Paying the membership fee registers your application; admission is confirmed by the Board under the association's statutes. Membership dues are billed annually via Stripe (card) and can be cancelled at any time before the next renewal; see the cancellation terms on the <a class="inline" href="membership.html">Governance page</a>, which these terms incorporate. Membership confers no influence over certification, grading, or the standard's technical content beyond an equal, democratic vote where applicable, and no right to use the &ldquo;Custorian Certified&rdquo; mark.</p>
+    </section>
+    <section class="k-sec" id="membership">
+      <span class="k-num k-mono">04 &middot; Membership</span>
+      <h2>Membership</h2>
+<p>Custorian has two classes of membership: Support Membership, the voting class, and the Parents&rsquo; Alliance, the membership class for parents and others caring for a child. Members of either class are not spokespeople for Custorian. Both are described in full on the <a href="membership.html">Membership page</a>, including current fees and who is eligible; members also accept the membership terms in the <a href="https://members.custorian.org/terms">members area</a>. Commercial platforms and companies are not eligible for membership except through the dedicated for-profit tier. Paying the membership fee registers your application; admission is confirmed by the Board under the association's statutes. Membership dues are billed annually via Stripe (card) and can be cancelled at any time before the next renewal; see the cancellation terms on the <a href="membership.html#cancel">Membership page</a>, which these terms incorporate. Membership confers no influence over certification, grading, or the standard's technical content beyond an equal, democratic vote where applicable, and no right to use the &ldquo;Custorian Certified&rdquo; mark.</p>
+    </section>
+    <section class="k-sec" id="donations">
+      <span class="k-num k-mono">05 &middot; Donations</span>
+      <h2>Donations</h2>
+<p>Custorian is registered with Indsamlingsn&aelig;vnet (the Danish Fundraising Board) under &sect;3 of Indsamlingsloven to run a public donation appeal. Donations accepted through custorian.org are from individuals only; Custorian does not accept donations, grants or sponsorship through this channel from platforms, companies or organisations. Donations are voluntary gifts, final and non-refundable once received, and are not currently tax-deductible in Denmark. See the cancellation terms for recurring donations on the <a href="governance.html#donations">Governance page</a>, which these terms incorporate.</p>
+    </section>
+    <section class="k-sec" id="payments">
+      <span class="k-num k-mono">06 &middot; Payments</span>
+      <h2>Payments</h2>
+<p>Card payments are processed by Stripe; MobilePay and bank transfer are supported alternatives for donations, described on the <a href="donation-agreement.html">Donation Agreement page</a>. Custorian never receives or stores your card number or MobilePay credentials; that data is handled entirely within the payment provider's own secure systems, under their own terms. Card payments are charged in EUR; MobilePay and Danish bank transfer are in DKK. A failed or disputed payment may result in the associated membership or pledge not being honoured until resolved.</p>
+    </section>
+    <section class="k-sec" id="acceptable-use">
+      <span class="k-num k-mono">07 &middot; Acceptable use</span>
+      <h2>Acceptable use</h2>
+<p>Don't use this website to submit false, abusive, or unlawful content through its forms, attempt to circumvent its security, or misrepresent your affiliation with a platform, organisation, or individual. Custorian may decline a membership application, refuse a donation, or remove content submitted in breach of this.</p>
+    </section>
+    <section class="k-sec" id="liability">
+      <span class="k-num k-mono">08 &middot; Liability</span>
+      <h2>Liability</h2>
+<p>To the extent permitted by Danish law, Custorian is not liable for indirect or consequential loss arising from use of this website or reliance on published information. Nothing in these terms excludes liability that cannot lawfully be excluded.</p>
+    </section>
+    <section class="k-sec" id="governing-law">
+      <span class="k-num k-mono">09 &middot; Governing law</span>
+      <h2>Governing law</h2>
+<p>These terms are governed by Danish law. Any dispute that cannot be resolved directly is subject to the jurisdiction of the Danish courts.</p>
+    </section>
+    <section class="k-sec" id="changes-to-these-terms">
+      <span class="k-num k-mono">10 &middot; Changes to these terms</span>
+      <h2>Changes to these terms</h2>
+<p>We will update this page as membership, donation or payment arrangements change, and note the effective date above. Material changes affecting existing members or recurring donors will be communicated by email.</p>
 
-  <h2>Donations</h2>
-  <p>Custorian is registered with Indsamlingsn&aelig;vnet (the Danish Fundraising Board) under &sect;3 of Indsamlingsloven to run a public donation appeal. Donations accepted through custorian.org are from individuals only; Custorian does not accept donations, grants or sponsorship through this channel from platforms, companies or organisations. Donations are voluntary gifts, final and non-refundable once received, and are not currently tax-deductible in Denmark. See the cancellation terms for recurring donations on the <a class="inline" href="governance.html#donations">Governance page</a>, which these terms incorporate.</p>
-
-  <h2>Payments</h2>
-  <p>Card payments are processed by Stripe; MobilePay and bank transfer are supported alternatives for donations, described on the <a class="inline" href="donation-agreement.html">Donation Agreement page</a>. Custorian never receives or stores your card number or MobilePay credentials; that data is handled entirely within the payment provider's own secure systems, under their own terms. Card payments are charged in EUR; MobilePay and Danish bank transfer are in DKK. A failed or disputed payment may result in the associated membership or pledge not being honoured until resolved.</p>
-
-  <h2>Acceptable use</h2>
-  <p>Don't use this website to submit false, abusive, or unlawful content through its forms, attempt to circumvent its security, or misrepresent your affiliation with a platform, organisation, or individual. Custorian may decline a membership application, refuse a donation, or remove content submitted in breach of this.</p>
-
-  <h2>Liability</h2>
-  <p>To the extent permitted by Danish law, Custorian is not liable for indirect or consequential loss arising from use of this website or reliance on published information. Nothing in these terms excludes liability that cannot lawfully be excluded.</p>
-
-  <h2>Governing law</h2>
-  <p>These terms are governed by Danish law. Any dispute that cannot be resolved directly is subject to the jurisdiction of the Danish courts.</p>
-
-  <h2>Changes to these terms</h2>
-  <p>We will update this page as membership, donation or payment arrangements change, and note the effective date above. Material changes affecting existing members or recurring donors will be communicated by email.</p>
-
-  <div class="callout">
-    <strong>Status.</strong> These terms are published to describe Custorian's actual current membership, donation and payment practices, and to meet payment-provider requirements. They are being reviewed alongside the association's other governing policies; see <a class="inline" href="governance.html">Governance</a> for the full policy set.
+  <div class="k-note"><span class="k-mono">Status</span><p>These terms are published to describe Custorian's actual current membership, donation and payment practices, and to meet payment-provider requirements. They are being reviewed alongside the association's other governing policies; see <a href="governance.html">Governance</a> for the full policy set.</p></div>
+    </section>
   </div>
-
-  <footer>
-    <div class="memberships" style="margin-top:0; display:flex; align-items:center; flex-wrap:wrap; gap:20px; font-size:12.5px; color:var(--muted, #6b6b6b);"><div style="flex-basis:100%; margin-bottom:-8px; font-size:11px; letter-spacing:.08em; text-transform:uppercase;">Proud member of</div><a href="https://www.w3.org/" target="_blank" rel="noopener"><img src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="64" style="display:block; height:64px; width:auto;"></a><a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" width="176" height="44" style="display:block; height:44px; width:auto;"></a><a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" width="151" height="44" style="display:block; height:44px; width:auto;"></a><div style="flex-basis:100%; margin-top:-8px; font-size:12.5px;">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</div></div>
-    <div class="footer-rule" style="border-top:1px solid var(--line, #ddd); margin:28px 0 24px;"></div>
-    Foreningen Custorian &middot; CVR 46399455 &middot; Copenhagen, Denmark<br>
-    <a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">CDSW v1.0 (DOI)</a>
-      <a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a> &middot;
-    <a href="how-it-works.html#pilot">Join the Pilot</a> &middot;
-    <a href="index.html#get-involved">Get Involved</a> &middot;
-    <a href="governance.html">Governance</a> &middot;
-    <a href="privacy-policy.html">Privacy</a> &middot;
-    <a href="terms.html">Terms</a> &middot;
-    <a href="mailto:info@custorian.org">Contact</a>
-  </footer>
-
 </div>
-<script src="sidetabs.js?v=c24a0729"></script>
+
+</main>
+
+<!--k:footer-->
+<footer class="k-ft">
+  <div class="k-ft-word k-fit heavy" aria-hidden="true">Custorian</div>
+  <div class="k-ft-grid">
+    <div><span class="k-mono">Foreningen Custorian</span><p>A pan-European non-profit based in Denmark, working across standards, research and technology for children&rsquo;s digital safety. Frivillig forening, CVR 46399455.</p></div>
+    <div class="k-ft-links"><span class="k-mono">The standard</span><a href="cdsw/index.html">CDSW v1.0</a><a href="how-it-works.html">How it works</a><a href="how-it-works.html#pilot">Join the pilot</a><a href="registry.html">Register</a><a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Cite (DOI)</a><a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a></div>
+    <div class="k-ft-links"><span class="k-mono">Custorian</span><a href="index.html#get-involved">Get involved</a><a href="membership.html">Membership</a><a href="governance.html">Governance</a><a href="careers.html">Careers</a><a href="bornalog.html">Bornalog Fest</a><a href="mailto:info@custorian.org">Contact</a></div>
+    <div class="k-ft-links"><span class="k-mono">Legal</span><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="cdsw/access-terms.html">Access terms</a><a href="cdsw/complaints.html">Complaints</a></div>
+  </div>
+  <div class="k-members">
+    <span class="lbl k-mono">Proud member of</span>
+    <a href="https://www.w3.org/" target="_blank" rel="noopener"><img class="w3c" src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="56"></a>
+    <a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" height="40"></a>
+    <a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" height="40"></a>
+    <p class="std">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</p>
+  </div>
+  <div class="k-legal k-mono"><span>&copy; 2026 Foreningen Custorian &middot; CVR 46399455</span><span>CDSW is published under CC BY-ND 4.0</span></div>
+</footer>
+<!--/k:footer-->
 </body>
 </html>

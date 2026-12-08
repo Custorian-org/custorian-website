@@ -1,138 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- No AI crawling, indexing for AI training, or text and data mining of the CDSW pages and files. -->
-<meta name="robots" content="noai, noimageai">
-<meta name="tdm-reservation" content="1">
-<meta name="tdm-policy" content="https://custorian.org/terms.html#cdsw">
-<title>CDSW 2 access terms · CDSW</title>
-
-<link rel="stylesheet" href="../sidetabs.css?v=2fdf89dd">
+<!--k:head title="CDSW 2 access terms · Custorian" desc="The terms that apply to every copy of CDSW 2, the rules of the CDSW certification scheme."-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDSW 2 access terms · Custorian</title>
+<meta name="description" content="The terms that apply to every copy of CDSW 2, the rules of the CDSW certification scheme.">
+<link rel="icon" href="/custorian-logomark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/custorian-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/k.css">
+<script src="../assets/k.js" defer></script>
+<script src="../assets/stage.js" defer></script>
+<!--/k:head-->
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#fafafa;--bg2:#ffffff;--text:#1a1a2e;--dim:#4b5563;--mute:#6b7280;--border:#e5e7eb;--accent:#a78bfa;--accent2:#7c3aed;--bad:#b91c1c}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-body::before{content:'';position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent),#10b981,var(--accent));z-index:9999}
-a{color:var(--accent2)}
-header{position:sticky;top:0;z-index:100;padding:16px 48px;background:rgba(250,250,250,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-header a{text-decoration:none;color:inherit}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-.5px}
-.logo span{color:var(--accent)}
-.nav-r{display:flex;gap:28px;align-items:center}
-.nav-r a{font-size:.78rem;font-weight:500;color:var(--dim)}
-.main{max-width:860px;margin:0 auto;padding:72px 24px 80px}
-.label{font-size:.65rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--accent2);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-1px;line-height:1.15;margin-bottom:18px}
-h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;margin:40px 0 12px}
-p{font-size:.95rem;line-height:1.75;color:var(--dim);margin-bottom:14px}
-p strong{color:var(--text)}
-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0 12px;background:var(--bg2);border:1px solid var(--border)}
-th{text-align:left;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--text)}
-td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
-td:first-child{font-weight:600}
-.form{background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--accent2);padding:24px;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:.8rem;font-weight:600}
-.field small{font-weight:400;color:var(--mute)}
-.field input{font:inherit;font-size:.92rem;padding:10px 12px;border:1px solid #9ca3af;border-radius:2px;background:#fff}
-.field input:focus{outline:2px solid var(--accent2);outline-offset:1px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:18px 0 6px;font-size:.88rem;line-height:1.55;color:var(--dim)}
-.check input{margin-top:4px;width:18px;height:18px;flex:none}
-.hp{position:absolute;left:-9999px}
-.btn{display:inline-block;margin-top:14px;padding:12px 26px;background:var(--accent2);color:#fff;font:700 .85rem 'Inter',sans-serif;border:0;cursor:pointer}
-.btn[disabled]{opacity:.6;cursor:default}
-.note{font-size:.8rem;color:var(--mute);margin-top:12px}
-.err{color:var(--bad);font-size:.88rem;margin-top:12px}
-.done{margin-top:12px}
-.done ul{list-style:none;margin-top:10px}
-.done li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}
-.done li span{color:var(--mute);font-size:.8rem;margin-left:6px}
-@media(max-width:700px){header{padding:16px 20px}.nav-r{gap:14px}.grid{grid-template-columns:1fr}table{font-size:.8rem}}
-footer{border-top:1px solid var(--border);margin-top:60px;padding:32px 48px;font-size:.75rem;color:var(--mute);text-align:center;line-height:2}
-footer a{font-weight:500}
-/* House style, matched to how-it-works (Brand Kit v1.0: Inter + JetBrains Mono, paper and violet). */
-:root{--paper:#F6F4EF;--card:#FFFDF9;--ink:#0E0E10;--body:#33323a;--muted:#75727d;--line:#e2ddd3;--hair:#ebe6dc;--violet:#5B41C2;--violet-d:#46329E;
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --bg:var(--paper);--bg2:var(--card);--text:var(--ink);--dim:var(--body);--mute:var(--muted);--border:var(--line);--accent:var(--violet);--accent2:var(--violet)}
-body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:16.5px;line-height:1.62}
-body::before{display:none}
-a{color:var(--violet)}
-header{background:var(--paper);backdrop-filter:none;border-bottom:1px solid var(--hair)}
-.logo{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-.logo span{display:none}
-.nav-r a{font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--muted)}
-.nav-r a:hover{color:var(--violet)}
-.label{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.22em;color:var(--violet);margin-bottom:18px}
-h1{font-family:var(--sans);font-weight:700;letter-spacing:-.04em;color:var(--ink);font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin-bottom:22px}
-h2{font-family:var(--sans);font-weight:650;letter-spacing:-.032em;color:var(--ink);font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:44px 0 14px}
-h3{font-family:var(--sans);color:var(--ink)}
-p,li{font-size:16.5px;line-height:1.62;color:var(--body)}
-p strong,li strong{color:var(--ink);font-weight:600}
-code{font-family:var(--mono);font-size:.86em}
-table{background:var(--card);border:1px solid var(--line)}
-th{font-family:var(--sans);font-weight:600;letter-spacing:.09em;color:var(--muted);border-bottom:1px solid var(--ink)}
-td{border-bottom:1px solid var(--line)}
-td:first-child{color:var(--ink)}
-.form{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--violet)}
-.field label{color:var(--ink)}
-.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:2px;background:#fff;font-family:var(--sans)}
-.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--violet)}
-.btn{background:var(--violet);color:#fff;font:600 14px var(--sans);border-radius:2px;padding:13px 26px}
-.btn:hover{background:var(--ink)}
-.note{color:var(--muted)}
-footer{border-top:1px solid var(--hair);color:var(--muted)}
-footer a{color:var(--muted)}
-footer a:hover{color:var(--violet)}
+.p-proto-note{grid-column:1/-1;margin-top:8px}
+.p-proto-note[hidden]{display:none!important}
+.p-proto-note span:last-child{display:block;margin-top:6px}
+.k-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
+<style>.p-contact{margin-top:26px;font-size:15px;color:var(--muted)}</style>
+<meta name="robots" content="noai, noimageai">
+<script src="../track.js"></script>
 </head>
 <body>
-
-<nav class="sidetabs" aria-label="Sections">
-  <a class="sidetab solid" href="../index.html#take-action">Take action</a>
-  <a class="sidetab" href="../index.html#about">About</a>
-  <a class="sidetab" href="../how-it-works.html">How it works</a>
-  <a class="sidetab" href="../registry.html">Register</a>
-  <a class="sidetab" href="../membership.html">Membership</a>
-  <a class="sidetab" href="../governance.html">Governance</a>
-</nav>
-
-<header>
-  <a href="/" class="logo">custorian<span>.</span></a>
-  <div class="nav-r">
-    <a href="/cdsw/">CDSW</a>
+<!--k:header-->
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-hd">
+  <a class="k-brand" href="../index.html" aria-label="Custorian home"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="15" y="15" width="10" height="10"/><rect x="47" y="15" width="10" height="10"/><rect x="79" y="15" width="10" height="10"/><rect x="111" y="15" width="10" height="10"/><rect x="143" y="15" width="10" height="10"/><rect x="175" y="15" width="10" height="10"/><rect x="15" y="47" width="10" height="10"/><rect x="175" y="47" width="10" height="10"/><rect x="15" y="79" width="10" height="10"/><rect x="175" y="79" width="10" height="10"/><rect x="15" y="111" width="10" height="10"/><rect x="175" y="111" width="10" height="10"/><rect x="15" y="143" width="10" height="10"/><rect x="175" y="143" width="10" height="10"/><rect x="15" y="175" width="10" height="10"/><rect x="47" y="175" width="10" height="10"/><rect x="79" y="175" width="10" height="10"/><rect x="111" y="175" width="10" height="10"/><rect x="143" y="175" width="10" height="10"/><rect x="175" y="175" width="10" height="10"/><rect class="in" x="71" y="71" width="26" height="26"/><rect class="in" x="103" y="71" width="26" height="26"/><rect class="in" x="71" y="103" width="26" height="26"/><rect class="in" x="103" y="103" width="26" height="26"/></svg> CUSTORIAN</a>
+  <nav class="k-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
     <a href="../how-it-works.html">How it works</a>
-    <a href="mailto:cdsw@custorian.org">Contact</a>
-  </div>
+    <a href="../cdsw/index.html">CDSW</a>
+    <a href="../registry.html">Register</a>
+    <a href="../membership.html">Membership</a>
+    <a href="../governance.html">Governance</a>
+    <a href="../careers.html">Careers</a>
+    <a class="k-nav-cta" href="../cdsw/index.html">Read CDSW</a>
+  </nav>
 </header>
+<!--/k:header-->
 
-<main class="main">
-  <div class="label">CDSW 2 · version 1.0</div>
-  <h1>CDSW 2 access terms</h1>
-  <p>These terms apply to every copy of CDSW 2, the rules of the CDSW certification scheme, released by Foreningen Custorian or by a licensed certification body.</p>
-  <ul style="margin:0 0 14px 20px;line-height:1.8;color:var(--dim);font-size:.95rem">
-    <li>CDSW 2 is the copyright of its authors, all rights reserved, and is released by Foreningen Custorian with their permission. It is not released under a Creative Commons licence.</li>
-    <li>You may read, use and copy it for your own work, and share it within your organisation and with your professional advisers, your certification body, an accreditation body and any public authority.</li>
-    <li>You may quote short extracts with attribution.</li>
-    <li>You may not publish it, post it online, or give or sell it to anyone else, in whole or in substantial part, altered or not.</li>
-    <li>Amendments and new editions are released to you automatically.</li>
-    <li>Foreningen Custorian may end your permission if you breach these terms.</li>
-    <li>These terms are governed by Danish law, and the Danish courts have jurisdiction.</li>
-  </ul>
-  <p>To receive CDSW 2, <a href="request.html">request it</a>. Questions: <a href="mailto:cdsw-secretariat@custorian.org">cdsw-secretariat@custorian.org</a>.</p>
+<main id="main">
+<section class="k-phero paper" aria-label="Page introduction">
+  <div>
+    <div class="k-kicker k-mono">CDSW 2 &middot; version 1.0</div>
+    <h1>CDSW 2 access <em>terms.</em></h1>
+  </div>
+  <div class="k-phero-foot">
+    <p class="k-lede">These terms apply to every copy of CDSW 2, the rules of the CDSW certification scheme, released by Foreningen Custorian or by a licensed certification body.</p>
+  </div>
+</section>
+
+<div class="k-doc">
+  <aside class="k-toc" aria-label="On this page">
+    <span class="k-mono">On this page</span>
+    <ol>
+      <li><a href="#terms">The terms</a></li>
+      <li><a href="#request">Request CDSW 2</a></li>
+    </ol>
+  </aside>
+  <div class="k-prose">
+
+    <section class="k-sec" id="terms">
+      <span class="k-num k-mono">01 &middot; Terms</span>
+      <h2>Seven terms, in <em>plain words.</em></h2>
+      <ol class="k-list">
+        <li>CDSW 2 is the copyright of its authors, all rights reserved, and is released by Foreningen Custorian with their permission. It is not released under a Creative Commons licence.</li>
+        <li>You may read, use and copy it for your own work, and share it within your organisation and with your professional advisers, your certification body, an accreditation body and any public authority.</li>
+        <li>You may quote short extracts with attribution.</li>
+        <li>You may not publish it, post it online, or give or sell it to anyone else, in whole or in substantial part, altered or not.</li>
+        <li>Amendments and new editions are released to you automatically.</li>
+        <li>Foreningen Custorian may end your permission if you breach these terms.</li>
+        <li>These terms are governed by Danish law, and the Danish courts have jurisdiction.</li>
+      </ol>
+    </section>
+
+    <section class="k-sec" id="request">
+      <span class="k-num k-mono">02 &middot; Request</span>
+      <h2>Receive <em>CDSW 2.</em></h2>
+      <div class="k-docs">
+        <div class="k-docrow"><span class="id">CDSW 2</span><div><h3>Scheme rules, version 1.0</h3><p>Released in full to anyone who asks, under these terms.</p></div><span class="meta">PDF &middot; v1.0</span><a class="act req" href="request.html">Request it &rarr;</a></div>
+      </div>
+      <p>Questions: <a href="mailto:cdsw-secretariat@custorian.org">cdsw-secretariat@custorian.org</a>.</p>
+      <p class="p-contact">Questions about CDSW? Write to <a href="mailto:cdsw@custorian.org">cdsw@custorian.org</a>.</p>
+    </section>
+
+  </div>
+</div>
+
+<section class="k-band paper" aria-label="Next" style="padding-bottom:0;padding-top:8vh">
+  <div class="k-gohead"><h2>Next.</h2></div>
+  <div class="k-gos sm">
+    <a class="k-go" href="request.html"><span class="n k-mono">01</span><span class="gt">Request CDSW 2</span><span class="d"><b>&rarr;</b>Released in full to anyone who asks.</span></a>
+    <a class="k-go" href="index.html"><span class="n k-mono">02</span><span class="gt">The standard</span><span class="d"><b>&rarr;</b>The public documents, free to read.</span></a>
+  </div>
+</section>
 </main>
 
-<footer>
-  <a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:cdsw@custorian.org">cdsw@custorian.org</a><br>
-  &copy; 2026 Foreningen Custorian · CVR 46399455 · Copenhagen, Denmark
+<!--k:footer-->
+<footer class="k-ft">
+  <div class="k-ft-word k-fit heavy" aria-hidden="true">Custorian</div>
+  <div class="k-ft-grid">
+    <div><span class="k-mono">Foreningen Custorian</span><p>A pan-European non-profit based in Denmark, working across standards, research and technology for children&rsquo;s digital safety. Frivillig forening, CVR 46399455.</p></div>
+    <div class="k-ft-links"><span class="k-mono">The standard</span><a href="../cdsw/index.html">CDSW v1.0</a><a href="../how-it-works.html">How it works</a><a href="../how-it-works.html#pilot">Join the pilot</a><a href="../registry.html">Register</a><a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Cite (DOI)</a><a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a></div>
+    <div class="k-ft-links"><span class="k-mono">Custorian</span><a href="../index.html#get-involved">Get involved</a><a href="../membership.html">Membership</a><a href="../governance.html">Governance</a><a href="../careers.html">Careers</a><a href="../bornalog.html">Bornalog Fest</a><a href="mailto:info@custorian.org">Contact</a></div>
+    <div class="k-ft-links"><span class="k-mono">Legal</span><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../cdsw/access-terms.html">Access terms</a><a href="../cdsw/complaints.html">Complaints</a></div>
+  </div>
+  <div class="k-members">
+    <span class="lbl k-mono">Proud member of</span>
+    <a href="https://www.w3.org/" target="_blank" rel="noopener"><img class="w3c" src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="56"></a>
+    <a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="../logos/european-internet-forum.png" alt="European Internet Forum" height="40"></a>
+    <a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="../logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" height="40"></a>
+    <p class="std">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</p>
+  </div>
+  <div class="k-legal k-mono"><span>&copy; 2026 Foreningen Custorian &middot; CVR 46399455</span><span>CDSW is published under CC BY-ND 4.0</span></div>
 </footer>
+<!--/k:footer-->
 
-<script src="../track.js?v=568d5b29"></script>
-<script src="../sidetabs.js?v=c24a0729"></script>
 </body>
 </html>

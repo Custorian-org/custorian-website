@@ -1,11 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custorian: The standard for child digital safety and wellbeing</title>
+<!--k:head title="Custorian · This standard cannot be bought" desc="Custorian writes the Child Digital Safety and Wellbeing Standard (CDSW): a published, auditable set of requirements a digital service either meets or does not. Independent bodies certify. We never do."-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custorian · This standard cannot be bought</title>
 <meta name="description" content="Custorian is a pan-European non-profit based in Denmark, working across standards, research and technology for children's digital safety. It writes CDSW, an open, independently certified child-safety standard for digital platforms.">
-<link rel="canonical" href="https://custorian.org/">
+<link rel="icon" href="/custorian-logomark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/custorian-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/k.css">
+<script src="assets/k.js" defer></script>
+<script src="assets/stage.js" defer></script>
+<!--/k:head-->
+<style>
+/* ---- Get involved section ---- */
+.p-gi .k-head{margin-bottom:40px}
+.p-gi-row{display:flex;flex-wrap:wrap;gap:10px}
+.p-gi-notes{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.p-gi-notes p{font-size:15px;line-height:1.6;color:var(--body);margin:0}
+.p-gi-notes a{color:var(--violet);border-bottom:1px solid rgba(91,65,194,.3)}
+@media (max-width:760px){.p-gi-notes{grid-template-columns:1fr;gap:16px}.p-gi-row .k-btn{height:46px}}
+/* ---- Modals (markup and scripts verbatim from the live homepage) ---- */
+.modal{position:fixed;inset:0;z-index:150;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:6vh 16px 8vh}
+.modal.open{display:flex}
+.modal [hidden],.modal[hidden]{display:none!important}
+.modal .backdrop{position:fixed;inset:0;background:rgba(14,14,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal .dialog{min-width:0;position:relative;background:var(--paper);color:var(--ink);width:min(700px,100%);padding:48px 46px 42px;box-shadow:inset 0 3px 0 var(--violet),0 30px 80px rgba(0,0,0,.35)}
+.modal .close{position:absolute;top:14px;right:14px;width:42px;height:42px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:14px;transition:background .25s,color .25s,border-color .25s}
+.modal .close:hover{background:var(--violet);border-color:var(--violet);color:#fff}
+.modal h2{font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;line-height:1;margin:0 0 18px;padding-right:44px}
+.modal p{font-size:15px;line-height:1.6;color:var(--body);margin:0 0 14px}
+.modal a{color:var(--violet)}
+.modal form{margin-top:22px}
+.modal .field{margin:0 0 18px}
+.modal .field:not(.check)>label{display:block;font:500 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.modal input[type=text],.modal input[type=email],.modal input[type=url],.modal select,.modal textarea{display:block;width:100%;min-width:0;max-width:100%;font:15px/1.4 var(--sans);padding:13px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.modal select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.modal textarea{min-height:112px;resize:vertical}
+.modal input:focus,.modal select:focus,.modal textarea:focus{outline:2px solid var(--violet);outline-offset:-1px;border-color:var(--violet)}
+.modal input:disabled{background:#EEECE6;color:var(--muted)}
+.modal .field.check{display:flex;gap:10px;align-items:flex-start}
+.modal .check input{accent-color:var(--violet);width:17px;height:17px;margin:2px 0 0;flex:none}
+.modal .check label{font:400 14px/1.5 var(--sans);color:var(--body);letter-spacing:0;text-transform:none}
+.modal .checkbox-row{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:4px}
+.modal .checkbox-row .field.check{margin:0}
+.modal .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.modal .btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;background:var(--ink);color:#fff;border:0;font:600 14px/1 var(--sans);cursor:pointer;transition:background .25s;margin-top:6px}
+.modal .btn:hover:not(:disabled){background:var(--violet)}
+.modal .btn:disabled{opacity:.5;cursor:default}
+.modal .formnote{font-size:13px;line-height:1.55;color:var(--muted)}
+.modal [data-err]{color:#B3261E;margin-top:12px}
+.modal .done{padding:6px 0 0}
+.modal .tick{width:56px;height:56px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+.modal .dlg{font-weight:800;font-size:28px;letter-spacing:-.03em;margin:0 0 10px}
+.modal .routes{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:22px}
+.modal .route{display:block;width:100%;text-align:left;background:#fff;border:0;padding:22px 20px;cursor:pointer;text-decoration:none;color:var(--ink);font:inherit;transition:background .25s,color .25s}
+.modal .route:hover,.modal .route:focus-visible{background:var(--violet);color:#fff;outline:none}
+.modal .route:hover .rd,.modal .route:focus-visible .rd,.modal .route:hover .rd span{color:rgba(255,255,255,.88)!important}
+.modal .rk{font-weight:700;font-size:16px;letter-spacing:-.01em;margin-bottom:8px}
+.modal .rd{font-size:13.5px;line-height:1.5;color:var(--body)}
+.modal .ibtn{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid currentColor;background:none;color:var(--violet);font:600 11px/1 var(--sans);margin-left:8px;cursor:pointer;vertical-align:1px;text-transform:none}
+.modal .infopop{background:#fff;border-left:2px solid var(--violet);padding:14px 16px 4px;margin:6px 0 12px}
+.modal .infopop p{font-size:13.5px}
+.modal .blocker{background:#fff;border-left:3px solid #B3261E;padding:14px 16px;margin-top:12px;font-size:14px;line-height:1.55;color:var(--body)}
+.modal .bk{display:block;font-weight:700;color:#B3261E;margin-bottom:6px}
+@media (max-width:620px){.modal{padding:0}.modal .dialog{min-height:100%;padding:56px 20px 32px}.modal .checkbox-row,.modal .routes{grid-template-columns:1fr}}
+</style>
 <meta property="og:title" content="Custorian: the standard for child digital safety, owned by no one">
 <meta property="og:description" content="An open, auditable standard for children's digital safety, structurally independent of the platforms it measures.">
 <meta property="og:image" content="https://custorian.org/og-image.png">
@@ -13,921 +76,199 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Custorian">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/custorian-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="foundation.css?v=9be3b889">
-<link rel="stylesheet" href="sidetabs.css?v=2fdf89dd">
-<style>
-
-  /* BRAND FONT MODE (Brand Kit v1.0, Inter only). Preview toggle, remove before ship. */
-  body { font-size:16.5px; line-height:1.62; }
-  .hero h1 { font-weight:700; letter-spacing:-.045em; line-height:1.0; }
-  .hero .lede, .intro { font-weight:400; letter-spacing:-.011em; }
-  h2 { font-weight:650; letter-spacing:-.032em; }
-  .stat .n { font-weight:650; letter-spacing:-.04em; }
-  body {
-    background:var(--paper); color:var(--body);
-    font-family:var(--serif); font-size:17.5px; line-height:1.68;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  .topbar { border-bottom:1px solid var(--hair); background:var(--paper); position:sticky; top:0; z-index:60; }
-  .topbar .right { display:flex; align-items:center; gap:18px; }
-  .topbar a.back { font-family:var(--sans); font-size:12.5px; color:var(--muted); text-decoration:none; }
-  .shell { max-width:1180px; margin:0 auto; padding:0 32px 84px; }
-
-  /* HERO, full-bleed black, as on the live site */
-  .herowrap { background:#000; color:#fff; }
-  .hero-alliance { position:absolute; top:44px; right:32px; display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:0; background:var(--violet, #5B41C2); color:#fff; border:1px solid var(--violet-l, #9B7CFF); font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.01em; text-decoration:none; transition:background .15s, border-color .15s; }
-  .hero-alliance:hover, .hero-alliance:focus-visible { background:#000; color:#fff; border-color:var(--violet-l, #9B7CFF); }
-  .hero-main { display:flex; flex-direction:column; align-items:center; }
-  @media (max-width:900px) { .hero-alliance { position:static; margin:0 auto 24px; font-size:12.5px; padding:8px 13px; } }
-  .hero { max-width:1180px; margin:0 auto; padding:110px 32px 104px; text-align:center;
-          display:flex; flex-direction:column; align-items:center; position:relative; }
-  /* Animated mark, top left of the hero. Same pulse-sweep as the top bar, larger and in violet. */
-  .hero-mark { position:absolute; top:38px; left:32px; line-height:0; }
-  .hero-mark .logo-mark { width:66px; height:66px; }
-  .hero-mark .logo-mark .outer { fill:var(--violet-l); }
-  .hero-mark .logo-mark .inner { fill:#fff; }
-  @media (max-width:900px) { .hero-mark { top:26px; left:24px; } .hero-mark .logo-mark { width:46px; height:46px; } }
-  @media (max-width:560px) { .hero-mark { display:none; } }
-  .hero .eyebrow { color:rgba(255,255,255,.45); letter-spacing:.42em; }
-  .hero h1 {
-    font-family:var(--sans); font-weight:900; text-transform:uppercase;
-    font-size:clamp(42px,8.6vw,132px); line-height:.92; letter-spacing:-.028em;
-    color:#fff; max-width:16ch; margin-bottom:34px;
-  }
-  .hero h1 em { font-style:normal; color:var(--violet-l); }
-  .hero .lede { font-size:clamp(17px,1.9vw,21px); line-height:1.6; max-width:58ch; font-weight:300; color:rgba(255,255,255,.78); }
-  .hero .lede b { font-weight:600; color:#fff; }
-  .hero .btnrow { justify-content:center; margin:40px 0 0; }
-  .hero .btn.white { background:#fff; color:#000; border:1px solid #fff; }
-  .hero .btn.white:hover { background:var(--violet); color:#fff; border-color:var(--violet); }
-  .hero .btn.ghost { color:#fff; border-color:rgba(255,255,255,.34); }
-  .hero .btn.ghost:hover { background:#fff; color:#000; border-color:#fff; }
-
-  /* SECTIONS */
-  section { padding:44px 0; border-top:1px solid var(--hair); }
-  section:first-of-type { border-top:none; }
-  h2 { font-family:var(--serif); font-weight:400; font-size:clamp(29px,3.4vw,38px); line-height:1.16; letter-spacing:-.02em; color:var(--ink); margin-bottom:14px; }
-  p { margin-bottom:20px; max-width:72ch; }
-  .intro { font-size:19.5px; line-height:1.6; font-weight:300; margin-bottom:26px; max-width:64ch; }
-  .note { font-size:14.5px; color:var(--muted); line-height:1.6; max-width:76ch; }
-
-  /* STATS */
-  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:8px 0 22px; }
-  .stat { background:var(--card); padding:28px 22px; }
-  .stat .n { font-family:var(--serif); font-size:clamp(40px,5vw,58px); font-weight:300; letter-spacing:-.04em; color:var(--violet); line-height:1; display:block; margin-bottom:10px; font-variant-numeric:tabular-nums; }
-  .stat .l { font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
-  a.stat.link { text-decoration:none; display:block; transition:background .18s ease; }
-  a.stat.link .l { transition:color .18s ease; }
-  a.stat.link .l::after {
-    content:" \2193"; font-weight:700; color:var(--violet);
-    opacity:0; transition:opacity .18s ease;
-  }
-  a.stat.link:hover, a.stat.link:focus-visible { background:rgba(91,65,194,.05); outline:none; }
-  a.stat.link:hover .l, a.stat.link:focus-visible .l { color:var(--violet); }
-  a.stat.link:hover .l::after, a.stat.link:focus-visible .l::after { opacity:1; }
-
-  /* DOMAIN TABLE */
-  table.dom { width:100%; border-collapse:collapse; margin:28px 0 14px; }
-  table.dom th { font-family:var(--sans); font-size:11.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); text-align:left; padding:0 12px 10px 0; border-bottom:1px solid var(--line); }
-  table.dom th.r, table.dom td.r { text-align:right; padding-right:0; }
-  table.dom td { padding:12px 12px 12px 0; border-bottom:1px solid var(--hair); font-size:16.5px; color:var(--ink); }
-  table.dom td.c { font-family:var(--mono); font-size:12.5px; color:var(--violet-l); width:58px; }
-  table.dom td.r { font-family:var(--mono); font-size:14.5px; color:var(--ink); }
-  table.dom tr.tot td { border-bottom:none; border-top:1px solid var(--line); font-weight:600; padding-top:14px; }
-
-  /* CHIPS */
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 10px; }
-  h3.grp { font-family:var(--sans); font-weight:600; font-size:14px; color:var(--ink); margin:34px 0 3px; letter-spacing:-.005em; }
-  .grpnote { margin-bottom:0; }
-  .grpnote + .chips { margin-top:12px; }
-  .chip { font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.04em; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:100px; padding:7px 15px; }
-  .chip.soft { color:var(--muted); font-weight:500; }
-  .chip .sub { font-family:var(--mono); font-size:10.5px; color:var(--violet-l); margin-left:7px; }
-
-  .chips.profiles { position:relative; }
-  .chips.profiles .chip, .chips.linked .chip {
-    cursor:pointer; font:inherit; font-family:var(--sans); font-size:12.5px; font-weight:600;
-    letter-spacing:.04em; appearance:none; text-decoration:none;
-    transition:background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
-  }
-  .chips.profiles .chip:hover, .chips.linked .chip:hover,
-  .chips.profiles .chip[aria-expanded="true"],
-  .chips.linked .chip:focus-visible {
-    background:var(--violet); border-color:var(--violet); color:#fff;
-    box-shadow:0 2px 10px rgba(91,65,194,.22); outline:none;
-  }
-  .chips.profiles .chip:hover .sub, .chips.linked .chip:hover .sub,
-  .chips.profiles .chip[aria-expanded="true"] .sub,
-  .chips.linked .chip:focus-visible .sub { color:rgba(255,255,255,.72); }
-
-  .profile-pop {
-    position:absolute; z-index:40; width:min(360px, 92%);
-    background:var(--card); border:1px solid var(--line); border-left:2px solid var(--violet);
-    border-radius:3px; box-shadow:0 12px 34px rgba(14,14,16,.14);
-    padding:17px 40px 17px 20px;
-    font-family:var(--serif); font-size:15.5px; line-height:1.55; color:var(--body);
-    opacity:0; visibility:hidden; transform:translateY(-5px);
-    transition:opacity .16s ease, transform .16s ease, visibility .16s;
-  }
-  .profile-pop { font-family:var(--sans); font-size:15px; letter-spacing:-.006em; }
-  .profile-pop.open { opacity:1; visibility:visible; transform:translateY(0); }
-  .profile-pop .ttl { font-family:var(--sans); font-weight:600; font-size:14.5px; color:var(--ink); margin-bottom:6px; letter-spacing:0; }
-  .profile-pop .ttl .code { font-family:var(--mono); font-size:10.5px; color:var(--violet-l); margin-left:8px; font-weight:400; }
-  .profile-pop .x {
-    position:absolute; top:9px; right:10px; background:none; border:none; cursor:pointer;
-    color:var(--muted); font-size:15px; line-height:1; padding:5px 7px; border-radius:3px;
-  }
-  .profile-pop .x:hover { color:var(--ink); background:rgba(0,0,0,.05); }
-  .chips.profiles .chip:hover {
-    background:var(--violet); border-color:var(--violet); color:#fff;
-    box-shadow:0 2px 10px rgba(91,65,194,.22);
-  }
-  .chips.profiles .chip:hover .sub { color:rgba(255,255,255,.72); }
-
-  /* HARMS */
-  ul.harms { list-style:none; counter-reset:h; margin:26px 0 0; column-count:2; column-gap:44px; }
-  ul.harms li { counter-increment:h; break-inside:avoid; position:relative; padding:12px 0 12px 42px; border-top:1px solid var(--hair); font-size:16.5px; color:var(--ink); }
-  ul.harms li::before { content:counter(h,decimal-leading-zero); position:absolute; left:0; top:14px; font-family:var(--mono); font-size:11px; color:var(--violet-l); }
-
-
-  /* Harms: a purple rule draws itself through each item as the list scrolls in. */
-  ul.harms .harm {
-    background:none; border:0; padding:0; margin:0; font:inherit; color:inherit;
-    text-align:left; cursor:pointer; display:block; width:100%;
-  }
-  ul.harms .harm:focus-visible { outline:2px solid var(--violet); outline-offset:3px; border-radius:2px; }
-  ul.harms li .txt {
-    display:inline;
-    background-image:linear-gradient(var(--violet), var(--violet));
-    background-repeat:no-repeat;
-    background-position:0 58%;
-    background-size:0% 2px;
-    transition:background-size .5s cubic-bezier(.22,.7,.3,1);
-  }
-  ul.harms .harm:hover .txt, ul.harms .harm:focus-visible .txt { background-size:100% 2px; }
-  @media (prefers-reduced-motion: reduce) { ul.harms li .txt { transition:none; } }
-
-
-  /* Full-bleed band, to break the paper rhythm */
-  .band { background:var(--ink); color:#fff; margin-top:0; }
-  .band .inner { max-width:1180px; margin:0 auto; padding:56px 32px; }
-  .band .sectnum { color:rgba(255,255,255,.4); }
-  .band h2 { color:#fff; }
-  .band .intro { color:rgba(255,255,255,.72); }
-
-  /* Chain diagram */
-  .chain { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:36px 0 10px; }
-  .link { position:relative; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.14); border-radius:4px; padding:22px 20px 20px; }
-  .link .k { font-family:var(--mono); font-size:10.5px; color:var(--violet-l); letter-spacing:.1em; display:block; margin-bottom:12px; }
-  .link .t { font-family:var(--sans); font-weight:600; font-size:15.5px; color:#fff; margin-bottom:7px; }
-  .link .d { font-size:14.5px; line-height:1.5; color:rgba(255,255,255,.66); }
-  .link::after { content:''; position:absolute; right:-9px; top:50%; width:8px; height:1px; background:rgba(255,255,255,.28); }
-  .link:last-child::after { display:none; }
-  /* Domain bar chart */
-  .chart { margin:30px 0 8px; }
-  .chart .row { display:grid; grid-template-columns:54px 1fr 40px; align-items:center; gap:14px; padding:7px 0; }
-  .chart .code { display:block; font-family:var(--mono); font-size:11.5px; color:var(--violet-l); }
-  .chart .barwrap { position:relative; display:block; }
-  .chart .name { display:block; font-family:var(--sans); font-size:13.5px; color:var(--ink); margin-bottom:5px; line-height:1.3; }
-  .chart .track { display:block; height:14px; background:rgba(14,14,16,.055); border-radius:0 3px 3px 0; }
-  .chart .bar { display:block; height:14px; background:var(--violet); border-radius:0 3px 3px 0; width:0; transition:width .85s cubic-bezier(.22,.7,.3,1); }
-  .chart.drawn .bar { width:var(--w); }
-  .chart .val { display:block; font-family:var(--mono); font-size:13.5px; color:var(--ink); text-align:right; }
-  .chart .foot { font-family:var(--sans); font-size:12px; color:var(--muted); margin-top:14px; display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:12px; }
-  @media (prefers-reduced-motion: reduce) { .chart .bar { transition:none; } }
-
-
-  @media (max-width:900px) {
-    .chain, .levels { grid-template-columns:1fr; }
-    .link::after { display:none; }
-    .band .inner { padding:40px 20px; }
-  }
-
-
-  /* Vision / mission / values */
-
-
-  /* Anchors plotted on a grid */
-  /* Authority quadrant.
-     x = who the instrument binds, y = whether it is in force.
-     Only the top-right quadrant can be the sole authority for a control.
-     Palette validated light/all-pairs: violet #5B41C2, amber #9A6700, blue #1A7FB5. */
-  .quadwrap { margin:34px 0 0; }
-  .quad {
-    position:relative; aspect-ratio:2.05/1; min-height:400px; max-height:540px;
-    border:1px solid var(--line); background:var(--card);
-    background-image:
-      linear-gradient(to right, rgba(14,14,16,.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(14,14,16,.035) 1px, transparent 1px);
-    background-size:8.333% 12.5%;
-  }
-  /* The two dividing axes. */
-  .quad .ax { position:absolute; background:rgba(14,14,16,.2); }
-  .quad .ax.v { left:50%; top:0; bottom:0; width:1px; }
-  .quad .ax.h { top:50%; left:0; right:0; height:1px; }
-
-  .quad .ql {
-    position:absolute; font-family:var(--sans); font-size:11px; font-weight:650;
-    letter-spacing:.13em; text-transform:uppercase; color:var(--muted); pointer-events:none;
-  }
-  .quad .ql b { display:block; font-size:11.5px; letter-spacing:.13em; }
-  .quad .ql.tr { top:14px; right:16px; text-align:right; color:var(--violet); }
-  .quad .ql.tl { top:14px; left:16px; }
-  .quad .ql.br { bottom:14px; right:16px; text-align:right; }
-  .quad .ql.bl { bottom:14px; left:16px; }
-  .quad .ql small {
-    display:block; font-family:var(--sans); font-size:10.5px; font-weight:400;
-    letter-spacing:.02em; text-transform:none; color:var(--muted); margin-top:3px; max-width:19ch;
-  }
-  .quad .ql.tr small { margin-left:auto; }
-
-  /* Axis names, outside the plot box. */
-  .quadx, .quady {
-    font-family:var(--sans); font-size:11px; font-weight:650;
-    letter-spacing:.13em; text-transform:uppercase; color:var(--muted);
-  }
-  .quadx { display:flex; justify-content:space-between; margin-top:9px; }
-  .quady { display:flex; flex-direction:column; justify-content:space-between; align-items:center; }
-  .quady span { writing-mode:vertical-rl; transform:rotate(180deg); }
-  .quadgrid { display:grid; grid-template-columns:auto 1fr; gap:0 11px; }
-
-  /* A plotted instrument. */
-  .quad .pt {
-    position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);
-    display:flex; align-items:center; gap:7px; text-decoration:none; white-space:nowrap;
-    padding:3px 7px 3px 4px; border-radius:3px; background:rgba(252,252,251,.82);
-    opacity:0; transition:opacity .45s ease, background .18s ease, box-shadow .18s ease;
-  }
-  .quad.plotted .pt { opacity:1; }
-  .quad .pt i {
-    width:9px; height:9px; border-radius:50%; flex:none;
-    background:var(--c); border:1.5px solid var(--c);
-  }
-  .quad .pt.hollow i { background:transparent; border-style:dashed; }
-  .quad .pt span {
-    font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.2;
-  }
-  .quad .pt em {
-    font-family:var(--mono); font-style:normal; font-size:10px; color:var(--muted); margin-left:2px;
-  }
-  .quad .pt:hover, .quad .pt:focus-visible {
-    background:#fff; box-shadow:0 2px 12px rgba(14,14,16,.12); outline:none; z-index:3;
-  }
-  .quad .pt:hover span, .quad .pt:focus-visible span { color:var(--c); }
-
-  /* Right-hand points label to the left so they never run off the box. */
-  .quad .pt.flip { flex-direction:row-reverse; padding:3px 4px 3px 7px; }
-
-  .plotkey { display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:18px; font-family:var(--sans); font-size:12.5px; color:var(--muted); }
-  .plotkey span { display:flex; align-items:center; gap:9px; }
-  .plotkey i { width:9px; height:9px; border-radius:50%; background:var(--c,var(--violet)); border:1.5px solid var(--c,var(--violet)); flex:none; }
-  .plotkey i.hollow { background:transparent; border-style:dashed; }
-  @media (prefers-reduced-motion: reduce) { .quad .pt { transition:none; } }
-  @media (max-width:760px) {
-    .quad { aspect-ratio:auto; min-height:560px; }
-    .quad .pt span { font-size:11.5px; }
-    .quad .ql small { display:none; }
-  }
-
-
-  /* Jurisdictional coverage */
-  .cov { margin:26px 0 10px; }
-  .covbar { height:10px; background:rgba(14,14,16,.06); border-radius:2px; overflow:hidden; }
-  .covbar i { display:block; height:100%; width:0; background:var(--violet); border-radius:2px;
-              transition:width .9s cubic-bezier(.22,.7,.3,1); }
-  .cov.filled .covbar i { width:var(--p); }
-  .covmeta { display:flex; justify-content:space-between; font-family:var(--sans); font-size:12px;
-             color:var(--muted); margin-top:9px; letter-spacing:.02em; }
-  .covgroups { display:grid; grid-template-columns:1fr 2fr; gap:34px; margin-top:28px; }
-  .covgrp .lbl { font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.13em;
-                 text-transform:uppercase; color:var(--muted); margin-bottom:13px;
-                 padding-bottom:9px; border-bottom:1px solid var(--line); }
-  .covgrp.now .lbl { color:var(--violet); border-bottom-color:rgba(91,65,194,.35); }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px,1fr)); gap:10px; }
-  .tile { border:1px solid var(--line); border-radius:3px; padding:15px 14px 13px; background:var(--card);
-          opacity:0; transform:translateY(7px);
-          transition:opacity .4s ease, transform .4s cubic-bezier(.2,.75,.3,1); }
-  .cov.filled .tile { opacity:1; transform:none; }
-  .tile.on { background:var(--violet); border-color:var(--violet); }
-  .tile .cc { font-family:var(--mono); font-size:19px; font-weight:500; color:var(--ink); display:block; line-height:1; }
-  .tile.on .cc { color:#fff; }
-  .tile .nm { font-family:var(--sans); font-size:11.5px; color:var(--muted); display:block; margin-top:8px; line-height:1.3; }
-  .tile.on .nm { color:rgba(255,255,255,.75); }
-  /* Drafted but unverified: amber #9A6700, from the validated quadrant palette. */
-  .tile.draft { border-style:dashed; border-color:rgba(154,103,0,.45); background:rgba(154,103,0,.035); }
-  .tile.draft .cc { color:#9A6700; }
-  .covgrp.draft .lbl { color:#9A6700; border-bottom-color:rgba(154,103,0,.35); }
-  .covgroups.three { grid-template-columns:1fr 3fr; }
-  .tile .st {
-    font-family:var(--sans); font-size:9.5px; font-weight:650; letter-spacing:.1em;
-    text-transform:uppercase; display:block; margin-top:7px;
-  }
-  .tile.on .st { color:rgba(255,255,255,.72); }
-  .tile.draft .st { color:#9A6700; }
-  /* Jurisdiction map. Same build as the dashboard map on /intermediary-watch:
-     d3-geo geoNaturalEarth1 fitted to 960x470, world-atlas countries, the same
-     overseas-territory exclusions (so French Guiana does not colour South America),
-     white hairline strokes and a sequential violet ramp. Paths are pre-generated and
-     inlined, so the page carries no d3 or topojson at runtime. */
-  .wmapwrap { position:relative; margin:26px 0 0; padding:16px 14px; border:1px solid var(--line); background:var(--card); }
-  .wmap { display:block; width:100%; height:auto; }
-  .wmap path { stroke:#fff; stroke-width:.6; transition:opacity .15s ease; }
-  .wmap .base path { fill:#E9EAED; }
-  .wmap .dra  path { fill:#B3A5E3; }
-  .wmap .ver  path { fill:var(--violet); }
-  .wmap path:hover { opacity:.72; }
-  .wmap .mk { stroke:#fff; stroke-width:1.5; }
-  .wmap .mkg.ver .mk { fill:var(--violet); }
-  .wmap .mkg.dra .mk { fill:#8C79D6; }
-  .wmap .mkl { font-family:var(--sans); font-size:11px; font-weight:600; fill:var(--body); }
-  .maptip {
-    position:fixed; z-index:80; pointer-events:none; display:none;
-    background:var(--ink); color:#fff; border-radius:4px; padding:7px 11px;
-    font-family:var(--sans); font-size:12px; line-height:1.35; box-shadow:0 6px 20px rgba(14,14,16,.28);
-  }
-  .maptip b { display:block; font-weight:650; }
-  .maptip i { font-style:normal; color:rgba(255,255,255,.66); }
-  .maplegend { display:flex; flex-wrap:wrap; gap:7px 20px; align-items:center; margin-top:14px;
-    font-family:var(--sans); font-size:11.5px; color:var(--muted); }
-  .maplegend > b { font-weight:650; color:var(--ink); font-size:11.5px; }
-  .maplegend > span { display:flex; align-items:center; gap:7px; }
-  .maplegend em { width:12px; height:12px; border-radius:2px; border:1px solid rgba(14,14,16,.1); flex:none; }
-  @media (max-width:900px) { .covgroups { grid-template-columns:1fr; gap:26px; } }
-  @media (prefers-reduced-motion: reduce) { .covbar i, .tile { transition:none; } }
-
-
-  /* Certification levels */
-  .levels { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:34px 0 12px; }
-  .level {
-    background:var(--card); border:1px solid var(--line); border-top:4px solid var(--m);
-    border-radius:4px; padding:30px 24px 24px; text-align:center;
-  }
-  /* One hue, three steps, light to dark: the levels are ordered, so a sequential
-     ramp is the right encoding. Lightness strictly decreasing (.180 > .099 > .036)
-     and every step clears 4.5:1 as text on the card, because --m colours the wordmark. */
-  .level.b { --m:#7C63D4; --mbg:rgba(124,99,212,.10); }
-  .level.s { --m:#5B41C2; --mbg:rgba(91,65,194,.10); }
-  .level.g { --m:#39257A; --mbg:rgba(57,37,122,.10); }
-  .level .disc {
-    width:60px; height:60px; border-radius:50%; margin:0 auto 14px;
-    display:flex; align-items:center; justify-content:center;
-    background:var(--mbg); border:2px solid var(--m);
-    font-family:var(--mono); font-size:23px; font-weight:500; color:var(--m);
-    transform:scale(.82); opacity:0;
-    transition:transform .5s cubic-bezier(.2,.8,.25,1.1), opacity .4s ease;
-  }
-  .levels.shown .disc { transform:scale(1); opacity:1; }
-  .level .metal {
-    display:block; font-family:var(--sans); font-size:16px; font-weight:700;
-    letter-spacing:.2em; text-transform:uppercase; color:var(--m); margin-bottom:6px;
-  }
-  .level .n { font-family:var(--sans); font-weight:600; font-size:15px; color:var(--ink); margin-bottom:14px; }
-  .level .d { font-size:15px; line-height:1.55; color:var(--body); text-align:left; }
-  .level .vlop {
-    font-family:var(--sans); font-size:12px; color:var(--muted); text-align:left;
-    margin-top:14px; padding-top:12px; border-top:1px solid var(--hair);
-  }
-  @media (max-width:900px) { .levels { grid-template-columns:1fr; } }
-  @media (prefers-reduced-motion: reduce) { .level .disc { transition:none; } }
-
-
-  ol.steps { list-style:none; counter-reset:st; margin:26px 0 0; }
-  ol.steps li { counter-increment:st; position:relative; padding:20px 0 20px 52px; border-top:1px solid var(--hair); }
-  ol.steps li:last-child { border-bottom:1px solid var(--hair); }
-  ol.steps li::before { content:counter(st,decimal-leading-zero); position:absolute; left:0; top:22px; font-family:var(--mono); font-size:11px; color:var(--violet-l); }
-  ol.steps strong { display:block; font-family:var(--sans); font-size:15px; margin-bottom:4px; }
-
-
-  /* Dark-band variants */
-  .band .note { color:rgba(255,255,255,.55); }
-  .band .note strong { color:#fff; }
-  .band .note a { color:var(--violet-l); }
-  .band ul.harms li { border-top-color:rgba(255,255,255,.13); color:rgba(255,255,255,.92); }
-  .band ul.harms li::before { color:var(--violet-l); }
-  .band ul.harms li .txt { background-image:linear-gradient(var(--violet-l), var(--violet-l)); }
-  .band ol.steps li { border-top-color:rgba(255,255,255,.13); color:rgba(255,255,255,.78); }
-  .band ol.steps li:last-child { border-bottom-color:rgba(255,255,255,.13); }
-  .band ol.steps li::before { color:var(--violet-l); }
-  .band ol.steps strong { color:#fff; }
-  .band .callout { background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.14);
-                   border-left-color:var(--violet-l); color:rgba(255,255,255,.78); }
-  .band .callout strong { color:#fff; }
-  .band .btn { background:#fff; color:#000; }
-  .band .btn:hover { background:var(--violet); color:#fff; }
-
-  .modal .dialog .cat {
-    display:inline-block; font-family:var(--sans); font-size:10.5px; font-weight:600;
-    letter-spacing:.11em; text-transform:uppercase; color:var(--violet);
-    border:1px solid rgba(91,65,194,.3); border-radius:100px; padding:3px 10px; margin-bottom:14px;
-  }
-  .modal .dialog .fld { margin-bottom:17px; }
-  .modal .dialog .fld .k {
-    font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.13em;
-    text-transform:uppercase; color:var(--muted); margin-bottom:5px;
-  }
-  .modal .dialog .fld .v { font-size:16px; line-height:1.55; color:var(--body); }
-  .modal .dialog .statbox {
-    background:var(--paper); border:1px solid var(--line); border-left:2px solid var(--violet);
-    border-radius:3px; padding:16px 18px; margin:20px 0 6px;
-  }
-  .modal .dialog .statbox .v { font-size:16.5px; color:var(--ink); line-height:1.5; }
-  .modal .dialog .statbox .src { font-family:var(--sans); font-size:12.5px; color:var(--muted); margin-top:9px; }
-  .modal .dialog .statbox .src a { color:var(--violet); text-decoration:none; }
-  .modal .dialog .disclaim {
-    font-size:13px; line-height:1.55; color:var(--muted);
-    border-top:1px solid var(--hair); margin-top:20px; padding-top:14px;
-  }
-
-  /* CALLOUT + CTA */
-  .callout { background:var(--card); border:1px solid var(--line); border-left:2px solid var(--violet); padding:24px 28px; margin:30px 0; font-size:16.5px; line-height:1.6; max-width:76ch; }
-  .btn { display:inline-block; font-family:var(--sans); font-size:14px; font-weight:600; background:var(--violet); color:#fff; text-decoration:none; padding:13px 26px; border-radius:2px; border:1px solid transparent; line-height:normal; cursor:pointer; -webkit-appearance:none; appearance:none; }
-  .btn.ghost { background:none; color:var(--violet); border:1px solid rgba(91,65,194,.35); }
-  .btn.ghost:hover { background:var(--violet); color:#fff; }
-  .btnrow { display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 16px; }
-
-  /* RESEARCH CAROUSEL */
-  .rschwrap { margin:30px 0 0; }
-  .rschhead { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:14px; }
-  .rschnav { display:flex; gap:7px; flex:none; }
-  .rschnav button {
-    width:34px; height:34px; border-radius:50%; cursor:pointer;
-    background:none; border:1px solid var(--line); color:var(--ink);
-    font-size:14px; line-height:1; display:flex; align-items:center; justify-content:center;
-    transition:background .16s ease, border-color .16s ease, color .16s ease, opacity .16s ease;
-  }
-  .rschnav button:hover:not(:disabled) { background:var(--violet); border-color:var(--violet); color:#fff; }
-  .rschnav button:disabled { opacity:.3; cursor:default; }
-  .rsch {
-    display:flex; gap:1px; background:var(--line); border:1px solid var(--line);
-    /* Neither scroll-snap-type nor CSS scroll-behavior: snapping fought the
-       programmatic scroll, and a smooth scroll silently does nothing whenever the
-       browser is not running animation frames. The arrows set scrollLeft directly. */
-    overflow-x:auto;
-    scrollbar-width:none; -ms-overflow-style:none;
-  }
-  .rsch::-webkit-scrollbar { display:none; }
-  .rsch > div {
-    flex:0 0 clamp(240px, 31%, 330px);
-    background:var(--card); padding:22px 21px 20px; display:flex; flex-direction:column;
-  }
-  .rsch .st {
-    font-family:var(--sans); font-size:10px; font-weight:650; letter-spacing:.13em;
-    text-transform:uppercase; margin-bottom:10px; align-self:flex-start;
-    padding:3px 7px; border-radius:2px;
-  }
-  .rsch .st.pub  { color:#1F6B4A; background:rgba(31,107,74,.09); }
-  .rsch .st.dev  { color:#8A5A00; background:rgba(138,90,0,.1); }
-  .rsch .st.gate { color:var(--violet); background:rgba(91,65,194,.09); }
-  .rsch h3 { font-family:var(--sans); font-size:15.5px; font-weight:600; color:var(--ink); margin:0 0 8px; letter-spacing:-.005em; }
-  .rsch p { font-size:14px; line-height:1.55; color:var(--body); margin:0; flex:1; }
-  .rsch a.more {
-    font-family:var(--sans); font-size:13px; font-weight:600; color:var(--violet);
-    text-decoration:none; margin-top:13px; align-self:flex-start;
-  }
-  .rsch a.more:hover { color:var(--ink); }
-  .rschdots { display:flex; gap:6px; justify-content:center; margin-top:14px; }
-  .rschdots button {
-    width:7px; height:7px; padding:0; border-radius:50%; cursor:pointer;
-    background:rgba(14,14,16,.16); border:none; transition:background .18s ease, width .18s ease;
-  }
-  .rschdots button[aria-current="true"] { background:var(--violet); width:20px; border-radius:4px; }
-  @media (max-width:700px) { .rsch > div { flex-basis:78%; } }
-
-  /* Collaborators band. A compact black strip rather than a full violet section: the
-     marks are the content, so the band gives them room and nothing else. Each tile is a
-     square button; clicking it opens the panel underneath with what the relationship
-     actually is and what stage it has reached. Nothing here is an endorsement, and the
-     small print says so. */
-  .band.compact .inner { padding:44px 32px; }
-  .band.compact h2 { font-size:clamp(23px,2.6vw,29px); margin-bottom:8px; }
-  .band.compact .intro { font-size:15.5px; max-width:62ch; }
-  .collabwrap { margin:24px 0 0; }
-  /* Flex rather than a stretch grid: the tiles stay the same square at any count, so
-     three marks do not become three enormous panels. */
-  .collab { display:flex; flex-wrap:wrap; gap:12px; }
-  .ctile {
-    width:144px; aspect-ratio:1 / 1; cursor:pointer;
-    background:#fff; border:1px solid #fff; border-radius:10px; padding:14px;
-    display:flex; align-items:center; justify-content:center; text-align:center;
-    font:inherit; transition:transform .18s ease, box-shadow .18s ease, outline-color .18s ease;
-    outline:2px solid transparent; outline-offset:3px;
-  }
-  .ctile:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.35); }
-  .ctile[aria-expanded="true"] { outline-color:#fff; }
-  .ctile:focus-visible { outline-color:#fff; }
-  .ctile img { max-width:100%; max-height:70px; object-fit:contain; }
-  .cinfo {
-    margin-top:16px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2);
-    border-radius:10px; padding:20px 22px; color:#fff; max-width:70ch;
-  }
-  .cinfo .hd { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
-  .cinfo .nm { font-family:var(--sans); font-weight:600; font-size:16px; color:#fff; }
-  .cinfo .body { font-size:14.5px; line-height:1.6; color:rgba(255,255,255,.86); margin:0; }
-  .cstatus {
-    font-family:var(--sans); font-size:10px; font-weight:650; letter-spacing:.13em;
-    text-transform:uppercase; padding:4px 9px; border-radius:3px; white-space:nowrap;
-    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); color:#fff;
-  }
-  /* The caveat is load-bearing, so it is white rather than a grey that reads as skippable. */
-  .band.compact .note { color:rgba(255,255,255,.74); font-size:12.5px; line-height:1.65; max-width:78ch; }
-  .band.compact .note a { color:#fff; }
-  @media (max-width:520px) { .ctile { width:calc(50% - 6px); } }
-
-  /* Heading variants, replacing twelve inline style attributes across the pages. */
-  h3.lead { font-family:var(--sans); font-weight:600; font-size:16.5px; margin:40px 0 4px; scroll-margin-top:90px; }
-  h2.accent { color:var(--violet); }
-  h3.dlg { font-family:var(--sans); font-size:18px; margin-bottom:8px; }
-
-  /* MODAL */
-  .modal { position:fixed; inset:0; z-index:200; display:none; }  /* above the side rail (110) */
-  .modal.open { display:block; }
-  .modal .backdrop { position:absolute; inset:0; background:rgba(14,14,16,.58); }
-  .modal .dialog {
-    position:relative; width:min(620px, calc(100% - 40px)); margin:5vh auto; max-height:90vh; overflow:auto;
-    background:var(--card); border:1px solid var(--line); border-radius:4px;
-    box-shadow:0 26px 70px rgba(14,14,16,.3); padding:34px 36px 32px;
-  }
-  .modal h2 { font-size:clamp(25px,3vw,32px); margin-bottom:12px; }
-  .modal .close {
-    position:absolute; top:12px; right:14px; background:none; border:none; cursor:pointer;
-    color:var(--muted); font-size:17px; line-height:1; padding:7px 9px; border-radius:3px;
-  }
-  .modal .close:hover { color:var(--ink); background:rgba(0,0,0,.05); }
-  .ibtn {
-    display:inline-flex; align-items:center; justify-content:center;
-    width:17px; height:17px; margin-left:6px; vertical-align:middle;
-    border:1px solid var(--violet); border-radius:50%; background:none; cursor:pointer;
-    font-family:var(--sans); font-size:11px; font-weight:700; font-style:italic;
-    line-height:1; color:var(--violet); padding:0;
-  }
-  .ibtn:hover, .ibtn:focus-visible { background:var(--violet); color:#fff; outline:none; }
-  .infopop {
-    margin-top:8px; padding:13px 15px; border-radius:3px;
-    background:rgba(91,65,194,.05); border:1px solid rgba(91,65,194,.22);
-    font-family:var(--sans); font-size:13.5px; line-height:1.55; color:var(--body);
-  }
-  .infopop p { margin:0 0 8px; font-size:13.5px; line-height:1.55; }
-  .infopop p:last-child { margin-bottom:0; }
-  .infopop strong { color:var(--ink); }
-  .blocker {
-    margin-top:12px; padding:15px 17px; border-radius:3px;
-    background:rgba(180,35,35,.05); border:1px solid rgba(180,35,35,.3); border-left:3px solid #B42323;
-    font-family:var(--sans); font-size:14px; line-height:1.6; color:var(--body);
-  }
-  .blocker .bk { font-weight:650; color:#8E1B1B; display:block; margin-bottom:5px; font-size:14.5px; }
-  .blocker a { color:var(--violet); }
-  .routes { display:grid; gap:10px; margin-top:20px; }
-  .route {
-    display:block; text-decoration:none; text-align:left; width:100%; cursor:pointer;
-    background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--violet);
-    border-radius:3px; padding:16px 18px;
-    transition:background .18s ease, border-color .18s ease, transform .18s ease;
-  }
-  .route:hover, .route:focus-visible { background:#fff; border-color:rgba(91,65,194,.45); border-left-color:var(--violet-d); transform:translateX(3px); outline:none; }
-  .route .rk { font-family:var(--sans); font-size:15.5px; font-weight:600; color:var(--violet); margin-bottom:4px; }
-  .route:hover .rk { color:var(--violet-d); }
-  .route .rd { font-family:var(--sans); font-size:13.5px; line-height:1.5; color:var(--body); }
-  .field { margin-bottom:17px; }
-  .field label { display:block; font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:6px; letter-spacing:.01em; }
-  .field input, .field select, .field textarea {
-    width:100%; font-family:var(--sans); font-size:15px; color:var(--ink);
-    background:var(--paper); border:1px solid var(--line); border-radius:3px;
-    padding:11px 13px; outline:none; transition:border-color .16s ease, box-shadow .16s ease;
-  }
-  .field textarea { min-height:104px; resize:vertical; }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    border-color:var(--violet); box-shadow:0 0 0 3px rgba(91,65,194,.14);
-  }
-  .field.check { display:flex; gap:11px; align-items:flex-start; }
-  .field.check input { width:auto; margin-top:4px; flex:none; }
-  .field.check label { font-weight:400; font-size:13.5px; color:var(--body); line-height:1.5; }
-  .hp { position:absolute; left:-9999px; opacity:0; }
-  .formnote { font-size:13px; color:var(--muted); margin:14px 0 0; line-height:1.55; }
-  .done { text-align:center; padding:26px 0 10px; }
-  .done .tick { font-size:30px; color:var(--violet); margin-bottom:12px; }
-
-  footer { border-top:1px solid var(--line); margin-top:36px; padding:44px 0 0; font-family:var(--sans); font-size:13.5px; color:var(--muted); }
-
-  @media (max-width:900px) {
-    body { font-size:17px; }
-    .shell { padding:0 20px 60px; }
-    .topbar .inner { padding:12px 20px; }
-    .hero { padding:64px 20px 56px; }
-    .hero .btnrow { flex-direction:column; align-items:stretch; }
-    .hero .btn { text-align:center; }
-    .stats { grid-template-columns:repeat(2,1fr); }
-    ul.harms { column-count:1; }
-    table.dom td.c { width:46px; }
-  }
-  /* --- ABOUT, moved onto the front page 17 Sep 2026 -------------------------
-     Brought across from about-foundation.html when the About page was folded
-     into the home page under the hero. Only the rules the front page did not
-     already carry are here; sections, h2, p, .intro, .note, .stats, .callout,
-     ol.steps, .btn and .btnrow were already defined above. */
-
-  h3 { font-family:var(--sans); font-weight:600; font-size:16.5px; margin:38px 0 10px; }
-  a.inline { color:var(--violet); text-decoration:none; border-bottom:1px solid rgba(91,65,194,.3); }
-  a.inline:hover { border-bottom-color:var(--violet); }
-
-  .pull {
-    font-family:var(--serif); font-size:clamp(21px,2.5vw,27px); line-height:1.34;
-    letter-spacing:-.018em; color:var(--ink); font-weight:600;
-    border-left:2px solid var(--violet); padding:4px 0 4px 24px; margin:32px 0; max-width:64ch;
-  }
-
-  table.acro { width:100%; max-width:76ch; border-collapse:collapse; margin:26px 0 12px; }
-  table.acro th { font-family:var(--sans); font-size:11.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); text-align:left; padding:0 12px 10px 0; border-bottom:1px solid var(--line); }
-  table.acro td { padding:12px 12px 12px 0; border-bottom:1px solid var(--hair); font-size:16.5px; color:var(--ink); vertical-align:top; }
-  table.acro td.l { font-family:var(--mono); font-size:16px; font-weight:500; color:var(--violet); width:54px; }
-  table.acro tr.key td { background:rgba(91,65,194,.045); }
-  table.acro td .why { display:block; font-size:14.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
-
-  .vm { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin:30px 0 8px; }
-  .vm > div { background:var(--card); padding:28px 26px; }
-  .vm .k { font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--violet); margin-bottom:12px; }
-  .vm .t { font-size:18.5px; line-height:1.5; color:var(--ink); }
-
-  ol.objectives { list-style:none; counter-reset:ob; margin:24px 0 0; padding:0; max-width:76ch; }
-  ol.objectives li { counter-increment:ob; position:relative; padding:20px 0 20px 52px; border-top:1px solid var(--hair); }
-  ol.objectives li:last-child { border-bottom:1px solid var(--hair); }
-  ol.objectives li::before { content:counter(ob,decimal-leading-zero); position:absolute; left:0; top:22px; font-family:var(--mono); font-size:11px; color:var(--violet-l); }
-  ol.objectives strong { display:block; font-family:var(--sans); font-size:15px; margin-bottom:4px; }
-
-  /* --- CDSW PEER REVIEW MODAL ----------------------------------------------
-     Ported from the previous front page on 17 Sep 2026, when the redesign took
-     over index.html. The form markup, its field names, the Web3Forms key, the
-     invitation gate and the Supabase mirror are unchanged; only the styling was
-     rebuilt on the foundation palette, because the page it came from was dark.
-     Everything here is scoped to #reviewModal so it cannot reach the other
-     dialogs, which use the .field rules defined above. */
-
-  #reviewModal .dialog { width:min(720px, calc(100% - 40px)); }
-  #reviewModal .form-intro { font-size:15px; line-height:1.6; color:var(--body); margin:0 0 22px; }
-  #reviewModal .form-intro a { color:var(--violet); }
-  #reviewModal .form-section {
-    font-family:var(--sans); font-size:11.5px; font-weight:600; letter-spacing:.11em;
-    text-transform:uppercase; color:var(--violet);
-    margin:32px 0 18px; padding-top:20px; border-top:1px solid var(--line);
-  }
-  #reviewModal .form-section:first-of-type { margin-top:4px; padding-top:0; border-top:none; }
-  #reviewModal .form-row { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
-  #reviewModal .req { color:var(--violet); }
-  #reviewModal .field-note { font-size:12.5px; color:var(--muted); line-height:1.5; margin-top:7px; }
-  #reviewModal .word-count { font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:6px; text-align:right; }
-  #reviewModal .word-count.over { color:#b3261e; }
-  #reviewModal .checkbox-row { display:flex; flex-direction:column; gap:11px; margin-top:4px; }
-  #reviewModal .checkbox-option {
-    display:flex; align-items:flex-start; gap:10px; cursor:pointer;
-    font-family:var(--sans); font-size:14.5px; font-weight:400; line-height:1.45;
-    color:var(--body); letter-spacing:normal; text-transform:none; margin:0;
-  }
-  #reviewModal .checkbox-option input { width:17px; height:17px; flex:none; margin-top:1px; accent-color:var(--violet); cursor:pointer; }
-  #reviewModal .consent-field {
-    display:flex; align-items:flex-start; gap:11px; cursor:pointer;
-    font-family:var(--sans); font-size:13.5px; font-weight:400; line-height:1.55;
-    color:var(--body); letter-spacing:normal; text-transform:none; margin:0;
-  }
-  #reviewModal .consent-field input { width:16px; height:16px; flex:none; margin-top:3px; accent-color:var(--violet); cursor:pointer; }
-  #reviewModal .consent-field a { color:var(--violet); }
-  #reviewModal .honeypot { position:absolute; left:-9999px; opacity:0; pointer-events:none; }
-  #reviewModal .form-submit {
-    display:inline-block; font-family:var(--sans); font-size:14px; font-weight:600;
-    background:var(--violet); color:#fff; border:1px solid transparent; border-radius:2px;
-    padding:13px 26px; margin-top:26px; cursor:pointer; line-height:normal;
-    -webkit-appearance:none; appearance:none;
-  }
-  #reviewModal .form-submit:hover { background:var(--violet-d); }
-  #reviewModal .form-submit:disabled { opacity:.45; cursor:default; }
-  #reviewModal .form-status { font-size:13.5px; line-height:1.55; margin-top:14px; min-height:1px; }
-  #reviewModal .form-status.err { color:#b3261e; }
-  #reviewModal .form-status.ok { color:var(--green); }
-  #reviewModal .form-success { text-align:center; padding:26px 0 10px; }
-  #reviewModal .form-success .tick { font-size:30px; color:var(--violet); margin-bottom:12px; }
-  #reviewModal .form-success h3 { font-family:var(--sans); font-size:18px; color:var(--ink); margin:0 0 10px; }
-  #reviewModal .form-success p { font-size:15px; line-height:1.6; color:var(--body); margin:0; }
-
-  @media (max-width:640px) {
-    #reviewModal .form-row { grid-template-columns:1fr; }
-  }
-</style>
+<link rel="canonical" href="https://custorian.org/">
+<script src="track.js"></script>
 </head>
 <body>
+<script>(function(){var h=location.hash,q=new URLSearchParams(location.search);if(/^#(governance|board|advisory-interest|join-advisory|take-action|review)$/.test(h)||q.get('seat')||q.get('join')||q.get('key')){try{sessionStorage.setItem('k-gate-seen','1')}catch(e){}}})();</script>
+<script src="assets/gate.js" data-read="cdsw/index.html"></script>
+<!--k:header-->
+<a class="k-skip" href="#main">Skip to content</a>
+<header class="k-hd">
+  <a class="k-brand" href="index.html" aria-label="Custorian home"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="15" y="15" width="10" height="10"/><rect x="47" y="15" width="10" height="10"/><rect x="79" y="15" width="10" height="10"/><rect x="111" y="15" width="10" height="10"/><rect x="143" y="15" width="10" height="10"/><rect x="175" y="15" width="10" height="10"/><rect x="15" y="47" width="10" height="10"/><rect x="175" y="47" width="10" height="10"/><rect x="15" y="79" width="10" height="10"/><rect x="175" y="79" width="10" height="10"/><rect x="15" y="111" width="10" height="10"/><rect x="175" y="111" width="10" height="10"/><rect x="15" y="143" width="10" height="10"/><rect x="175" y="143" width="10" height="10"/><rect x="15" y="175" width="10" height="10"/><rect x="47" y="175" width="10" height="10"/><rect x="79" y="175" width="10" height="10"/><rect x="111" y="175" width="10" height="10"/><rect x="143" y="175" width="10" height="10"/><rect x="175" y="175" width="10" height="10"/><rect class="in" x="71" y="71" width="26" height="26"/><rect class="in" x="103" y="71" width="26" height="26"/><rect class="in" x="71" y="103" width="26" height="26"/><rect class="in" x="103" y="103" width="26" height="26"/></svg> CUSTORIAN</a>
+  <nav class="k-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="cdsw/index.html">CDSW</a>
+    <a href="registry.html">Register</a>
+    <a href="membership.html">Membership</a>
+    <a href="governance.html">Governance</a>
+    <a href="careers.html">Careers</a>
+    <a class="k-nav-cta" href="cdsw/index.html">Read CDSW</a>
+  </nav>
+</header>
+<!--/k:header-->
 
+<main id="main">
 
-<div class="topbar">
-  <div class="inner">
-    <span class="navleft">
-      <button type="button" class="navbtn" id="backBtn" title="Back to the previous page" aria-label="Back to the previous page">&larr;</button>
-      <a class="navbtn" href="index.html" title="Home">Home</a>
-      <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Custorian"> <rect class="outer" style="--idx:0" x="15" y="15" width="10" height="10"/> <rect class="outer" style="--idx:1" x="47" y="15" width="10" height="10"/> <rect class="outer" style="--idx:2" x="79" y="15" width="10" height="10"/> <rect class="outer" style="--idx:3" x="111" y="15" width="10" height="10"/> <rect class="outer" style="--idx:4" x="143" y="15" width="10" height="10"/> <rect class="outer" style="--idx:5" x="175" y="15" width="10" height="10"/> <rect class="outer" style="--idx:19" x="15" y="47" width="10" height="10"/> <rect class="outer" style="--idx:20" x="47" y="47" width="10" height="10"/> <rect class="outer" style="--idx:21" x="79" y="47" width="10" height="10"/> <rect class="outer" style="--idx:22" x="111" y="47" width="10" height="10"/> <rect class="outer" style="--idx:23" x="143" y="47" width="10" height="10"/> <rect class="outer" style="--idx:6" x="175" y="47" width="10" height="10"/> <rect class="outer" style="--idx:18" x="15" y="79" width="10" height="10"/> <rect class="outer" style="--idx:31" x="47" y="79" width="10" height="10"/> <rect class="outer" style="--idx:24" x="143" y="79" width="10" height="10"/> <rect class="outer" style="--idx:7" x="175" y="79" width="10" height="10"/> <rect class="outer" style="--idx:17" x="15" y="111" width="10" height="10"/> <rect class="outer" style="--idx:30" x="47" y="111" width="10" height="10"/> <rect class="outer" style="--idx:25" x="143" y="111" width="10" height="10"/> <rect class="outer" style="--idx:8" x="175" y="111" width="10" height="10"/> <rect class="outer" style="--idx:16" x="15" y="143" width="10" height="10"/> <rect class="outer" style="--idx:29" x="47" y="143" width="10" height="10"/> <rect class="outer" style="--idx:28" x="79" y="143" width="10" height="10"/> <rect class="outer" style="--idx:27" x="111" y="143" width="10" height="10"/> <rect class="outer" style="--idx:26" x="143" y="143" width="10" height="10"/> <rect class="outer" style="--idx:9" x="175" y="143" width="10" height="10"/> <rect class="outer" style="--idx:15" x="15" y="175" width="10" height="10"/> <rect class="outer" style="--idx:14" x="47" y="175" width="10" height="10"/> <rect class="outer" style="--idx:13" x="79" y="175" width="10" height="10"/> <rect class="outer" style="--idx:12" x="111" y="175" width="10" height="10"/> <rect class="outer" style="--idx:11" x="143" y="175" width="10" height="10"/> <rect class="outer" style="--idx:10" x="175" y="175" width="10" height="10"/> <rect class="inner i1" x="71" y="71" width="26" height="26"/> <rect class="inner i2" x="103" y="71" width="26" height="26"/> <rect class="inner i3" x="71" y="103" width="26" height="26"/> <rect class="inner i4" x="103" y="103" width="26" height="26"/> </svg> Custorian</a>
-    </span>
-  </div>
-</div>
-
-<nav class="sidetabs" aria-label="Sections">
-  <button type="button" class="sidetab solid" data-modal="actionModal">Take action</button>
-  <a class="sidetab" href="index.html#about" aria-current="page">About</a>
-  <a class="sidetab" href="how-it-works.html">How it works</a>
-  <a class="sidetab" href="registry.html">Register</a>
-  <a class="sidetab" href="membership.html">Membership</a>
-  <a class="sidetab" href="governance.html">Governance</a>
-  <a class="sidetab" href="governance.html#advisory">Advisory</a>
-</nav>
-
-<div class="herowrap">
-  <div class="hero">
-    <div class="hero-mark"><svg class="logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"> <rect class="outer" style="--idx:0" x="15" y="15" width="10" height="10"/> <rect class="outer" style="--idx:1" x="47" y="15" width="10" height="10"/> <rect class="outer" style="--idx:2" x="79" y="15" width="10" height="10"/> <rect class="outer" style="--idx:3" x="111" y="15" width="10" height="10"/> <rect class="outer" style="--idx:4" x="143" y="15" width="10" height="10"/> <rect class="outer" style="--idx:5" x="175" y="15" width="10" height="10"/> <rect class="outer" style="--idx:19" x="15" y="47" width="10" height="10"/> <rect class="outer" style="--idx:20" x="47" y="47" width="10" height="10"/> <rect class="outer" style="--idx:21" x="79" y="47" width="10" height="10"/> <rect class="outer" style="--idx:22" x="111" y="47" width="10" height="10"/> <rect class="outer" style="--idx:23" x="143" y="47" width="10" height="10"/> <rect class="outer" style="--idx:6" x="175" y="47" width="10" height="10"/> <rect class="outer" style="--idx:18" x="15" y="79" width="10" height="10"/> <rect class="outer" style="--idx:31" x="47" y="79" width="10" height="10"/> <rect class="outer" style="--idx:24" x="143" y="79" width="10" height="10"/> <rect class="outer" style="--idx:7" x="175" y="79" width="10" height="10"/> <rect class="outer" style="--idx:17" x="15" y="111" width="10" height="10"/> <rect class="outer" style="--idx:30" x="47" y="111" width="10" height="10"/> <rect class="outer" style="--idx:25" x="143" y="111" width="10" height="10"/> <rect class="outer" style="--idx:8" x="175" y="111" width="10" height="10"/> <rect class="outer" style="--idx:16" x="15" y="143" width="10" height="10"/> <rect class="outer" style="--idx:29" x="47" y="143" width="10" height="10"/> <rect class="outer" style="--idx:28" x="79" y="143" width="10" height="10"/> <rect class="outer" style="--idx:27" x="111" y="143" width="10" height="10"/> <rect class="outer" style="--idx:26" x="143" y="143" width="10" height="10"/> <rect class="outer" style="--idx:9" x="175" y="143" width="10" height="10"/> <rect class="outer" style="--idx:15" x="15" y="175" width="10" height="10"/> <rect class="outer" style="--idx:14" x="47" y="175" width="10" height="10"/> <rect class="outer" style="--idx:13" x="79" y="175" width="10" height="10"/> <rect class="outer" style="--idx:12" x="111" y="175" width="10" height="10"/> <rect class="outer" style="--idx:11" x="143" y="175" width="10" height="10"/> <rect class="outer" style="--idx:10" x="175" y="175" width="10" height="10"/> <rect class="inner i1" x="71" y="71" width="26" height="26"/> <rect class="inner i2" x="103" y="71" width="26" height="26"/> <rect class="inner i3" x="71" y="103" width="26" height="26"/> <rect class="inner i4" x="103" y="103" width="26" height="26"/> </svg></div>
-    <a class="hero-alliance" href="membership.html#parents-alliance">Parents&rsquo; Alliance &rarr;</a>
-    <div class="hero-main">
-    <div class="eyebrow">Est. 2026 &middot; Copenhagen</div>
-    <h1>This <em>standard</em> cannot be bought.</h1>
-    <p class="lede">Custorian is to child safety what <b>PCI DSS</b> is to payment security: a published, auditable standard that a platform either meets or does not, assessed by independent certification bodies rather than by us.</p>
-    <div class="btnrow">
-      <a class="btn white" href="cdsw/">Read the CDSW standard</a>
-      <button type="button" class="btn white" data-modal="actionModal">Take action</button>
-      <a class="btn ghost" href="how-it-works.html">How it works</a>
-      <a class="btn white" href="how-it-works.html#pilot">Apply to the pilot</a>
-      
-    </div>
+<!-- HERO: kinetic fitted lines, weight follows the cursor -->
+<section class="k-hero" aria-label="Introduction">
+  <div class="k-meta k-mono"><span>CDSW v1.0 &middot; Published 1 December 2026 &middot; Issued for pilot use</span><span>Foreningen Custorian &middot; Pan-European non-profit, based in Denmark</span></div>
+  <h1 class="k-lines" aria-label="This standard cannot be bought.">
+    <span class="k-fit" aria-hidden="true">This <em class="v">standard</em></span>
+    <span class="k-fit" aria-hidden="true">cannot be</span>
+    <span class="k-fit" aria-hidden="true">bought.</span>
+  </h1>
+  <div class="k-hero-foot">
+    <p class="k-lede">Custorian writes the <b>Child Digital Safety and Wellbeing Standard</b>: a published, auditable set of requirements a digital service either meets or does not. Independent certification bodies do the assessing. We never certify anyone.</p>
+    <div class="k-ctas">
+      <a class="k-btn solid" href="cdsw/index.html">Read the standard <i>&rarr;</i></a>
+      <a class="k-btn" href="how-it-works.html#pilot">Apply to the pilot <i>&rarr;</i></a>
     </div>
   </div>
-</div>
+</section>
 
-<div class="shell">
-  <div class="layout">
-    <aside class="rail">
-      <ol>
-        <li><a href="#about">Why we exist</a></li>
-        <li><a href="#what">What we do</a></li>
-        <li><a href="#stack">Where we work</a></li>
-        <li><a href="#vision">Vision, mission and values</a></li>
-        <li><a href="#name">What the name means</a></li>
-        <li><a href="#unbought">Why it cannot be bought</a></li>
-        <li><a href="#get-involved">Get involved</a></li>
-      </ol>
-    </aside>
-    <main class="main">
-  <section id="about">
-    <span class="sectnum">01</span>
-    <h2>Why we exist</h2>
-    <p class="intro">Europe now requires platforms to protect children. It does not tell them how to prove they have.</p>
-    <p>The Digital Services Act, the AI Act, the AVMSD and a growing set of national codes place real obligations on services used by children. They are written as outcomes: a provider must put in place appropriate and proportionate measures. What none of them supplies is the testable detail underneath, the thing an auditor can hold a product against and reach the same conclusion twice.</p>
-    <p>That gap is not a drafting oversight, it is how framework legislation works. But it leaves a vacuum, and the vacuum gets filled by self-assessment, by marketing, and by trust marks a company can buy. A parent, a regulator and a procurement officer are all left with the same problem: no way to tell a platform that is safe from one that says it is.</p>
-    <div class="pull">A claim about children's safety should be evidenced, not asserted. Everything Custorian does follows from that one sentence.</div>
-    <p>The burden of proof is moving onto providers. Custorian exists so that when it lands, there is something rigorous, public and independent for it to land on.</p>
-  </section>
-
-  <section id="what">
-    <span class="sectnum">02</span>
-    <h2>What we do</h2>
-    <p class="intro">We write and steward the Child Digital Safety and Wellbeing Standard, and we do not certify anyone against it.</p>
-    <p>CDSW is a technology-neutral control set. Each control is a single obligation with one testable criterion, a required evidence class, and a named legal or technical authority behind it. It is published openly under CC BY-ND 4.0, so the requirements that decide a certificate are public rather than sold. Cite it as <a class="inline" href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">DOI 10.5281/zenodo.24697739</a>. Standards bodies and working groups that want to build on the material, which the licence does not allow by default, can ask for permission at <a class="inline" href="mailto:cdsw@custorian.org">cdsw@custorian.org</a>.</p>
-    <p>CDSW looks at three things: how a service is designed, how that design is implemented, and what outcomes it produces for children. Conformity is graded at three levels, Baseline, Standard and Advanced, but there is a floor: no service reaches Level 1 unless every applicable Foundational control is in place and every safeguarding control is fully met.</p>
-    <p>CDSW covers children today. Its structure, with platform profiles, risk mapping and overlays kept outside the core, is built so the same framework can later be extended to other groups.</p>
-    <p>The control counts, the ten domains, the eleven platform profiles, the authorities each control cites and the three levels of conformity are all set out on <a class="inline" href="how-it-works.html">how it works</a>.</p>
-    <h3>Alongside the standard</h3>
-    <p>We maintain a risk catalogue of 98 risks mapped to controls (CDSW 5), an authority register recording the duty-bearer behind every citation, and jurisdictional overlays that keep national law out of the core requirements so the standard travels. Overlay v1.0 covers the European Union and the United Kingdom, and is informative. We publish a register of certified organisations, and we run research on where children are actually harmed rather than where it is convenient to look.</p>
-    <div class="btnrow">
-      <a class="btn" href="how-it-works.html">How it works &rarr;</a>
-      <a class="btn ghost" href="how-it-works.html#pilot">Apply to the pilot</a>
+<!-- STORY: pinned particle stage, 7 beats (stage.js) -->
+<section id="story" class="k-story" data-dk data-beats="badges,outline,grid,domains,risks,roles,levels" aria-label="Why CDSW exists, in seven steps">
+  <div class="k-story-pin">
+    <div class="k-caps">
+      <div class="k-cap"><div class="k-mono">01 &middot; The claim</div><h2>Every platform says it keeps children safe.</h2><p>Badges, seals and promises. Most of them written by the company that wears them.</p></div>
+      <div class="k-cap"><div class="k-mono">02 &middot; The gap</div><h2>Almost none can <em>prove</em> it.</h2><p>Europe now requires platforms to protect children. It does not tell them how to prove they have. A claim nobody can check is marketing, not evidence.</p></div>
+      <div class="k-cap"><div class="k-mono">03 &middot; The standard</div><h2>So we wrote down what <em>proof</em> looks like.</h2><p>CDSW, the Child Digital Safety and Wellbeing Standard: 270 controls. Each one a single obligation with one testable criterion and a required kind of evidence.</p></div>
+      <div class="k-cap"><div class="k-mono">04 &middot; The structure</div><h2>10 domains. 11 platform profiles.</h2><p>From governance and age assurance to abuse and exploitation, AI and design. A platform profile decides which controls apply to which kind of service.</p></div>
+      <div class="k-cap"><div class="k-mono">05 &middot; The risks</div><h2>98 risks to children, each mapped to the controls that treat it.</h2><p>The risk catalogue, CDSW 5, is published alongside the standard, so every control can be traced back to the harm it exists to prevent.</p></div>
+      <div class="k-cap"><div class="k-mono">06 &middot; The separation</div><h2>Independent bodies check. <em>We never do.</em></h2><p>Custorian writes and maintains the standard. Independent certification bodies audit against it. A public register records the result. No one marks their own homework.</p></div>
+      <div class="k-cap"><div class="k-mono">07 &middot; The floor</div><h2>The floor is <em>Level 1.</em></h2><p>Conformity is graded: Baseline, Standard, Advanced. Below Level 1 there is no certificate at all, and every level carries the same safeguarding gate.</p></div>
     </div>
-  </section>
+    <nav class="k-rail" aria-label="Story steps"></nav>
+    <div class="k-hint k-mono"><b></b>Scroll</div>
+    <div class="k-smeta k-mono">CDSW v1.0 &middot; issued for pilot use</div>
+  </div>
+</section>
 
-  <section id="stack">
-    <span class="sectnum">03</span>
-    <h2>Where we work</h2>
-    <p class="intro">Harm to a child is rarely confined to a single layer of the internet stack. It occurs across an architecture, and the actors exploiting that architecture understand its topology better than most of the institutions mandated to regulate it.</p>
-    <p>An approach that begins inside a game and moves to a messaging app. A site that stays reachable because its registrar never answers an abuse report. A network that keeps routing an operator every other network has already dropped. Each of these traverses several layers, and each layer has a different duty-bearer, a different regulator, and usually a convenient reason why it is somebody else&rsquo;s problem. That gap between layers is not a policy oversight. It is where the exploitation actually happens, and it is currently unowned.</p>
-    <h3>The six layers</h3>
-    <ol class="steps">
-      <li><strong>Internet service providers.</strong> The connection itself, and what is filtered, logged or blocked before it reaches a home.</li>
-      <li><strong>Registries and registrars.</strong> Who a domain is sold to, what is asked at the point of sale, and what happens when abuse is reported afterwards.</li>
-      <li><strong>Network providers.</strong> The autonomous systems that route traffic, and who keeps routing for an operator after every other network has stopped.</li>
-      <li><strong>Hosting providers.</strong> Where material physically sits, how fast it comes down on a valid notice, and how fast it reappears elsewhere.</li>
-      <li><strong>Platform providers.</strong> The services a child actually uses, where contact is initiated, and where design determines how easily it is made.</li>
-      <li><strong>Operating system and device providers.</strong> The last layer before the child. It holds the age the account itself declares, and could act on behavioural and contextual signals long before any message is read.</li>
-    </ol>
-    <p>Organised networks operate across all six layers deliberately: to locate children, move them onto a surface nobody is monitoring, and keep what follows reachable. They treat the stack as a single system. Child safety policy still treats it as six unrelated industries. That mismatch is the structural gap, and closing it is the structural opportunity.</p>
-    <h3>Where we choose to build</h3>
-    <p>We fund and build where the gap is measurable and unaddressed: where no layer-level data exists, no duty-bearer is required to publish it, and publishing what is actually true would change how that layer behaves. Before committing to a layer, we map it and apply three tests. Is it already covered, and covered well? Is there an identifiable duty-bearer who could act and currently does not? Would published evidence change that calculus? Where an established hotline or monitor already covers a layer, we cite that work rather than duplicate it. Where the honest answer is that no one is measuring it, that is where we build.</p>
-    <p>This is also why the research does not stop at the platform layer. Certification reaches the services that opt into it. The layers underneath it reach everything else, including every service that will never apply.</p>
-    <h3>The instruments we build</h3>
-    <p>Most of our effort goes into formal instruments: a written standard, controls with a testable criterion each, and conformity assessment carried out by independent certification bodies. This is the correct instrument where a layer has an auditable duty-bearer with a commercial incentive to demonstrate compliance.</p>
-    <p>It is the wrong instrument everywhere else. No certification regime exists for registrars, and nothing currently requires one. Voluntary frameworks exist, and registrars can opt into abuse-alert partnerships, but none of them carries testable criteria, third-party assessment, or a compliance obligation. For those layers, we build a different class of instrument: scorecards and indexes that measure what is publicly verifiable, publish the methodology alongside the result, and let the comparison do the analytical work. The standard we hold ourselves to: a scorecard records what an intermediary has committed to in writing, never what it is alleged to host.</p>
-  </section>
+<!-- SWAP: ASSERTED struck through, EVIDENCED rises -->
+<section id="evidenced" class="k-scene k-swap" aria-label="Evidenced, not asserted">
+  <div class="k-pin">
+    <p class="pre">A claim about children&rsquo;s safety should be</p>
+    <div class="stage">
+      <div class="word wa" aria-hidden="true"><span>A</span><span>S</span><span>S</span><span>E</span><span>R</span><span>T</span><span>E</span><span>D</span><i class="strike"></i></div>
+      <div class="word we">Evidenced</div>
+    </div>
+    <div class="post">
+      <p>Each control is a single obligation with one testable criterion, a required evidence class, and a named legal or technical authority behind it. CDSW looks at how a service is designed, how that design is implemented, and what outcomes it produces for children.</p>
+      <span class="k-mono">Not asserted</span>
+    </div>
+  </div>
+</section>
 
-  <section id="vision">
-    <span class="sectnum">04</span>
-    <h2>Vision, mission and values</h2>
-
-    <div class="vm">
-      <div>
-        <div class="k">Our vision</div>
-        <div class="t">A world in which a platform&rsquo;s claim about children&rsquo;s safety can be checked by anyone, rather than taken on trust.</div>
-      </div>
-      <div>
-        <div class="k">Our mission</div>
-        <div class="t">To publish and maintain an open standard for children&rsquo;s digital safety that is specific enough to audit, and to keep it structurally independent of the platforms it measures, so that a certificate means something.</div>
+<!-- COUNT: 270 counts up, then splits by tier -->
+<section id="controls" class="k-scene k-count" data-dk aria-label="270 controls">
+  <div class="k-pin">
+    <div class="k-scene-top k-mono"><span>CDSW 3 &middot; Control set v1.0</span><span>One obligation, one testable criterion</span></div>
+    <div class="big"><span class="num">270</span><small>controls</small></div>
+    <div class="tiers">
+      <div class="bar"><i class="k-tier-f" style="flex:119"></i><i class="k-tier-c" style="flex:133"></i><i class="k-tier-a" style="flex:7"></i><i class="k-tier-m" style="flex:11"></i></div>
+      <div class="tgrid">
+        <div class="t"><b data-n="119">119</b><span class="k-mono">Foundational</span><p>The floor. Every applicable service must meet these before any certificate.</p></div>
+        <div class="t"><b data-n="133">133</b><span class="k-mono">Core</span><p>Required progressively at Levels 2 and 3.</p></div>
+        <div class="t"><b data-n="7">7</b><span class="k-mono">Advanced</span><p>Counts at Level 3.</p></div>
+        <div class="t"><b data-n="11">11</b><span class="k-mono">Module</span><p>Applies where the on-device module is used.</p></div>
       </div>
     </div>
-
-    <h3>Our strategic objectives</h3>
-    <ol class="objectives">
-      <li><strong>Turn obligations into requirements.</strong> Convert the outcome-based duties in the DSA, the AI Act and national codes into control statements specific enough that two auditors reach the same conclusion.</li>
-      <li><strong>Keep the decision independent.</strong> Build and maintain a certification scheme that only licensed, independent certification bodies can operate, working towards ISO/IEC&nbsp;17065 accreditation, so the people who write the rules never decide who passes them.</li>
-      <li><strong>Put children in the room.</strong> Involve children and young people in shaping what the standard requires and how it is communicated, as participants rather than subjects.</li>
-      <li><strong>Publish the evidence.</strong> Release the controls, the risk catalogue, the legal authorities and the consultation dispositions as open data, so the standard can be checked, cited and challenged.</li>
-    </ol>
-  </section>
-
-  <section id="name">
-    <span class="sectnum">05</span>
-    <h2>What the name means</h2>
-    <p class="note" style="margin-bottom:4px;">Custorian reads as custodian, and as guardian, without needing to be explained. The letters carry the commitments underneath.</p>
-    <table class="acro">
-      <thead><tr><th style="width:54px;">Letter</th><th>What it stands for</th></tr></thead>
-      <tbody>
-        <tr><td class="l">C</td><td>Children first</td></tr>
-        <tr><td class="l">U</td><td>Uncompromised safeguarding</td></tr>
-        <tr><td class="l">S</td><td>Standards, not slogans</td></tr>
-        <tr class="key"><td class="l">T</td><td>Tested, not taken on trust<span class="why">Every control carries a test type and a test method, so a claim is evidenced rather than asserted.</span></td></tr>
-        <tr class="key"><td class="l">O</td><td>Open to everyone<span class="why">The requirements that decide a certificate are published, not sold.</span></td></tr>
-        <tr><td class="l">R</td><td>Rights of the child</td></tr>
-        <tr class="key"><td class="l">I</td><td>Independent certification<span class="why">Independent certification bodies certify. Nobody buys a certificate from the people who wrote the rules.</span></td></tr>
-        <tr><td class="l">A</td><td>Accountable by design</td></tr>
-        <tr class="key"><td class="l">N</td><td>Never for sale<span class="why">Enforced by the impartiality firewalls and the funding policy, not by good intentions.</span></td></tr>
-      </tbody>
-    </table>
-    <p class="note">The legal name is Foreningen Custorian, CVR 46399455. The lines above are a values statement, not an expansion of the registered name, and they do not appear in the statutes, the scheme rules or the standard itself.</p>
-  </section>
-
-  <section id="unbought">
-    <span class="sectnum">06</span>
-    <h2>Why it cannot be bought</h2>
-    <p class="intro">Independence is a structure, not a promise. Four of the mechanisms are load-bearing. The values these follow from are set out <a class="inline" href="#vision">above</a>.</p>
-    <ol class="steps">
-      <li><strong>We take no money from anyone we could assess.</strong> No funding, in any form, from a platform that is or may become subject to assessment, or from anyone controlling or substantially funding one.</li>
-      <li><strong>We cannot certify.</strong> Only independent certification bodies issue certificates. The association is structurally unable to certify itself or anyone else.</li>
-      <li><strong>Membership buys nothing.</strong> No fee tier confers a board seat, a vote on board composition, or certification eligibility. Platforms subject to assessment cannot be members at all.</li>
-      <li><strong>There are no shares to sell.</strong> The association has no shareholders and distributes no profit. The standard stays with it, and remains public even if the association dissolves.</li>
-    </ol>
-    <p>The full set of firewalls, the articles behind them, the decisions the board has taken and the accounts are all published on the <a class="inline" href="governance.html">governance page</a>.</p>
-  </section>
-
-  <section id="get-involved">
-    <span class="sectnum">07</span>
-    <h2 class="accent">Get involved</h2>
-    <p>Custorian is developed in the open. Lend your expertise to the Governance Board or Advisory Board, or join the foreningen as a member. Review Round 1 of the standard is closed; sign up to hear when the next round opens. The standard belongs to everyone who helps shape it.</p>
-    <div class="btnrow">
-      <button type="button" class="btn ghost" data-modal="advisoryModal">Express interest in governance</button>
-      <a class="btn ghost" href="how-it-works.html#review">Get review updates</a>
-      <a class="btn ghost" href="https://members.custorian.org/join?support=1#support">Become a member</a>
-      <a class="btn ghost" href="careers.html">Careers</a>
-      <a class="btn ghost" href="careers.html#partner">Partner with us</a>
-    </div>
-    <p>We are also recruiting for three roles, each starting as a volunteer role and becoming paid once funded: <a href="careers.html#founding-engineer" style="color:var(--violet);">Founding Engineer, Secure Infrastructure</a>; <a href="careers.html#head-of-communications" style="color:var(--violet);">Head of Communications and Advocacy</a>; and <a href="careers.html#data-protection-officer" style="color:var(--violet);">Data Protection Officer</a>, alongside open seats on the <a href="careers.html#board" style="color:var(--violet);">Board</a> and <a href="careers.html#advisory" style="color:var(--violet);">Advisory Board</a>. See our <a href="careers.html" style="color:var(--violet);">careers page</a>.</p>
-    <p class="note">The Advisory Board advises; the Board governs. Board seats are filled by the sitting Board and ratified by the general assembly, and candidates need not already be members (Articles &sect;&nbsp;3.4 and &sect;&nbsp;5.1).</p>
-    <div class="callout">
-      <strong>Owned in the open.</strong> Custorian owns a standard it is structurally unable to sell. The articles, the firewalls, the decisions and the accounts are all published. <a href="governance.html" style="color:var(--violet); text-decoration:none; border-bottom:1px solid rgba(91,65,194,.3);">Read the governance record</a>.
-    </div>
-    <p class="intro" style="margin-top:38px;">That is who we are. What the standard actually requires, who assesses it, and what it is measured against are all set out next.</p>
-    <div class="btnrow">
-      <a class="btn" href="how-it-works.html">How it works &rarr;</a>
-    </div>
-  </section>
-    </main>
   </div>
-</div>
+</section>
 
+<!-- ROLES: WRITES. CERTIFIES. PUBLISHES. slide in on scroll -->
+<section id="roles" class="k-scene k-roles" data-dk aria-label="Three separate roles">
+  <div class="k-pin">
+    <div class="k-scene-top k-mono"><span>How certification works</span><span>Three separate hands</span></div>
+    <div class="k-role"><span class="w">Writes.</span><span class="who">Custorian<em>Publishes and maintains CDSW openly, under CC BY-ND 4.0.</em></span></div>
+    <div class="k-role"><span class="w">Certifies.</span><span class="who">Independent certification bodies<em>Audit each applicable control and decide the level reached.</em></span></div>
+    <div class="k-role"><span class="w">Publishes.</span><span class="who">The public register<em>Records every certificate, so a claim can be checked.</em></span></div>
+    <div class="k-roles-note"><span><b>No one marks their own homework.</b> Custorian never certifies anyone, and membership buys nothing.</span><a href="governance.html" class="k-mono k-link">Governance &rarr;</a></div>
+  </div>
+</section>
 
-<div class="shell">
+<!-- DOMAINS: marquee -->
+<section id="domains" class="k-band paper" aria-label="Ten domains">
+  <div class="k-wrap">
+    <div class="k-head">
+      <h2>Ten domains.<br><em>One standard</em> for every kind of service.</h2>
+      <p>From governance to abuse and exploitation, from age assurance to AI. An applicability matrix of 11 platform profiles decides which controls apply to which kind of service, and national law sits in overlays outside the core. Overlay v1.0 covers the European Union and the United Kingdom, and is informative.</p>
+    </div>
+  </div>
+  <div class="k-mqs">
+    <div class="k-mq" data-dir="-1" data-items="D1::Governance &amp; Accountability|D2::Age Assurance &amp; Access|D3::Data Protection &amp; Privacy|D4::Content Safety|D5::Abuse &amp; Exploitation"></div>
+    <div class="k-mq r" data-dir="1" data-items="D6::AI &amp; Algorithmic Safety|D7::Design, Advertising &amp; Commercial|D8::Reporting, Complaints &amp; Redress|D9::Empowerment, Autonomy &amp; Wellbeing|D10::Device &amp; IoT"></div>
+  </div>
+  <ul class="k-sr"><li>D1 Governance &amp; Accountability</li><li>D2 Age Assurance &amp; Access</li><li>D3 Data Protection &amp; Privacy</li><li>D4 Content Safety</li><li>D5 Abuse &amp; Exploitation</li><li>D6 AI &amp; Algorithmic Safety</li><li>D7 Design, Advertising &amp; Commercial</li><li>D8 Reporting, Complaints &amp; Redress</li><li>D9 Empowerment, Autonomy &amp; Wellbeing</li><li>D10 Device &amp; IoT</li></ul>
+  <div class="k-wrap" style="margin-top:9vh">
+    <div class="k-nums" style="--n:3">
+      <div><b data-count="11">11</b><span class="k-mono">Platform profiles</span></div>
+      <div><b data-count="98">98</b><span class="k-mono">Risks to children, CDSW 5</span></div>
+      <div><b>EU + UK</b><span class="k-mono">Regulatory overlay v1.0</span></div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <div class="memberships" style="margin-top:0; display:flex; align-items:center; flex-wrap:wrap; gap:20px; font-size:12.5px; color:var(--muted, #6b6b6b);"><div style="flex-basis:100%; margin-bottom:-8px; font-size:11px; letter-spacing:.08em; text-transform:uppercase;">Proud member of</div><a href="https://www.w3.org/" target="_blank" rel="noopener"><img src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="64" style="display:block; height:64px; width:auto;"></a><a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" width="176" height="44" style="display:block; height:44px; width:auto;"></a><a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" width="151" height="44" style="display:block; height:44px; width:auto;"></a><div style="flex-basis:100%; margin-top:-8px; font-size:12.5px;">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</div></div>
-    <div class="footer-rule" style="border-top:1px solid var(--line, #ddd); margin:28px 0 24px;"></div>
-    Foreningen Custorian &middot; CVR 46399455 &middot; Copenhagen, Denmark
-    <nav>
-      <a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">CDSW v1.0 (DOI)</a>
-      <a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a>
-      <a href="how-it-works.html#pilot">Join the Pilot</a>
-      <a href="#about">About</a>
-      <a href="#get-involved">Get Involved</a>
-      <a href="governance.html">Governance</a>
-          <a href="careers.html">Careers</a>
-          <a href="bornalog.html">Bornalog Fest</a>
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="mailto:info@custorian.org">Contact</a>
-    </nav>
-  </footer>
+<!-- FLOOR: staircase -->
+<section id="levels" class="k-band ink" data-dk aria-label="Levels of conformity">
+  <div class="k-wrap">
+    <div class="k-stairs-head">
+      <h2>The floor<br>is <em>Level 1.</em></h2>
+      <p>Conformity is graded, not pass or fail, but a service that does not meet Level 1 cannot be certified at all. Every level carries the same safeguarding gate. Thresholds from CDSW 1, Annex A.2.</p>
+    </div>
+    <div class="k-step s3"><span class="nm">Advanced</span><p class="ds"><span class="k-mono">Level 3</span>Every applicable Core control scores 2 or above and at least 60% score 3. Risk reduction is shown over two consecutive measurement periods.</p></div>
+    <div class="k-step s2"><span class="nm">Standard</span><p class="ds"><span class="k-mono">Level 2</span>Every applicable Foundational control scores 3. At least 80% of applicable Core controls score 2 or above, and none scores 0.</p></div>
+    <div class="k-step s1"><span class="nm">Baseline</span><p class="ds"><span class="k-mono">Level 1</span>Every applicable Foundational control scores 2 or above, and every control in the safeguarding set scores 3.</p></div>
+    <div class="k-floorline"><span class="k-mono">The floor &middot; below this, no certificate</span></div>
+  </div>
+</section>
 
-</div>
+<!-- GO: big hover links -->
+<section id="take-part" class="k-band paper" aria-label="Take part" style="padding-bottom:0">
+  <div class="k-gohead"><h2>Take part.</h2><span class="k-mono" style="color:var(--muted)">DOI 10.5281/zenodo.24697739</span></div>
+  <div class="k-gos">
+    <a class="k-go" href="cdsw/index.html"><span class="n k-mono">01</span><span class="gt">Read the standard</span><span class="d"><b>&rarr;</b>CDSW 1, 3 and 5, free under CC BY-ND 4.0.</span></a>
+    <a class="k-go" href="how-it-works.html#pilot"><span class="n k-mono">02</span><span class="gt">Apply to the pilot</span><span class="d"><b>&rarr;</b>For services ready to be assessed against v1.0.</span></a>
+    <a class="k-go" href="membership.html"><span class="n k-mono">03</span><span class="gt">Join</span><span class="d"><b>&rarr;</b>Membership and the Parents&rsquo; Alliance.</span></a>
+    <a class="k-go" href="governance.html"><span class="n k-mono">04</span><span class="gt">Governance</span><span class="d"><b>&rarr;</b>Why it cannot be bought, and who decides.</span></a>
+  </div>
+</section>
 
+<!-- Get involved: forms ported verbatim from the live homepage (modals below the footer) -->
+<section id="get-involved" class="k-band white p-gi" aria-label="Get involved">
+  <div class="k-wrap">
+    <div class="k-head"><div><span class="k-mono">Get involved</span><h2>Developed <em>in the open.</em></h2></div><p>Custorian is developed in the open. Lend your expertise to the Governance Board or Advisory Board, or join the foreningen as a member. Review Round 1 of the standard is closed; sign up to hear when the next round opens. The standard belongs to everyone who helps shape it.</p></div>
+    <div class="p-gi-row">
+      <button type="button" class="k-btn solid" data-modal="advisoryModal">Express interest in governance <i>&rarr;</i></button>
+      <button type="button" class="k-btn" data-modal="actionModal">Take action <i>&rarr;</i></button>
+      <a class="k-btn" href="how-it-works.html#review">Get review updates</a>
+      <a class="k-btn" href="https://members.custorian.org/join?support=1#support">Become a member</a>
+      <a class="k-btn" href="careers.html">Careers</a>
+      <a class="k-btn" href="careers.html#partner">Partner with us</a>
+      <a class="k-btn" href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a>
+    </div>
+    <div class="p-gi-notes">
+      <p>We are also recruiting for three roles, each starting as a volunteer role and becoming paid once funded: <a href="careers.html#role-engineer">Founding Engineer, Secure Infrastructure</a>; <a href="careers.html#role-comms">Head of Communications and Advocacy</a>; and <a href="careers.html#role-dpo">Data Protection Officer</a>, alongside open seats on the <a href="careers.html#board">Board</a> and <a href="careers.html#advisory">Advisory Board</a>.</p>
+      <p>The Advisory Board advises; the Board governs. Board seats are filled by the sitting Board and ratified by the general assembly, and candidates need not already be members (Articles &sect;&nbsp;3.4 and &sect;&nbsp;5.1).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!--k:footer-->
+<footer class="k-ft">
+  <div class="k-ft-word k-fit heavy" aria-hidden="true">Custorian</div>
+  <div class="k-ft-grid">
+    <div><span class="k-mono">Foreningen Custorian</span><p>A pan-European non-profit based in Denmark, working across standards, research and technology for children&rsquo;s digital safety. Frivillig forening, CVR 46399455.</p></div>
+    <div class="k-ft-links"><span class="k-mono">The standard</span><a href="cdsw/index.html">CDSW v1.0</a><a href="how-it-works.html">How it works</a><a href="how-it-works.html#pilot">Join the pilot</a><a href="registry.html">Register</a><a href="https://doi.org/10.5281/zenodo.24697739" target="_blank" rel="noopener">Cite (DOI)</a><a href="https://zenodo.org/records/19675375" target="_blank" rel="noopener">White Paper</a></div>
+    <div class="k-ft-links"><span class="k-mono">Custorian</span><a href="index.html#get-involved">Get involved</a><a href="membership.html">Membership</a><a href="governance.html">Governance</a><a href="careers.html">Careers</a><a href="bornalog.html">Bornalog Fest</a><a href="mailto:info@custorian.org">Contact</a></div>
+    <div class="k-ft-links"><span class="k-mono">Legal</span><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a><a href="cdsw/access-terms.html">Access terms</a><a href="cdsw/complaints.html">Complaints</a></div>
+  </div>
+  <div class="k-members">
+    <span class="lbl k-mono">Proud member of</span>
+    <a href="https://www.w3.org/" target="_blank" rel="noopener"><img class="w3c" src="https://www.w3.org/assets/logos/w3c-2025/sub-brands/svg/member.svg" alt="W3C Member" height="56"></a>
+    <a href="https://www.eifonline.org/" target="_blank" rel="noopener"><img src="logos/european-internet-forum.png" alt="European Internet Forum" height="40"></a>
+    <a href="https://www.weprotect.org/" target="_blank" rel="noopener"><img src="logos/weprotect-global-alliance.png" alt="WeProtect Global Alliance" height="40"></a>
+    <p class="std">Contributing to standards development at <a href="https://www.ds.dk/" target="_blank" rel="noopener">Dansk Standard</a> (national committees S-906 and S-441, the Danish mirror of CEN/CENELEC JTC 13), CEN/CENELEC JTC 13/WG 5 and ISO/TC 356 (AHG 1 and WG 1). Our founder is a voting member of the <a href="https://sagroups.ieee.org/7999-series/" target="_blank" rel="noopener">IEEE P7999</a> working group, a contributing and voting member of IEEE P2089, and served on the working group for IEEE 3462, the Recommended Practice for Using Safety by Design in Generative Models to Prioritize Child Safety, approved by IEEE SA.</p>
+  </div>
+  <div class="k-legal k-mono"><span>&copy; 2026 Foreningen Custorian &middot; CVR 46399455</span><span>CDSW is published under CC BY-ND 4.0</span></div>
+</footer>
+<!--/k:footer-->
+
+<!-- Live homepage modals, ported verbatim -->
 <div class="modal" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="actionTitle">
   <div class="backdrop" data-close></div>
   <div class="dialog">
@@ -1151,56 +492,7 @@
   </div>
 </div>
 
-<!-- CDSW peer review sign-up, moved here from the previous front page on
-     17 Sep 2026. Field names, the Web3Forms access key, the invitation gate
-     and the Supabase mirror are carried across unchanged so invitation links
-     already in reviewers' inboxes keep working. The backdrop deliberately
-     carries no data-close: a long form should not be lost to a stray click. -->
 <script>
-
-  /* Count up the stat figures once, when they scroll into view. */
-  (function () {
-    var nums = [].slice.call(document.querySelectorAll('.stat .n[data-count]'));
-    if (!nums.length) return;
-
-    var reduced = false;
-    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-
-    function suffix(el) { return el.getAttribute('data-suffix') || ''; }
-    function settle(el) { el.textContent = el.getAttribute('data-count') + suffix(el); }
-    if (reduced || typeof IntersectionObserver !== 'function') { nums.forEach(settle); return; }
-
-    // Hold the final value in the DOM until the run starts, so the layout never reflows.
-    nums.forEach(function (el) { el.style.visibility = 'hidden'; });
-
-    function run(el) {
-      var target = parseInt(el.getAttribute('data-count'), 10);
-      if (isNaN(target)) { settle(el); el.style.visibility = ''; return; }
-      var dur = 1100, t0 = null;
-      el.style.visibility = '';
-      function frame(ts) {
-        if (t0 === null) t0 = ts;
-        var p = Math.min((ts - t0) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);            // ease-out cubic
-        el.textContent = Math.round(target * eased) + suffix(el);
-        if (p < 1) requestAnimationFrame(frame); else settle(el);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    var seen = new WeakSet();
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting || seen.has(entry.target)) return;
-        seen.add(entry.target);
-        io.unobserve(entry.target);
-        run(entry.target);
-      });
-    }, { threshold: 0.6 });
-
-    nums.forEach(function (el) { io.observe(el); });
-  })();
-
   /* Modals: open from [data-modal], close on backdrop, close button or Esc. */
   (function () {
     var open = null, lastFocus = null;
@@ -1592,290 +884,7 @@
       }, true);
     }
   })();
-
-  /* Back button: browser history, falling back to home when there is none. */
-  (function () {
-    var b = document.getElementById('backBtn');
-    if (!b) return;
-    var hasHistory = window.history.length > 1;
-    if (!hasHistory) b.setAttribute('disabled', '');
-    b.addEventListener('click', function () {
-      if (window.history.length > 1) window.history.back();
-      else window.location.href = 'index.html';
-    });
-  })();
-
-
-
-
-
-
-  /* Pop the medal discs when the levels scroll in. */
-  (function () {
-    var g = document.getElementById('levelgrid');
-    if (!g) return;
-    var reduced = false;
-    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (reduced || typeof IntersectionObserver !== 'function') { g.classList.add('shown'); return; }
-    [].slice.call(g.querySelectorAll('.disc')).forEach(function (d, i) { d.style.transitionDelay = (i * 120) + 'ms'; });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { g.classList.add('shown'); io.disconnect(); } });
-    }, { threshold: 0.35 });
-    io.observe(g);
-  })();
-
-  /* Fill the coverage meter and drop the jurisdiction tiles in. */
-  (function () {
-    var c = document.getElementById('covplot');
-    if (!c) return;
-    var reduced = false;
-    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (reduced || typeof IntersectionObserver !== 'function') { c.classList.add('filled'); return; }
-    [].slice.call(c.querySelectorAll('.tile')).forEach(function (t, i) { t.style.transitionDelay = (260 + i * 70) + 'ms'; });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { c.classList.add('filled'); io.disconnect(); } });
-    }, { threshold: 0.3 });
-    io.observe(c);
-  })();
-
-  /* Plot the anchor nodes one by one as the grid scrolls in. */
-  (function () {
-    var plot = document.getElementById('anchorplot');
-    if (!plot) return;
-    var reduced = false;
-    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (reduced || typeof IntersectionObserver !== 'function') { plot.classList.add('plotted'); return; }
-    [].slice.call(plot.querySelectorAll('.pt')).forEach(function (n, i) {
-      n.style.transitionDelay = (i * 75) + 'ms';
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { plot.classList.add('plotted'); io.disconnect(); } });
-    }, { threshold: 0.15 });
-    io.observe(plot);
-  })();
-
-  /* Research carousel. Scrolls to an exact card offset rather than by a relative
-     amount: with scroll-snap mandatory, Chrome interrupts a relative scrollBy and
-     lands part way through a card. */
-  (function () {
-    var track = document.getElementById('rschTrack'), dots = document.getElementById('rschDots');
-    if (!track || !dots) return;
-    var cards = [].slice.call(track.children);
-    var prev = document.querySelector('[data-rsch="prev"]');
-    var next = document.querySelector('[data-rsch="next"]');
-    var idx = 0;
-
-    function maxScroll() { return track.scrollWidth - track.clientWidth; }
-    function offsetOf(i) { return Math.min(cards[i].offsetLeft - cards[0].offsetLeft, maxScroll()); }
-
-    var smooth = true;
-    try { smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-
-    function go(i) {
-      idx = Math.max(0, Math.min(cards.length - 1, i));
-      var target = offsetOf(idx);
-      if (smooth) {
-        track.scrollTo({ left: target, behavior: 'smooth' });
-        // A smooth scroll is a no-op when the browser is not painting frames
-        // (background or occluded tab), so land on the target either way.
-        setTimeout(function () {
-          if (Math.abs(track.scrollLeft - target) > 2) track.scrollLeft = target;
-          paint();
-        }, 420);
-      } else {
-        track.scrollLeft = target;
-      }
-      paint();
-    }
-
-    function paint() {
-      [].slice.call(dots.children).forEach(function (d, j) {
-        d.setAttribute('aria-current', j === idx ? 'true' : 'false');
-      });
-      if (prev) prev.disabled = track.scrollLeft <= 1;
-      if (next) next.disabled = track.scrollLeft >= maxScroll() - 1;
-    }
-
-    cards.forEach(function (c, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      var h = c.querySelector('h3');
-      b.setAttribute('aria-label', 'Go to ' + (h ? h.textContent : 'card ' + (i + 1)));
-      b.addEventListener('click', function () { go(i); });
-      dots.appendChild(b);
-    });
-
-    if (prev) prev.addEventListener('click', function () { go(idx - 1); });
-    if (next) next.addEventListener('click', function () { go(idx + 1); });
-
-    // A drag or trackpad swipe moves the track without going through go().
-    var settle;
-    track.addEventListener('scroll', function () {
-      clearTimeout(settle);
-      settle = setTimeout(function () {
-        var step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
-        idx = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step)));
-        paint();
-      }, 90);
-    }, { passive: true });
-
-    window.addEventListener('resize', function () { go(idx); });
-    paint();
-  })();
-
-  /* Collaborators. The tiles are a grid, so there is no scrolling to manage: this only
-     handles selection. Clicking a tile opens the panel beneath it, clicking the open one
-     closes it again, and nothing is selected on load. */
-  (function () {
-    var track = document.getElementById('collabTrack');
-    var info  = document.getElementById('collabInfo');
-    if (!track || !info) return;
-    var tiles = [].slice.call(track.children);
-    var nm = document.getElementById('collabName');
-    var st = document.getElementById('collabStatus');
-    var bd = document.getElementById('collabBody');
-    var sel = -1;
-
-    function close() {
-      sel = -1;
-      info.hidden = true;
-      tiles.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
-    }
-
-    function select(i) {
-      if (sel === i) { close(); return; }
-      sel = i;
-      var t = tiles[i];
-      if (nm) nm.textContent = t.getAttribute('data-name') || '';
-      if (st) st.textContent = t.getAttribute('data-status') || '';
-      // data-body carries entities, so it is assigned as HTML rather than text.
-      if (bd) bd.innerHTML = t.getAttribute('data-body') || '';
-      info.hidden = false;
-      tiles.forEach(function (o, j) { o.setAttribute('aria-expanded', j === i ? 'true' : 'false'); });
-    }
-
-    tiles.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(i); });
-    });
-  })();
-
-  /* Map hover card, same information as the dashboard map's tooltip. */
-  (function () {
-    var map = document.querySelector('.wmap'), tip = document.getElementById('maptip');
-    if (!map || !tip) return;
-    function show(e) {
-      var t = e.target.closest('[data-n]');
-      if (!t) { tip.style.display = 'none'; return; }
-      tip.innerHTML = '';
-      var b = document.createElement('b'); b.textContent = t.getAttribute('data-n');
-      var i = document.createElement('i'); i.textContent = t.getAttribute('data-s');
-      tip.appendChild(b); tip.appendChild(i);
-      tip.style.display = 'block';
-      tip.style.left = (e.clientX + 14) + 'px';
-      tip.style.top  = (e.clientY + 14) + 'px';
-    }
-    map.addEventListener('mousemove', show);
-    map.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
-  })();
-
-  /* Grow the domain bars once the chart is in view. */
-  (function () {
-    var c = document.getElementById('domchart');
-    if (!c) return;
-    var reduced = false;
-    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (reduced || typeof IntersectionObserver !== 'function') { c.classList.add('drawn'); return; }
-    [].slice.call(c.querySelectorAll('.bar')).forEach(function (b, i) { b.style.transitionDelay = (i * 55) + 'ms'; });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { c.classList.add('drawn'); io.disconnect(); } });
-    }, { threshold: 0.2 });
-    io.observe(c);
-  })();
-
-  /* Harm list: hover strikes it through, click opens the reference entry. */
-  (function () {
-    var data;
-    try { data = JSON.parse(document.getElementById('harmData').textContent); } catch (e) { return; }
-    var set = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
-
-    document.querySelectorAll('ul.harms .harm').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var h = data[parseInt(b.getAttribute('data-i'), 10)];
-        if (!h) return;
-        set('harmCat', h.category);
-        set('harmTitle', h.name);
-        set('harmWhat', h.what);
-        set('harmHow', h.how);
-        set('harmWhere', h.where);
-        set('harmStat', h.stat);
-        var src = document.getElementById('harmSrc');
-        src.innerHTML = '';
-        src.appendChild(document.createTextNode('Source: '));
-        var a = document.createElement('a');
-        a.href = h.statUrl; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = h.statSource;
-        src.appendChild(a);
-        if (window.__openModal) window.__openModal('harmModal');
-      });
-    });
-  })();
-
-  /* Platform profile definitions: click a chip for an anchored popover. */
-  (function () {
-    var wrap = document.querySelector('.chips.profiles');
-    var pop  = document.getElementById('profilePop');
-    if (!wrap || !pop) return;
-
-    var chips = [].slice.call(wrap.querySelectorAll('.chip'));
-    var ttl = pop.querySelector('.ttl');
-    var def = pop.querySelector('.def');
-    var closeBtn = pop.querySelector('.x');
-    var current = null;
-
-    function close() {
-      pop.classList.remove('open');
-      if (current) current.setAttribute('aria-expanded', 'false');
-      current = null;
-    }
-
-    function open(chip) {
-      ttl.innerHTML = chip.getAttribute('data-label') +
-                      '<span class="code">' + chip.getAttribute('data-code') + '</span>';
-      def.textContent = chip.getAttribute('data-def');
-
-      chips.forEach(function (c) { c.setAttribute('aria-expanded', 'false'); });
-      chip.setAttribute('aria-expanded', 'true');
-      current = chip;
-      pop.classList.add('open');
-
-      // Anchor under the chip, clamped inside the chip row.
-      var wr = wrap.getBoundingClientRect();
-      var cr = chip.getBoundingClientRect();
-      var left = cr.left - wr.left;
-      var max = wrap.clientWidth - pop.offsetWidth;
-      if (left > max) left = max;
-      if (left < 0) left = 0;
-      pop.style.left = left + 'px';
-      pop.style.top = (cr.bottom - wr.top + 10) + 'px';
-    }
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (current === chip) { close(); return; }
-        open(chip);
-      });
-    });
-
-    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); current && current.focus(); });
-    pop.addEventListener('click', function (e) { e.stopPropagation(); });
-    document.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    window.addEventListener('resize', close);
-  })();
 </script>
-
 
 <!-- CDSW peer review: invitation gate, form helpers, submit and Supabase mirror.
      Moved here from the previous front page on 17 Sep 2026. The gate logic, the
@@ -1923,10 +932,5 @@
     }
   })();
 </script>
-
-<script src="track.js?v=568d5b29"></script>
-
-<script src="sidetabs.js?v=c24a0729"></script>
-<script src="sectionnav.js?v=d5b93581"></script>
 </body>
 </html>
