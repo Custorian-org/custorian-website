@@ -221,6 +221,16 @@
     .facts div { grid-template-columns:1fr; gap:4px; }
     ul.plain { column-count:1; }
   }
+  /* ---------- register of interests ---------- */
+  .coi-pick { display:flex; align-items:center; gap:12px; margin:22px 0 8px; }
+  .coi-pick label { font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .coi-pick select { font-family:var(--sans); font-size:15px; color:var(--ink); background:#fff; border:1px solid var(--hair); border-radius:8px; padding:9px 12px; min-width:260px; }
+  .coi { padding:20px 0; border-top:1px solid var(--hair); }
+  .coi-role { font-family:var(--mono); font-size:11.5px; color:var(--violet-l); letter-spacing:.04em; margin-bottom:6px; }
+  .coi-name { font-family:var(--sans); font-weight:600; font-size:16px; color:var(--ink); margin-bottom:10px; }
+  .coi-h { font-family:var(--sans); font-weight:600; font-size:14px; color:var(--ink); margin:12px 0 4px; }
+  .coi ul { margin:0 0 0 18px; color:var(--body); font-size:16px; line-height:1.6; }
+  .js .coi:not(.on) { display:none; }
   /* ---------- open advisory seats ---------- */
   .seats { margin:22px 0 18px; border-top:1px solid var(--line); }
   .seat { padding:18px 0; border-bottom:1px solid var(--hair); display:grid; grid-template-columns:200px 1fr; gap:4px 24px; scroll-margin-top:90px; }
@@ -329,25 +339,25 @@
         <div class="people">
           <div class="person has-ph">
             <div class="ph"><img src="headshots/beckett-leclair.jpg?v=2" alt="Beckett LeClair" loading="lazy"></div>
-            <span class="tag">Advisory Board</span>
+            <span class="tag">Advisory Board &middot; Standards &amp; Technical</span>
             <div class="n">Beckett LeClair</div>
             <div class="r">Head of Technology at 5Rights Foundation. Advises on child-rights-by-design, alignment with BSI and IEEE technical standards work, and the ethical framing of the standard.</div>
           </div>
           <div class="person has-ph">
             <div class="ph"><img src="headshots/alison-mcclymont.jpg?v=2" alt="Dr Alison McClymont" loading="lazy"></div>
-            <span class="tag">Advisory Board</span>
+            <span class="tag">Advisory Board &middot; Standards &amp; Technical</span>
             <div class="n">Dr Alison McClymont</div>
             <div class="r">Clinical psychologist specialising in trauma and child exploitation. Advises on the standard&rsquo;s child-facing content and its behavioural-harm and grooming-dynamics frameworks.</div>
           </div>
           <div class="person has-ph">
             <div class="ph"><img src="headshots/albert-knuth.jpg?v=2" alt="Albert Knuth" loading="lazy"></div>
-            <span class="tag">Advisory Board</span>
+            <span class="tag">Advisory Board &middot; Policy &amp; Rights</span>
             <div class="n">Albert Knuth</div>
             <div class="r">Strategic partnerships and commercial strategy. Advises on routes to adoption of the standard, including the role of the insurance sector, and on partnerships with insurers, brokers, industry associations and institutional partners.</div>
           </div>
           <div class="person has-ph">
             <div class="ph"><img src="headshots/smita-mitra.jpg?v=2" alt="Smita Mitra" loading="lazy"></div>
-            <span class="tag">Advisory Board</span>
+            <span class="tag">Advisory Board &middot; Policy &amp; Rights</span>
             <div class="n">Smita Mitra</div>
             <div class="r">Former INTERPOL intelligence specialist on online crimes against children, with more than two decades of work across the United Nations system. Advises on law enforcement and criminal intelligence perspectives, including how online offending against children is detected, reported and investigated.</div>
           </div>
@@ -390,7 +400,7 @@
         <h3>Five arms, one organisation</h3>
         <p>The association runs as one organisation. It is organised into five arms so that influence cannot travel between them, not so that each raises its own money. A funder gives to Custorian; what the arms do is decide what that money is allowed to buy, which is never a say over the standard or over any certification outcome.</p>
         <p>An <strong>Association</strong> arm handles membership, fundraising and donor stewardship. A <strong>Standards</strong> arm owns the standard and control framework and is kept independent of commercial revenue. A <strong>Certification</strong> arm manages the scheme and professional credentialing, and never audits a platform directly. A <strong>Research</strong> arm runs studies and corpus validation on grant funding, so that a study is never paid for by anyone with an interest in its result.</p>
-        <p>The fifth is different in kind. The <strong>Commercial</strong> arm is Downstream Labs ApS, a separate limited company. It is where outside capital goes: an investor takes equity there, not in the association, and the association itself cannot be invested in or sold. The association licenses research outputs to it at arm&rsquo;s length, for a running fee and a small non-voting shareholding, capped at 20%, that carries no governance rights. The licence conveys no raw personal data and never covers the standard, the certification scheme, the registry or the association&rsquo;s name and marks, which stay with the association permanently. The company may not call any product certified or endorsed by the association, and can be certified only through an independent certification body on the same terms as anyone else. The association may end the licence for uncured material breach, for breach of its child-safety and data terms, or on the company&rsquo;s insolvency. The founder is a director of the company and of its controlling shareholder. That interest is declared in the <a class="inline" href="#interests">register of interests</a>, and she is recused from every decision on the licence, its fee, the association&rsquo;s shareholding and any sale of the company.</p>
+        <p>The fifth is different in kind. The <strong>Commercial</strong> arm is Downstream Labs ApS, a separate limited company. It is where outside capital goes: an investor takes equity there, not in the association, and the association itself cannot be invested in or sold. The association licenses research outputs to it at arm&rsquo;s length, for a running fee and a 5% non-voting shareholding that carries no governance rights. The licence conveys no raw personal data and never covers the standard, the certification scheme, the registry or the association&rsquo;s name and marks, which stay with the association permanently. The company may not call any product certified or endorsed by the association, and can be certified only through an independent certification body on the same terms as anyone else. The association may end the licence for uncured material breach, for breach of its child-safety and data terms, or on the company&rsquo;s insolvency. The founder is a director of the company and of its controlling shareholder. That interest is declared in the <a class="inline" href="#interests">register of interests</a>, and she is recused from every decision on the licence, its fee, the association&rsquo;s shareholding and any sale of the company.</p>
 
         <h3>The association does not certify platforms</h3>
         <p>Certification is issued only by independent certification bodies licensed under CDSW&nbsp;2 and operating to ISO/IEC&nbsp;17065. A licensed body may certify before it is accredited for the scheme; its certificates then say &ldquo;Unaccredited&rdquo; on their face and in the register. The association maintains the scheme and licenses certification bodies, and never audits or certifies a product or service itself. No certification mark has been registered, and none may be used until one is. A separate, in-house professional credentialing track (for auditors and child safety officers) runs under ISO/IEC&nbsp;17024 through the Certification arm. Credentialing people is not the same activity as certifying platforms, and neither is confused with the other. No certification body is licensed under the scheme yet; the list will appear here when the first is.</p>
@@ -415,24 +425,68 @@
         </ul>
 
         <h3 id="interests">Register of interests</h3>
-        <p>Board members and Advisory Board members declare their interests on appointment, every year, and whenever they change. Anyone with a declared interest is recused from decisions it touches. Last updated 8 December 2026.</p>
-        <ul class="entries">
-          <li>
-            <div class="d">Founder &middot; Chair &middot; Executive Director</div>
-            <div class="t">Tanya Becheva</div>
-            <div class="x">Previously worked for Meta Platforms, Inc.; no longer does. Director of Downstream Labs ApS, the association&rsquo;s commercial arm, and of Omnisapien Holding ApS, its controlling shareholder.</div>
-          </li>
-          <li>
-            <div class="d">Co-Founder &middot; Board member</div>
-            <div class="t">Waheedullah Pardess</div>
-            <div class="x">Previously worked for Meta Platforms, Inc.; no longer does.</div>
-          </li>
-          <li>
-            <div class="d">Advisory Board</div>
-            <div class="t">Smita Mitra</div>
-            <div class="x">No conflict of interest declared.</div>
-          </li>
-        </ul>
+        <p>Board members and Advisory Board members declare their interests on appointment, every year, and whenever they change. Choose a person to see what they have declared and how it is managed. Last updated 8 December 2026.</p>
+        <div class="coi-pick">
+          <label for="coiPerson">Person</label>
+          <select id="coiPerson">
+            <option value="becheva">Tanya Becheva</option>
+            <option value="pardess">Waheedullah Pardess</option>
+            <option value="knuth">Albert Knuth</option>
+            <option value="leclair">Beckett LeClair</option>
+            <option value="mcclymont">Dr Alison McClymont</option>
+            <option value="mitra">Smita Mitra</option>
+          </select>
+        </div>
+        <div class="coi-panels">
+          <div class="coi" data-person="becheva">
+            <div class="coi-role">Founder &middot; Chair &middot; Executive Director</div>
+            <div class="coi-name">Tanya Becheva</div>
+            <div class="coi-h">Declared</div>
+            <ul><li>Previously worked for Meta Platforms, Inc.; no longer does.</li><li>Director of Downstream Labs ApS, the association&rsquo;s commercial arm, and of Omnisapien Holding ApS, its controlling shareholder.</li></ul>
+            <div class="coi-h">Why it is not a conflict</div>
+            <ul><li>The employment has ended. She is recused from any decision touching that company, the association makes no editorial statement about its platforms until two years after the employment ended, and the association takes no funding from any platform it could assess (&sect;&nbsp;7.7).</li><li>Decisions on the research licence, its fee, the association&rsquo;s shareholding and any sale of the company are taken without her (&sect;&nbsp;5.10). Until unconflicted directors are seated, they go to the general assembly instead. The licence never covers the standard, the certification scheme, the registry or the association&rsquo;s name and marks, and the company can be certified only through an independent certification body on the same terms as anyone else.</li></ul>
+          </div>
+          <div class="coi" data-person="pardess">
+            <div class="coi-role">Co-Founder &middot; Board member</div>
+            <div class="coi-name">Waheedullah Pardess</div>
+            <div class="coi-h">Declared</div>
+            <ul><li>Previously worked for Meta Platforms, Inc.; no longer does.</li><li>Expected to hold shares in Downstream Labs ApS under a shareholders&rsquo; agreement with Omnisapien Holding ApS and the company, not yet signed.</li></ul>
+            <div class="coi-h">Why it is not a conflict</div>
+            <ul><li>The employment has ended. He does not count as an independent director, so the board&rsquo;s independent majority rules never rely on him, and the association takes no funding from any platform it could assess (&sect;&nbsp;7.7).</li><li>He takes no part in decisions on his own equity, the licence and fee between the association and the company, or the company&rsquo;s valuation or sale (&sect;&nbsp;5.10). The association decides nothing about his shareholding; it is set only by his agreement with the company.</li></ul>
+          </div>
+          <div class="coi" data-person="knuth">
+            <div class="coi-role">Advisory Board &middot; Policy &amp; Rights</div>
+            <div class="coi-name">Albert Knuth</div>
+            <div class="coi-h">Declared</div>
+            <ul><li>No interests declared.</li></ul>
+            <div class="coi-h">Why it is not a conflict</div>
+            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
+          </div>
+          <div class="coi" data-person="leclair">
+            <div class="coi-role">Advisory Board &middot; Standards &amp; Technical</div>
+            <div class="coi-name">Beckett LeClair</div>
+            <div class="coi-h">Declared</div>
+            <ul><li>No interests declared.</li></ul>
+            <div class="coi-h">Why it is not a conflict</div>
+            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
+          </div>
+          <div class="coi" data-person="mcclymont">
+            <div class="coi-role">Advisory Board &middot; Standards &amp; Technical</div>
+            <div class="coi-name">Dr Alison McClymont</div>
+            <div class="coi-h">Declared</div>
+            <ul><li>No interests declared.</li></ul>
+            <div class="coi-h">Why it is not a conflict</div>
+            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
+          </div>
+          <div class="coi" data-person="mitra">
+            <div class="coi-role">Advisory Board &middot; Policy &amp; Rights</div>
+            <div class="coi-name">Smita Mitra</div>
+            <div class="coi-h">Declared</div>
+            <ul><li>No conflict of interest declared.</li></ul>
+            <div class="coi-h">Why it is not a conflict</div>
+            <ul><li>The Advisory Board gives non-binding advice and has no vote, so it cannot bind the board. While in post a member cannot hold a paid or advisory role with an online service the standard covers, and declares any new interest as soon as it arises.</li></ul>
+          </div>
+        </div>
 
         <div class="callout">
           <strong>Why this page exists.</strong> Custorian asks platforms to prove their claims about children rather than assert them. We hold ourselves to the same test. Governance you cannot inspect is a marketing claim; governance you can inspect is a commitment.
@@ -577,6 +631,21 @@
       if (window.history.length > 1) window.history.back();
       else window.location.href = 'index.html';
     });
+  })();
+
+  /* Register of interests: show the chosen person only. */
+  (function () {
+    var sel = document.getElementById('coiPerson');
+    if (!sel) return;
+    document.documentElement.classList.add('js');
+    var panels = document.querySelectorAll('.coi');
+    function show() {
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.toggle('on', panels[i].getAttribute('data-person') === sel.value);
+      }
+    }
+    sel.addEventListener('change', show);
+    show();
   })();
 </script>
 <script src="track.js?v=568d5b29"></script>
