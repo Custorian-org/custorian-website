@@ -49,3 +49,5 @@ User-agent: Webzio-Extended
 Disallow: /review-portal/
 Disallow: /cdsw/
 Disallow: /standard.html
+
+Sitemap: https://custorian.org/sitemap.xml
