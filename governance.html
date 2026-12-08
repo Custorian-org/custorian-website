@@ -151,6 +151,21 @@
     font-family:var(--mono); font-size:11px; color:var(--violet-l);
   }
   .firewalls strong { display:block; font-family:var(--sans); font-size:15px; margin-bottom:4px; }
+  .firewalls details summary { list-style:none; cursor:pointer; position:relative; padding-right:36px; }
+  .firewalls details summary::-webkit-details-marker { display:none; }
+  .firewalls details summary strong { margin-bottom:0; transition:color .15s; }
+  .firewalls details summary:hover strong,
+  .firewalls details[open] summary strong { color:var(--violet); }
+  .firewalls details summary::after {
+    content:'+'; position:absolute; right:0; top:50%; transform:translateY(-50%);
+    width:24px; height:24px; border-radius:50%; border:1px solid var(--violet);
+    color:var(--violet); font-family:var(--mono); font-size:15px; line-height:22px; text-align:center;
+    transition:background .15s, color .15s;
+  }
+  .firewalls details summary:hover::after { background:var(--violet); color:#fff; }
+  .firewalls details[open] summary::after { content:'\2212'; background:var(--violet); color:#fff; }
+  .firewalls details summary:focus-visible { outline:2px solid var(--violet); outline-offset:4px; border-radius:4px; }
+  .firewalls details p { margin:10px 0 0; padding-left:14px; border-left:2px solid var(--violet); }
 
   /* ---------- networks ---------- */
 
@@ -409,20 +424,20 @@
         <h3>The firewalls</h3>
         <p>A standard is only independent if it cannot be captured. This is the full list of how Custorian stays unbought, not a summary. The Articles of Association that make each of these binding are available on request from <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a>. The Governance Charter that implements them day to day is Custorian&rsquo;s internal operating document, marked not for public distribution; this page is its public summary.</p>
         <ul class="firewalls">
-          <li><strong>Certification independence.</strong> Only independent, licensed certification bodies decide whether a product or service passes. Custorian is structurally unable to certify itself or anyone else.</li>
-          <li><strong>No funding from anyone it could assess.</strong> Custorian takes no funding, in any form, from a platform or company that is or may become subject to assessment under its own standard, or from anyone that controls or substantially funds one.</li>
-          <li><strong>Founder recusal.</strong> The founder previously worked for a major platform company; the interest is declared in the <a class="inline" href="#interests">register of interests</a>. She is recused from any decision touching that company and from any decision on the commercial arm, and the association makes no editorial statement about that company&rsquo;s platforms, positive or negative, until two years after the employment ended.</li>
-          <li><strong>No shares to sell.</strong> The association itself has no shares, and no structure exists that would let anyone buy influence over it. The commercial arm does have shares, on the terms above; none of them carry any right over the association or the standard.</li>
-          <li><strong>Independent data protection.</strong> The data protection lead reports to the board, outside the revenue-generating arms, and neither the Chair nor the Executive Director may hold that role, even on an interim basis (Articles &sect;&nbsp;5.11), a rule required by GDPR Article 38(6), not just house policy. The role is currently vacant and will be filled by board resolution; until then, data requests sent to <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a> are logged and answered within one month, and any determination requiring independent judgement is recorded in the register.</li>
-          <li><strong>No pay-to-play on the Certification &amp; Impartiality Committee.</strong> No one from the Certification arm or the commercial arm sits on it, and the founder may not sit on or chair it. Professional credentialing is preferred for certification bodies, never a mandatory gate.</li>
-          <li><strong>Membership cannot buy influence.</strong> No fee tier, at any price, confers a board seat, a vote on board composition, or certification eligibility for a member&rsquo;s own platform or product.</li>
-          <li><strong>Paid work is arm&rsquo;s-length and capped.</strong> Board and Advisory service is unpaid. Where the association separately engages a Board or Advisory member&rsquo;s professional services, that work is disclosed, priced at market rate, and capped as a share of annual expenditure, both in aggregate and per person.</li>
-          <li><strong>Board independence is on a public timeline.</strong> The articles require at least two independent directors, an independent vice-chair from the first appointment, and target an independent chair by 31 December 2028. Board appointments are ratified by the general assembly, which may refuse them.</li>
-          <li><strong>Advisory, never audit.</strong> The association and its commercial arm may advise a platform; neither ever audits one, and the records are kept apart.</li>
-          <li><strong>Research impartiality.</strong> No money passes between the Research arm and any platform under study.</li>
-          <li><strong>Data firewall.</strong> Research data is separated from any commercial product telemetry; no raw data crosses the licence to the commercial arm.</li>
-          <li><strong>Mission lock.</strong> The standard, name and trademarks stay with the association; the licence to the commercial arm can be ended for uncured breach or on the company&rsquo;s insolvency.</li>
-          <li><strong>Every board decision is published with its rationale.</strong></li>
+          <li><details><summary><strong>Certification independence.</strong></summary><p>Only independent, licensed certification bodies decide whether a product or service passes. Custorian is structurally unable to certify itself or anyone else.</p></details></li>
+          <li><details><summary><strong>No funding from anyone subject to assessment.</strong></summary><p>Custorian takes no funding, in any form, from a platform or company that is or may become subject to assessment under its own standard, or from anyone that controls or substantially funds one.</p></details></li>
+          <li><details><summary><strong>Founder recusal.</strong></summary><p>The founder previously worked for a major platform company; the interest is declared in the <a class="inline" href="#interests">register of interests</a>. She is recused from any decision touching that company and from any decision on the commercial arm, and the association makes no editorial statement about that company&rsquo;s platforms, positive or negative, until two years after the employment ended.</p></details></li>
+          <li><details><summary><strong>No shares to sell.</strong></summary><p>The association itself has no shares, and no structure exists that would let anyone buy influence over it. The commercial arm does have shares, on the terms above; none of them carry any right over the association or the standard.</p></details></li>
+          <li><details><summary><strong>Independent data protection.</strong></summary><p>The data protection lead reports to the board, outside the revenue-generating arms, and neither the Chair nor the Executive Director may hold that role, even on an interim basis (Articles &sect;&nbsp;5.11), a rule required by GDPR Article 38(6), not just house policy. The role is currently vacant and will be filled by board resolution; until then, data requests sent to <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a> are logged and answered within one month, and any determination requiring independent judgement is recorded in the register.</p></details></li>
+          <li><details><summary><strong>No pay-to-play on the Certification &amp; Impartiality Committee.</strong></summary><p>No one from the Certification arm or the commercial arm sits on it, and the founder may not sit on or chair it. Professional credentialing is preferred for certification bodies, never a mandatory gate.</p></details></li>
+          <li><details><summary><strong>Membership cannot buy influence.</strong></summary><p>No fee tier, at any price, confers a board seat, a vote on board composition, or certification eligibility for a member&rsquo;s own platform or product.</p></details></li>
+          <li><details><summary><strong>Paid work is arm&rsquo;s-length and capped.</strong></summary><p>Board and Advisory service is unpaid. Where the association separately engages a Board or Advisory member&rsquo;s professional services, that work is disclosed, priced at market rate, and capped as a share of annual expenditure, both in aggregate and per person.</p></details></li>
+          <li><details><summary><strong>Board independence is on a public timeline.</strong></summary><p>The articles require at least two independent directors, an independent vice-chair from the first appointment, and target an independent chair by 31 December 2028. Board appointments are ratified by the general assembly, which may refuse them.</p></details></li>
+          <li><details><summary><strong>Advisory, never audit.</strong></summary><p>The association and its commercial arm may advise a platform; neither ever audits one, and the records are kept apart.</p></details></li>
+          <li><details><summary><strong>Research impartiality.</strong></summary><p>No money passes between the Research arm and any platform under study.</p></details></li>
+          <li><details><summary><strong>Data firewall.</strong></summary><p>Research data is separated from any commercial product telemetry; no raw data crosses the licence to the commercial arm.</p></details></li>
+          <li><details><summary><strong>Mission lock.</strong></summary><p>The standard, name and trademarks stay with the association; the licence to the commercial arm can be ended for uncured breach or on the company&rsquo;s insolvency.</p></details></li>
+          <li class="fw-static"><strong>Every board decision is published with its rationale.</strong></li>
         </ul>
 
         <div class="callout">
