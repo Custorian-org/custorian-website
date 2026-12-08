@@ -236,6 +236,10 @@
     .facts div { grid-template-columns:1fr; gap:4px; }
     ul.plain { column-count:1; }
   }
+  .acc-tools { display:flex; justify-content:flex-end; gap:8px; margin:24px 0 -14px; }
+  .acc-tools button { font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; color:var(--violet); background:transparent; border:1px solid var(--violet); border-radius:999px; padding:6px 14px; cursor:pointer; transition:background .15s,color .15s; }
+  .acc-tools button:hover { background:var(--violet); color:#fff; }
+  .acc-tools button:focus-visible { outline:2px solid var(--violet); outline-offset:2px; }
   /* ---------- register of interests ---------- */
   .coi-pick { display:flex; align-items:center; gap:12px; margin:22px 0 8px; }
   .coi-pick label { font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
@@ -423,7 +427,8 @@
 
         <h3>The firewalls</h3>
         <p>A standard is only independent if it cannot be captured. This is the full list of how Custorian stays unbought, not a summary. The Articles of Association that make each of these binding are available on request from <a class="inline" href="mailto:info@custorian.org">info@custorian.org</a>. The Governance Charter that implements them day to day is Custorian&rsquo;s internal operating document, marked not for public distribution; this page is its public summary.</p>
-        <ul class="firewalls">
+        <div class="acc-tools" data-for="firewallList"><button type="button" data-act="open">+ Expand all</button><button type="button" data-act="close">&minus; Collapse all</button></div>
+        <ul class="firewalls" id="firewallList">
           <li><details><summary><strong>Certification independence.</strong></summary><p>Only independent, licensed certification bodies decide whether a product or service passes. Custorian is structurally unable to certify itself or anyone else.</p></details></li>
           <li><details><summary><strong>No funding from anyone subject to assessment.</strong></summary><p>Custorian takes no funding, in any form, from a platform or company that is or may become subject to assessment under its own standard, or from anyone that controls or substantially funds one.</p></details></li>
           <li><details><summary><strong>Founder recusal.</strong></summary><p>The founder previously worked for a major platform company; the interest is declared in the <a class="inline" href="#interests">register of interests</a>. She is recused from any decision touching that company and from any decision on the commercial arm, and the association makes no editorial statement about that company&rsquo;s platforms, positive or negative, until two years after the employment ended.</p></details></li>
@@ -529,21 +534,22 @@
         <span class="sectnum">06</span>
         <h2>Policies</h2>
         <p>Custorian operates under a set of internal policies covering safeguarding, sensitive data handling, conflicts of interest, anti-fraud, data protection, and funding eligibility.</p>
-        <ul class="plain">
-          <li>Child Safeguarding Policy</li>
-          <li>Sensitive Information &amp; CSAM-Adjacent Data Handling Policy</li>
-          <li>Conflict of Interest Policy</li>
-          <li>Anti-Fraud and Anti-Corruption Policy</li>
-          <li>Data Protection and GDPR Compliance Policy</li>
-          <li>Communications Policy</li>
-          <li>Funding Policy</li>
-          <li>AI Usage Policy</li>
-          <li>Data Handling Policy</li>
-          <li>Custorian Data Sovereignty and Ethical AI Principles Policy</li>
-          <li>Whistleblowing and Protected Disclosure Policy</li>
-          <li>Document Retention and Records Policy</li>
-          <li>Standard Publication &amp; Versioning Policy</li>
-          <li>Annex A: Gender Equality Plan</li>
+        <div class="acc-tools" data-for="policyList"><button type="button" data-act="open">+ Expand all</button><button type="button" data-act="close">&minus; Collapse all</button></div>
+        <ul class="firewalls" id="policyList">
+          <li><details><summary><strong>Child Safeguarding Policy</strong></summary><p>How everyone working with or for Custorian keeps children safe, recognises and reports concerns, and what happens when a concern is raised.</p></details></li>
+          <li><details><summary><strong>Sensitive Information &amp; CSAM-Adjacent Data Handling Policy</strong></summary><p>Strict rules for material that touches child sexual abuse: Custorian never seeks, stores or shares abuse material, and anything encountered is referred to the proper hotline or authority.</p></details></li>
+          <li><details><summary><strong>Conflict of Interest Policy</strong></summary><p>How board, advisory and staff interests are declared, published in the register of interests and managed through recusal.</p></details></li>
+          <li><details><summary><strong>Anti-Fraud and Anti-Corruption Policy</strong></summary><p>Zero tolerance for fraud, bribery and corruption, with controls on payments, gifts and hospitality.</p></details></li>
+          <li><details><summary><strong>Data Protection and GDPR Compliance Policy</strong></summary><p>How Custorian handles personal data lawfully under the GDPR, and how anyone can exercise their data rights.</p></details></li>
+          <li><details><summary><strong>Communications Policy</strong></summary><p>Who may speak for Custorian, how public statements are approved, and how claims are checked before publication.</p></details></li>
+          <li><details><summary><strong>Funding Policy</strong></summary><p>Which money Custorian may accept, and the bar on funding from any platform that is or may become subject to assessment under the standard.</p></details></li>
+          <li><details><summary><strong>AI Usage Policy</strong></summary><p>When and how AI tools may be used in Custorian&rsquo;s work, with human review and no sensitive data entered into them.</p></details></li>
+          <li><details><summary><strong>Data Handling Policy</strong></summary><p>How research and operational data is classified, stored, accessed and deleted.</p></details></li>
+          <li><details><summary><strong>Custorian Data Sovereignty and Ethical AI Principles Policy</strong></summary><p>The principles that keep data under the control of the people it describes and govern any AI Custorian builds or relies on.</p></details></li>
+          <li><details><summary><strong>Whistleblowing and Protected Disclosure Policy</strong></summary><p>How anyone can raise a concern about Custorian itself, including anonymously, and the protection given to people who do.</p></details></li>
+          <li><details><summary><strong>Document Retention and Records Policy</strong></summary><p>How long each kind of record is kept, and how it is archived or destroyed.</p></details></li>
+          <li><details><summary><strong>Standard Publication &amp; Versioning Policy</strong></summary><p>How the standard is versioned, changed, consulted on and published, so every version stays traceable.</p></details></li>
+          <li><details><summary><strong>Annex A: Gender Equality Plan</strong></summary><p>Custorian&rsquo;s commitments and measures on gender equality across its governance, staff and research.</p></details></li>
         </ul>
         <p class="note" style="margin-top:24px;">Full policy text is available on request: write to <a href="mailto:info@custorian.org">info@custorian.org</a>.</p>
       </section>
@@ -666,6 +672,20 @@
     }
     sel.addEventListener('change', show);
     show();
+  })();
+  /* Expand all / collapse all for accordion lists. */
+  (function () {
+    var tools = document.querySelectorAll('.acc-tools');
+    for (var t = 0; t < tools.length; t++) {
+      tools[t].addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        var list = document.getElementById(this.getAttribute('data-for'));
+        var open = b.getAttribute('data-act') === 'open';
+        var d = list.querySelectorAll('details');
+        for (var i = 0; i < d.length; i++) d[i].open = open;
+      });
+    }
   })();
 </script>
 <script src="track.js?v=568d5b29"></script>
