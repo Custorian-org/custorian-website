@@ -42,9 +42,10 @@
 .p-gov-coi-panels{background:var(--ink);color:#fff;padding:30px 32px 34px;min-height:120px}
 .p-gov-coi-empty{color:rgba(246,244,239,.72);margin:0;display:flex;align-items:center;gap:12px}
 .p-gov-coi-empty::before{content:"";width:8px;height:8px;background:var(--vl)}
-.p-gov-res{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:900px){.p-gov-res{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.p-gov-res button{font-size:15px}
+.p-gov-res-pick{display:flex;align-items:center;gap:16px;margin:24px 0 3px;padding:16px 18px;background:#fff}
+.p-gov-res-pick label{color:var(--muted)}
+.p-gov-res-pick select{appearance:none;-webkit-appearance:none;min-width:200px;padding:12px 44px 12px 16px;border:1px solid var(--ink);border-radius:0;font:650 18px/1.2 var(--mono);color:var(--ink);cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230E0E14' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center}
+.p-gov-res-pick select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .p-gov-panel{display:none}
 .p-gov-panel.on{display:block;animation:pgovIn .45s ease}
 @keyframes pgovIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -356,20 +357,23 @@
         <li><span class="d k-mono">8 December 2026</span><div><h3>Statutes v1.8 adopted</h3><p>A reconvened extraordinary general assembly, the assembly of 30 November 2026 not having been quorate, adopted Articles of Association v1.8 with the founder&rsquo;s written consent. The licence of the standard to the association&rsquo;s commercial company (&sect;&nbsp;7.6) joins the founder&rsquo;s protected provisions, so it cannot be refused, ended or materially changed without her consent (&sect;&nbsp;10.1(b)). A founding period (&sect;&nbsp;11.3), ending when the board has three members including two independent directors and no later than 31 December 2027, lets the board correct obvious errors in the articles, for ratification by the next general assembly, and adopt or amend policies, the Governance Charter and the scheme rules by simple majority; every such decision is published and reviewed by the full board once it is seated. Once he accepts Board resolution 2026-15A in writing, Waheedullah Pardess holds his board seat by right (&sect;&nbsp;5.2a), removable only for cause and with the founder&rsquo;s consent (&sect;&nbsp;10.4). If there are not two independent directors by 31 December 2029, the managing director question goes to the general assembly rather than the role ending automatically (&sect;&nbsp;5.3). The assembly also confirmed Board resolution 2026-17 on the association&rsquo;s shareholding in, and research licence to, Downstream Labs ApS. The founder declared her interests in items concerning the licence, her own role and Downstream Labs ApS; those decisions will be reviewed by the first independent director once seated.</p></div></li>
       </ol>
       <h3 id="founding-register" style="margin-top:56px">Founding-period register</h3>
-      <p>Until the board has three members including two independent directors, and no later than 31 December 2027, the association operates under the founding period in &sect;&nbsp;11.3 of the articles. While we are building and growing the organisation, the Chair has the right to take board decisions on her own signature. Any decision that presents a conflict of interest will be reviewed in writing by an independent director once one is seated. Every resolution taken in this period is listed here. Choose one to see its date, subject, who signed it and where it stands. Last updated 10 December 2026.</p>
-      <div class="p-gov-coi p-gov-res" role="group" aria-label="Choose a resolution">
-        <button type="button" data-res="2026-15"><span class="k-mono">2026-15 &middot; 20 October</span>Membership terms</button>
-        <button type="button" data-res="2026-16"><span class="k-mono">2026-16 &middot; 20 October</span>Parents&rsquo; Council</button>
-        <button type="button" data-res="2026-18"><span class="k-mono">2026-18 &middot; 17 November</span>Advisory Board MOU</button>
-        <button type="button" data-res="2026-15A"><span class="k-mono">2026-15A &middot; 30 November</span>Office holders and roles</button>
-        <button type="button" data-res="2026-17"><span class="k-mono">2026-17 &middot; 30 November</span>Licence to Downstream Labs</button>
-        <button type="button" data-res="2026-19"><span class="k-mono">2026-19 &middot; 30 November</span>CDSW v1.0 adopted</button>
-        <button type="button" data-res="2026-20"><span class="k-mono">2026-20 &middot; 30 November</span>Assembly convened</button>
-        <button type="button" data-res="2026-21"><span class="k-mono">2026-21 &middot; 30 November</span>Charter v2.5</button>
-        <button type="button" data-res="2026-22"><span class="k-mono">2026-22 &middot; 30 November</span>Charter v2.6</button>
-        <button type="button" data-res="2026-23"><span class="k-mono">2026-23 &middot; Drafted 8 December</span>Amends 2026-15A</button>
-        <button type="button" data-res="2026-24"><span class="k-mono">2026-24 &middot; Number reserved</span>Reserved</button>
-        <button type="button" data-res="2026-25"><span class="k-mono">2026-25 &middot; 10 December</span>Alliance free for life</button>
+      <p>Until the board has three members including two independent directors, and no later than 31 December 2027, the association operates under the founding period in &sect;&nbsp;11.3 of the articles. While we are building and growing the organisation, the Chair has the right to take board decisions on her own signature. Any decision that presents a conflict of interest will be reviewed in writing by an independent director once one is seated. Every resolution taken in this period is listed here. Choose a number to see its date, subject, who signed it and where it stands. Last updated 10 December 2026.</p>
+      <div class="p-gov-res-pick">
+        <label for="res-pick" class="k-mono">Resolution</label>
+        <select id="res-pick">
+          <option value="2026-15">2026-15</option>
+          <option value="2026-15A">2026-15A</option>
+          <option value="2026-16">2026-16</option>
+          <option value="2026-17">2026-17</option>
+          <option value="2026-18">2026-18</option>
+          <option value="2026-19">2026-19</option>
+          <option value="2026-20">2026-20</option>
+          <option value="2026-21">2026-21</option>
+          <option value="2026-22">2026-22</option>
+          <option value="2026-23">2026-23</option>
+          <option value="2026-24">2026-24</option>
+          <option value="2026-25">2026-25</option>
+        </select>
       </div>
       <div class="p-gov-coi-panels p-gov-res-panels">
         <div class="p-gov-panel" data-res="2026-15">
@@ -488,10 +492,10 @@
 </script>
 <script>
 (function(){
-  var btns=document.querySelectorAll('.p-gov-res button'),panels=document.querySelectorAll('.p-gov-panel[data-res]');
-  function show(r){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.res===r?'true':'false')});panels.forEach(function(x){x.classList.toggle('on',x.dataset.res===r)})}
-  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.res)})});
-  show('2026-25');
+  var sel=document.getElementById('res-pick'),panels=document.querySelectorAll('.p-gov-panel[data-res]');
+  function show(r){panels.forEach(function(x){x.classList.toggle('on',x.dataset.res===r)})}
+  sel.addEventListener('change',function(){show(sel.value)});
+  sel.value=sel.options[sel.options.length-1].value;show(sel.value);
 })();
 </script>
 </body>
