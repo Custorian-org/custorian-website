@@ -44,6 +44,43 @@
 <!--/k:header-->
 
 <main id="main">
+<div class="p-intro" id="festIntro" hidden aria-label="Once Upon a Now Festival intro video">
+<style>
+.p-intro{position:fixed;inset:0;z-index:200;background:#0E0E14;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s}
+.p-intro[hidden]{display:none}
+.p-intro.out{opacity:0;visibility:hidden}
+.p-intro video{width:100%;height:100%;object-fit:contain;background:#0E0E14}
+@media (orientation:landscape) and (min-aspect-ratio:3/2){.p-intro video{object-fit:cover}}
+.p-intro .pi-bar{position:absolute;left:0;right:0;bottom:clamp(20px,6vh,56px);display:flex;justify-content:center}
+.p-intro .pi-more{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;background:#fff;color:#0E0E14;font:700 15px/1 Inter,system-ui,sans-serif;border:0;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.p-intro .pi-more:hover{background:#FFD84A}
+.p-intro.ended .pi-more{box-shadow:0 0 0 6px rgba(255,216,74,.25),0 0 40px rgba(255,216,74,.45);background:#FFD84A}
+.p-intro .pi-top{position:absolute;top:18px;right:18px;display:flex;gap:8px}
+.p-intro .pi-top button{height:40px;padding:0 14px;background:rgba(14,14,20,.55);color:#fff;border:1px solid rgba(255,255,255,.35);font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.p-intro .pi-top button:hover{border-color:#fff}
+html.pi-lock,html.pi-lock body{overflow:hidden}
+</style>
+<video id="festIntroVid" playsinline muted preload="auto" poster="bornalog-media/once-upon-a-now-intro-poster.jpg"><source src="bornalog-media/once-upon-a-now-intro.mp4" type="video/mp4"></video>
+<div class="pi-top"><button type="button" id="festIntroSound">Sound on</button><button type="button" id="festIntroSkip">Skip</button></div>
+<div class="pi-bar"><button type="button" class="pi-more" id="festIntroMore">Find out more &middot; L&aelig;s mere <span aria-hidden="true">&rarr;</span></button></div>
+<script>
+(function(){
+  var el=document.getElementById('festIntro'), v=document.getElementById('festIntroVid');
+  var q=location.search, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(/preview=static/.test(q)||reduce||location.hash) return;
+  el.hidden=false; document.documentElement.classList.add('pi-lock');
+  var done=false;
+  function close(){ if(done) return; done=true; el.classList.add('out'); document.documentElement.classList.remove('pi-lock'); try{v.pause()}catch(e){} setTimeout(function(){el.hidden=true},800); }
+  document.getElementById('festIntroMore').onclick=close;
+  document.getElementById('festIntroSkip').onclick=close;
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  var sb=document.getElementById('festIntroSound');
+  sb.onclick=function(){ v.muted=!v.muted; sb.textContent=v.muted?'Sound on':'Sound off'; if(v.paused) v.play(); };
+  v.addEventListener('ended',function(){ el.classList.add('ended'); });
+  var p=v.play(); if(p&&p.catch) p.catch(function(){ /* autoplay blocked: poster + button stay */ });
+})();
+</script>
+</div>
 <style>
 .p-born{--pk:#FF5FD2;--or:#FF9A3C;--ye:#FFD84A;--li:#C4FF4D;--cy:#4FE3FF;--fv:#9B7CFF}
 .p-born-hero .k-lines{margin:3vh 0 0}
