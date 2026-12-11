@@ -78,10 +78,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://custorian.org/">
 <script src="track.js?v=568d5b29"></script>
+<style>
+.fest-bar{position:fixed;inset:0 0 auto 0;z-index:61;height:38px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;background:#0E0E14;color:#fff;font:500 13.5px/1 var(--sans);text-decoration:none;white-space:nowrap;overflow:hidden}
+.fest-bar b{color:#FFD84D;font-weight:700}
+.fest-bar .fb-cta{background:#FFD84D;color:#0E0E14;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12.5px}
+.fest-bar:hover .fb-cta,.fest-bar:focus-visible .fb-cta{background:#fff}
+.fest-bar .fb-s{display:none}
+body{padding-top:38px}
+.k-hd{top:38px}
+@media (max-width:620px){.fest-bar .fb-l{display:none}.fest-bar .fb-s{display:inline}}
+.fd{position:fixed;z-index:9999;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;animation:fd 900ms cubic-bezier(.2,.7,.3,1) forwards}
+.fd.st{border-radius:0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);width:12px;height:12px;margin:-6px 0 0 -6px}
+@keyframes fd{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(220deg)}}
+</style>
 </head>
 <body>
 <script>(function(){var h=location.hash,q=new URLSearchParams(location.search);if(/^#(governance|board|advisory-interest|join-advisory|take-action|review)$/.test(h)||q.get('seat')||q.get('join')||q.get('key')){try{sessionStorage.setItem('k-gate-seen','1')}catch(e){}}})();</script>
 <script src="assets/gate.js?v=7a12c6b9" data-read="cdsw/index.html"></script>
+<a class="fest-bar" href="festival.html"><span><b>Once Upon a Now</b> <span class="fb-l">Family Festival &middot; Sat 30 Jan 2027 &middot; DOK5000, Odense</span><span class="fb-s">&middot; 30 Jan, Odense</span></span><span class="fb-cta">Early bird tickets &rarr;</span></a>
 <!--k:header-->
 <a class="k-skip" href="#main">Skip to content</a>
 <header class="k-hd">
@@ -932,6 +946,19 @@
       location.replace('how-it-works.html' + (key ? '?key=' + encodeURIComponent(key) : '') + '#review');
     }
   })();
+</script>
+<script>
+(function(){var b=document.querySelector('.fest-bar');if(!b)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var C=['#FFD84D','#FFF3B0','#ffffff','#F7A8FF','#9EE7FF','#FFB86B'];
+b.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+var x=e.clientX||innerWidth/2,y=e.clientY||19;
+for(var i=0;i<46;i++){var d=document.createElement('span');d.className='fd'+(i%3?'':' st');
+var a=Math.random()*Math.PI*2,r=50+Math.random()*170,c=C[i%C.length];
+d.style.left=x+'px';d.style.top=y+'px';d.style.background=c;d.style.boxShadow='0 0 8px '+c;
+d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',(Math.sin(a)*r*.7+40+Math.random()*60)+'px');
+d.style.animationDelay=(Math.random()*120)+'ms';document.body.appendChild(d);setTimeout(d.remove.bind(d),1200)}
+setTimeout(function(){location.href=b.href},650)});})();
 </script>
 </body>
 </html>
