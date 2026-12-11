@@ -86,11 +86,18 @@ a.k-card:hover .da{color:rgba(255,255,255,.7)}
 .p-born-poster img{display:block;width:100%;height:auto}
 .p-born-poster .k-ctas{flex-direction:column;align-items:flex-start;gap:12px}
 @media (max-width:760px){.p-born-when{grid-template-columns:1fr}.p-born-form{grid-template-columns:1fr}.p-born-poster{grid-template-columns:1fr}}
+.p-born-scene{position:absolute;inset:0;z-index:-2;pointer-events:none;background:#0E0E14 url(bornalog-media/festival-hero-door.webp) 50% 55%/cover no-repeat}
+.p-born-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,20,.82) 0%,rgba(14,14,20,.45) 30%,rgba(14,14,20,.12) 52%,rgba(14,14,20,.55) 72%,rgba(14,14,20,.92) 100%)}
+.p-born-hero .p-born-dots{opacity:.3}
+.p-born-hero .k-lede{text-shadow:0 1px 14px rgba(0,0,0,.8)}.p-born-hero .k-lede .da{color:rgba(246,244,239,.72)}
+.p-born-hero .p-born-when div{background:rgba(14,14,20,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:760px){.p-born-scene{background-image:url(bornalog-media/festival-hero-door-1200.webp);background-position:48% 50%}}
 </style>
 
 <div class="p-born">
 
 <section class="k-phero p-born-hero" data-dk aria-label="Once Upon a Now Festival 2027">
+  <div class="p-born-scene" role="img" aria-label="A child runs through a glowing door in a hedge into a magical festival garden, surrounded by swirls of sparkling fairy dust"></div>
   <div class="p-born-dots" aria-hidden="true"></div>
   <div>
     <div class="k-kicker k-mono">One day only &middot; Odense &middot; Denmark &middot; Fyns familiefestival</div>
