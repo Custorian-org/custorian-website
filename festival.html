@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--k:head title="Once Upon a Now Festival 2027 · Custorian" desc="Once Upon a Now Festival 2027: music, magic and memories for the whole family. A festival day with no screens for children up to 17 and their families. 30 January 2027, DOK5000, Odense. Organised by Foreningen Custorian."-->
+<!--k:head title="Once Upon a Now Festival 2027 · Custorian" desc="Once Upon a Now Family Festival 2027: a day to be present, together. A festival day with no screens for children up to 17 and their families. 30 January 2027, DOK5000, Odense. Organised by Foreningen Custorian."-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Once Upon a Now Festival 2027 · Custorian</title>
-<meta name="description" content="Once Upon a Now Festival: music, magic and memories for the whole family. A festival day with no screens for children up to 17 and their families. 30 January 2027, DOK5000, Odense. Not for profit.">
+<meta name="description" content="Once Upon a Now Family Festival: a day to be present, together. A festival day with no screens for children up to 17 and their families. 30 January 2027, DOK5000, Odense. Not for profit.">
 <link rel="icon" href="/custorian-logomark.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" href="/custorian-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 <script src="assets/k.js?v=48ec133f" defer></script>
 <script src="assets/stage.js?v=62cafae4" defer></script>
 <!--/k:head-->
-<meta property="og:title" content="Once Upon a Now Festival 2027: music, magic and memories for the whole family">
+<meta property="og:title" content="Once Upon a Now Family Festival 2027: a day to be present, together">
 <meta property="og:description" content="A festival day with no screens for children up to 17 and their families. 30 January 2027, DOK5000, Odense.">
 <meta property="og:image" content="https://custorian.org/bornalog-media/once-upon-a-now-og.jpg">
 <meta property="og:url" content="https://custorian.org/festival">
@@ -129,29 +129,52 @@ a.k-card:hover .da{color:rgba(255,255,255,.7)}
 .p-born-hero .k-lede{text-shadow:0 1px 14px rgba(0,0,0,.8)}.p-born-hero .k-lede .da{color:rgba(246,244,239,.72)}
 .p-born-hero .p-born-when div{background:rgba(14,14,20,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (max-width:760px){.p-born-scene{background-image:url(bornalog-media/festival-hero-door-1200.webp);background-position:50% 50%;background-size:cover}}
+.p-now{position:relative;background:#06040c;color:#fff}
+.p-now .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.p-now-top{position:relative;height:max(calc(var(--hd) + 330px),min(82svh,calc(var(--hd) + 37.5vw)));overflow:hidden;isolation:isolate}
+.p-now-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.p-now-top .bg{z-index:0}.p-now-top .dim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,4,12,.6),rgba(6,4,12,.15) 30%,rgba(6,4,12,.2) 75%,rgba(6,4,12,.85))}
+.p-now-top .nw{position:absolute;z-index:2;left:0;right:0;top:calc(var(--hd) + (100% - var(--hd)) * .5);transform:translateY(-46%);margin:0;text-align:center;font:900 min(33vw,calc((82svh - var(--hd)) * .95))/.8 var(--sans);letter-spacing:-.06em;color:#FF5FD2;text-shadow:0 0 60px rgba(255,95,210,.6);white-space:nowrap}
+.p-now-top .fg{z-index:3;pointer-events:none}
+.p-now-top .lock{position:absolute;z-index:4;left:var(--pad);top:calc(var(--hd) + 14px);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#fff}
+.p-now-top .lock b{color:#FFD84A;font-weight:600;margin-left:.6em}
+.p-now-top .pill{position:absolute;z-index:4;right:var(--pad);top:calc(var(--hd) + 6px);background:#06040c;color:#FFD84A;font-size:clamp(12px,1.1vw,17px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,216,74,.5);text-decoration:none;transition:background .2s}
+.p-now-top .pill:hover{background:#FFD84A;color:#06040c}
+.p-now-strip{background:#9B7CFF;color:#1A1033;padding:clamp(24px,2.6vw,42px) var(--pad) clamp(28px,3vw,48px)}
+.p-now-strip .row{display:flex;align-items:center;gap:clamp(16px,2vw,40px)}
+.p-now-strip .city{font:900 clamp(64px,10.7vw,206px)/.8 var(--sans);letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+.p-now-strip .vr{margin-left:auto;width:2px;align-self:stretch;background:rgba(26,16,51,.3)}
+.p-now-strip .st{min-width:clamp(120px,15vw,300px);font-size:clamp(15px,2.1vw,40px);line-height:1.12;font-weight:600;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.p-now-strip .hr{height:2px;background:rgba(26,16,51,.3);margin-top:clamp(18px,1.8vw,34px)}
+.p-now-strip .ft{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:clamp(12px,1vw,20px)}
+.p-now-strip .sup{margin:0;font:500 clamp(18px,2vw,38px)/1.25 var(--sans);letter-spacing:-.01em;color:rgba(26,16,51,.78)}
+.p-now-strip .sup b{color:#1A1033;font-weight:800}
+.p-now-strip .sup .da{display:block;margin-top:6px;font-size:.5em;letter-spacing:0;color:rgba(26,16,51,.7)}
+.p-now-strip .tk{font:900 clamp(20px,2.3vw,44px)/1.25 var(--sans);letter-spacing:-.02em;color:#1A1033;text-decoration:none;white-space:nowrap}
+.p-now-strip .tk i{font-style:normal;display:inline-block;transition:transform .2s}.p-now-strip .tk:hover i{transform:translateX(6px)}
+.p-now-strip .lede{margin:clamp(14px,1.4vw,22px) 0 0;max-width:72ch;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:rgba(26,16,51,.8)}
+@media (max-width:620px){.p-now-strip .row{flex-wrap:wrap}.p-now-strip .vr{display:none}.p-now-strip .st{min-width:0;font-size:16px}.p-now-strip .st br{display:none}.p-now-strip .ft{flex-direction:column}.p-now-top .lock{display:none}}
 </style>
 
 <div class="p-born">
 
-<section class="k-phero p-born-hero" data-dk aria-label="Once Upon a Now Festival 2027">
-  <div class="p-born-scene" role="img" aria-label="A child runs through a glowing door in a hedge into a magical festival garden, surrounded by swirls of sparkling fairy dust"></div>
-  <div class="p-born-dots" aria-hidden="true"></div>
-  <div>
-    <div class="k-kicker k-mono">One day only &middot; Odense &middot; Denmark &middot; Fyns familiefestival</div>
-    <h1 class="k-lines" aria-label="Once Upon a Now Festival 2027">
-      <span class="k-fit heavy" aria-hidden="true"><span class="c0">o</span><span class="c1">n</span><span class="c2">c</span><span class="c3">e</span><span>&nbsp;</span><span class="c4">u</span><span class="c5">p</span><span class="c0">o</span><span class="c1">n</span><span>&nbsp;</span><span class="c2">a</span></span>
-      <span class="k-fit" aria-hidden="true"><span class="c3" style="font-weight:900">n</span><span class="c4" style="font-weight:900">o</span><span class="c5" style="font-weight:900">w</span><span>&nbsp;</span><span>f</span><span>e</span><span>s</span><span>t</span><span>&nbsp;</span><span>2</span><span>0</span><span>2</span><span>7</span></span>
-    </h1>
+<section class="p-now" data-dk aria-label="Once Upon a Now Festival 2027">
+  <div class="p-now-top">
+    <picture><source media="(max-width:760px)" srcset="bornalog-media/festival-hero-door-1200.webp"><img class="bg" src="bornalog-media/festival-hero-door.webp" alt="" fetchpriority="high"></picture>
+    <div class="dim" aria-hidden="true"></div>
+    <h1 class="nw"><span class="k-sr">Once Upon a Now Festival 2027</span><span aria-hidden="true">NOW</span></h1>
+    <picture><source media="(max-width:760px)" srcset="bornalog-media/festival-hero-child-1200.webp"><img class="fg" src="bornalog-media/festival-hero-child.webp" alt="A child runs through a glowing door in a hedge into a magical festival garden"></picture>
+    <div class="lock k-mono" aria-hidden="true">Custorian <b>presents</b></div>
+    <a class="pill k-mono" href="https://billetto.dk/e/once-upon-a-now-family-festival-billetter-2107409?utm_source=custorian.org&amp;utm_medium=website" target="_blank" rel="noopener">Early bird</a>
   </div>
-  <div class="k-phero-foot">
-    <div>
-      <p class="k-lede">Music, magic and memories for the whole family. One day to put the phones away, be fully here and play like nobody&rsquo;s watching. For children up to 17 and the grown-ups who love them.<span class="da" lang="da">Musik, magi og minder for hele familien. &Eacute;n dag hvor telefonerne bliver i lommen, vi er helt til stede og leger, som om ingen ser med. For b&oslash;rn op til 17 &aring;r og de voksne, der elsker dem.</span></p>
-      <div class="p-born-when">
-        <div><span class="k-mono">When / Hvorn&aring;r</span><b>Sat 30 January 2027</b><i lang="da">L&oslash;rdag 30. januar 2027</i></div>
-        <div><span class="k-mono">Where / Hvor</span><b>DOK5000, Odense</b><i lang="da">Odense Havn</i></div>
-      </div>
+  <div class="p-now-strip">
+    <div class="row"><div class="city">Odense</div><div class="vr" aria-hidden="true"></div><div class="st k-mono">Sat 30 <br>Jan 2027 <br>DOK5000</div></div>
+    <div class="hr" aria-hidden="true"></div>
+    <div class="ft">
+      <p class="sup"><b>Once Upon a Now</b> Family Festival &middot; a day to be present, together<span class="da" lang="da">Familiefestival &middot; en dag hvor vi er til stede, sammen. L&oslash;rdag 30. januar 2027, DOK5000, Odense Havn.</span></p>
+      <a class="tk" href="https://billetto.dk/e/once-upon-a-now-family-festival-billetter-2107409?utm_source=custorian.org&amp;utm_medium=website" target="_blank" rel="noopener">Tickets <i>&rarr;</i></a>
     </div>
-    <div class="k-ctas"><a class="k-btn solid" href="https://billetto.dk/e/once-upon-a-now-family-festival-billetter-2107409?utm_source=custorian.org&utm_medium=website" target="_blank" rel="noopener">Get early bird tickets &middot; K&oslash;b billetter <i>&rarr;</i></a></div>
+    <p class="lede">Put the phones away, be fully here and play like nobody&rsquo;s watching. For children up to 17 and the grown-ups who love them. <span lang="da">Telefonerne bliver i lommen. For b&oslash;rn op til 17 &aring;r og de voksne, der elsker dem.</span></p>
   </div>
 </section>
 
@@ -271,7 +294,7 @@ a.k-card:hover .da{color:rgba(255,255,255,.7)}
     if (sb && navigator.share) {
       sb.hidden = false;
       sb.addEventListener('click', function () {
-        navigator.share({ title: 'Once Upon a Now Festival 2027', text: 'Once Upon a Now Festival: music, magic and memories for the whole family. 30 January 2027, DOK5000, Odense.', url: 'https://custorian.org/festival' }).catch(function () {});
+        navigator.share({ title: 'Once Upon a Now Festival 2027', text: 'Once Upon a Now Family Festival: a day to be present, together. 30 January 2027, DOK5000, Odense.', url: 'https://custorian.org/festival' }).catch(function () {});
       });
     }
   })();
