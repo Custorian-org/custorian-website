@@ -201,6 +201,22 @@ async function handle(req: Request): Promise<Response> {
     return out(200, { ok: true }); // same answer whether or not the address is on file
   }
 
+  // A link on the results list was clicked (19 Dec 2026, Waheed: the dashboard shows what was downloaded).
+  // Records the file key and time on the verified download record. Unknown keys and rows are ignored.
+  if (action === "clicked") {
+    const requestId = clean(b.requestId, 64), key = clean(b.key, 64);
+    if (!requestId || !FILES.some((f) => f.key === key)) return out(200, { ok: true });
+    const { data: row } = await sb.from("governance_applications").select("id, details").eq("id", requestId).eq("body", DONE).maybeSingle();
+    if (!row) return out(200, { ok: true });
+    const d = (row.details ?? {}) as Record<string, unknown>;
+    const got = Array.isArray(d.downloaded) ? (d.downloaded as { key: string; at: string }[]) : [];
+    if (got.length < 100) {
+      got.push({ key, at: now.toISOString() });
+      await sb.from("governance_applications").update({ details: { ...d, downloaded: got } }).eq("id", row.id);
+    }
+    return out(200, { ok: true });
+  }
+
   // Only files actually uploaded are offered. None yet: say so, and record nothing.
   // Files sit in sub-folders, as in the release build, so SHA256SUMS.txt checks unchanged.
   const dirs = [...new Set(FILES.map((f) => f.path.split("/").slice(0, -1).join("/")))];

@@ -292,6 +292,7 @@
               var li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span');
               t.className = 'dl-fmt'; t.textContent = f.format; li.appendChild(t);
               a.href = f.url; a.textContent = f.doc; a.rel = 'nofollow noopener'; li.appendChild(a);
+              a.addEventListener('click', (function (key) { return function () { try { fetch(FN, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'clicked', requestId: requestId, key: key }) }).catch(function () {}); } catch (e) {} }; })(f.key));
               ul.appendChild(li);
             });
             box.appendChild(ul); list.appendChild(box);
