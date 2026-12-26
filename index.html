@@ -68,6 +68,13 @@
 .modal .blocker{background:#fff;border-left:3px solid #B3261E;padding:14px 16px;margin-top:12px;font-size:14px;line-height:1.55;color:var(--body)}
 .modal .bk{display:block;font-weight:700;color:#B3261E;margin-bottom:6px}
 @media (max-width:620px){.modal{padding:0}.modal .dialog{min-height:100%;padding:56px 20px 32px}.modal .checkbox-row,.modal .routes{grid-template-columns:1fr}}
+/* research section */
+.p-research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.p-research-grid>div{border-top:1px solid var(--ink);padding-top:20px}
+.p-research-grid .k-mono{color:var(--violet)}
+.p-research-grid h3{font-weight:700;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.02em;margin:14px 0 10px}
+.p-research-grid p{color:var(--body);max-width:380px}
+@media (max-width:760px){.p-research-grid{grid-template-columns:1fr;gap:28px}}
 </style>
 <meta property="og:title" content="Custorian: the standard for child digital safety, owned by no one">
 <meta property="og:description" content="An open, auditable standard for children's digital safety, structurally independent of the platforms it measures.">
@@ -227,6 +234,18 @@ body{padding-top:38px}
     <div class="k-step s2"><span class="nm">Standard</span><p class="ds"><span class="k-mono">Level 2</span>Every applicable Foundational control scores 3. At least 80% of applicable Core controls score 2 or above, and none scores 0.</p></div>
     <div class="k-step s1"><span class="nm">Baseline</span><p class="ds"><span class="k-mono">Level 1</span>Every applicable Foundational control scores 2 or above, and every control in the safeguarding set scores 3.</p></div>
     <div class="k-floorline"><span class="k-mono">The floor &middot; below this, no certificate</span></div>
+  </div>
+</section>
+
+<!-- RESEARCH: on-device detection and intervention -->
+<section id="research" class="k-band white p-research" aria-label="Research">
+  <div class="k-wrap">
+    <div class="k-head"><div><span class="k-mono">Research</span><h2>Protection on the device. <em>Privacy intact.</em></h2></div><p>Alongside the standard, we research privacy-preserving, on-device detection and intervention: how a child&rsquo;s own device could recognise early signs of harm, such as grooming or pressure to self-harm, and offer help in the moment.</p></div>
+    <div class="p-research-grid">
+      <div><span class="k-mono">Detection</span><h3>It stays on the device</h3><p>The design analyses messages on the device itself. Their content would not be sent to us, to the platform or to anyone else.</p></div>
+      <div><span class="k-mono">Intervention</span><h3>The child comes first</h3><p>A short prompt would go to the child, with a route to independent, anonymous support. No covert alerts to parents or anyone else.</p></div>
+      <div><span class="k-mono">Evidence</span><h3>Tested before any use</h3><p>This is research, not a product. Prompts need clinical review, and any study with children needs ethics approval before it starts.</p></div>
+    </div>
   </div>
 </section>
 
